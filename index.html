@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electro Maroza | متجر القطع الإلكترونية والمستلزمات التقنية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-input: #1f2937;
+            --primary: #06b6d4;
+            --primary-hover: #0891b2;
+            --accent: #10b981;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .badge-cod {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3.5rem 5% 2.5rem;
+            background: radial-gradient(circle at top, rgba(6, 182, 212, 0.15), transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 0 5%;
+        }
+
+        .cat-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5% 4rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #1e293b;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .btn-order {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-order:hover {
+            background: var(--primary-hover);
+            color: #fff;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 520px;
+            padding: 1.8rem;
+            position: relative;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .selected-product-summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-input);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        .selected-product-summary img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .delivery-type {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .radio-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .radio-card.active {
+            border-color: var(--primary);
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--primary);
+        }
+
+        .price-box {
+            background: #0b111e;
+            border: 1px dashed var(--primary);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 1.2rem 0;
+        }
+
+        .price-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .price-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.1);
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .check-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 1rem;
+            border: 2px solid var(--accent);
+        }
+
+        .receipt-box {
+            background: var(--bg-input);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: right;
+            margin: 1.2rem 0;
+            font-size: 0.92rem;
+            border: 1px solid var(--border);
+        }
+
+        .receipt-box p {
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 500px) {
+            .form-row { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">⚡ Electro <span>Maroza</span></div>
+        <div class="badge-cod">الدفع عند الاستلام 🇩🇿</div>
+    </header>
+
+    <section class="hero">
+        <h1>عالم الإلكترونيك والمستلزمات التقنية بين يديك</h1>
+        <p>نوفر لك أجود القطع الإلكترونية، وحدات الطاقة، مستلزمات المشاريع الذكية والأجهزة التقنية مع توصيل سريع لجميع الولايات.</p>
+    </section>
+
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterProducts('components', this)">قطع إلكترونية</button>
+        <button class="cat-btn" onclick="filterProducts('power', this)">طاقة وبطاريات</button>
+        <button class="cat-btn" onclick="filterProducts('tools', this)">أجهزة ومعدات</button>
+    </div>
+
+    <main class="container">
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+
+            <div id="orderFormContainer">
+                <h2 style="margin-bottom: 1rem; font-size: 1.3rem;">إتمام الطلب السريع</h2>
+                
+                <div class="selected-product-summary">
+                    <img id="modalProdImg" src="" alt="">
+                    <div>
+                        <h4 id="modalProdName"></h4>
+                        <span id="modalProdPrice" style="color: var(--accent); font-weight: 700;"></span>
+                    </div>
+                </div>
+
+                <form id="codForm" onsubmit="submitOrder(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الاسم واللقب *</label>
+                            <input type="text" id="custName" required placeholder="مثال: محمد أمين">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف *</label>
+                            <input type="tel" id="custPhone" required pattern="[0-9]{9,10}" placeholder="05/06/07XXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الولاية *</label>
+                            <select id="custWilaya" required onchange="calculateTotal()">
+                                <option value="">-- اختر الولاية --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>البلدية *</label>
+                            <input type="text" id="custCommune" required placeholder="اكتب اسم بلديتك">
+                        </div>
+                    </div>
+
+                    <label>طريقة التوصيل *</label>
+                    <div class="delivery-type">
+                        <div class="radio-card active" id="optDesk" onclick="setDeliveryType('desk')">
+                            🏢 مكتب التوصيل (Stop Desk)
+                        </div>
+                        <div class="radio-card" id="optHome" onclick="setDeliveryType('home')">
+                            🏠 توصيل للمنزل
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الكمية المطلوبة *</label>
+                        <input type="number" id="custQty" value="1" min="1" max="50" required onchange="calculateTotal()" oninput="calculateTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظة إضافية (اختياري)</label>
+                        <textarea id="custNote" rows="2" placeholder="أي تفاصيل إضافية حول العنوان أو الطلب..."></textarea>
+                    </div>
+
+                    <div class="price-box">
+                        <div class="price-line">
+                            <span>سعر المنتجات:</span>
+                            <span id="subTotalText">0 دج</span>
+                        </div>
+                        <div class="price-line">
+                            <span>تكلفة التوصيل:</span>
+                            <span id="shippingText">اختر الولاية</span>
+                        </div>
+                        <div class="price-total">
+                            <span>المبلغ الإجمالي:</span>
+                            <span id="grandTotalText">0 دج</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">تأكيد الطلب الآن ✓</button>
+                </form>
+            </div>
+
+            <div class="success-screen" id="successScreen">
+                <div class="check-icon">✓</div>
+                <h2 style="color: var(--accent); margin-bottom: 0.5rem;">تم استلام طلبك بنجاح!</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">شكراً لثقتك بمتجر <strong>Electro Maroza</strong>. سنتصل بك هاتفياً في أقرب وقت لتأكيد الطلب وشحنه.</p>
+
+                <div class="receipt-box" id="receiptDetails"></div>
+
+                <button class="btn-order" style="width: 100%; padding: 12px;" onclick="closeModal()">العودة إلى المتجر</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة © 2026 - متجر <strong>Electro Maroza</strong> للتجارة الإلكترونية
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "وحدة رفع الجهد العالي 400kV Step-Up",
+                category: "components",
+                price: 1200,
+                desc: "موديول تحويل الجهد المستمر 3.7V-6V إلى 400,000 فولت للمشاريع والتجارب.",
+                img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "منظم حرارة رقمي XH-W3001 (220V)",
+                category: "components",
+                price: 1450,
+                desc: "تحكم دقيق في الحرارة للفقاسات والأنظمة الحرارية مع حساس مقاوم للماء.",
+                img: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "لوحة شحن سريع IP5328P مع شاشة رقمية",
+                category: "power",
+                price: 1800,
+                desc: "بوردة بناء باور بانك احترافي يدعم الشحن السريع QC3.0 و PD بقوة 18W.",
+                img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "جهاز قياس رقمي احترافي Digital Multimeter",
+                category: "tools",
+                price: 2900,
+                desc: "فولتميتر وأمبيرميتر متعدد القياسات لفحص الدوائر الكهربائية والإلكترونية بدقة.",
+                img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "متحكم ESP32 WiFi + Bluetooth",
+                category: "components",
+                price: 1650,
+                desc: "شريحة تطوير ذكية لمشاريع إنترنت الأشياء والأتمتة المنزلية ثنائية النواة.",
+                img: "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "حزمة بطاريات ليثيوم 18650 مع حماية BMS",
+                category: "power",
+                price: 2400,
+                desc: "بطاريات قابلة لإعادة الشحن عالية السعة مزودة بلوحة حماية ضد الشحن الزائد.",
+                img: "https://images.unsplash.com/photo-1619641805634-b867f535071c?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const wilayas = [
+            { code: "01", name: "أدرار", desk: 800, home: 1200 },
+            { code: "02", name: "الشلف", desk: 450, home: 750 },
+            { code: "03", name: "الأغواط", desk: 600, home: 900 },
+            { code: "04", name: "أم البواقي", desk: 400, home: 650 },
+            { code: "05", name: "باتنة", desk: 300, home: 500 },
+            { code: "06", name: "بجاية", desk: 450, home: 750 },
+            { code: "07", name: "بسكرة", desk: 450, home: 700 },
+            { code: "08", name: "بشار", desk: 800, home: 1200 },
+            { code: "09", name: "البليدة", desk: 450, home: 700 },
+            { code: "10", name: "البويرة", desk: 450, home: 750 },
+            { code: "11", name: "تمنراست", desk: 1000, home: 1500 },
+            { code: "12", name: "تبسة", desk: 450, home: 750 },
+            { code: "13", name: "تلمسان", desk: 500, home: 800 },
+            { code: "14", name: "تيارت", desk: 500, home: 800 },
+            { code: "15", name: "تيزي وزو", desk: 450, home: 750 },
+            { code: "16", name: "الجزائر العاصمة", desk: 400, home: 650 },
+            { code: "17", name: "الجلفة", desk: 550, home: 850 },
+            { code: "18", name: "جيجل", desk: 450, home: 750 },
+            { code: "19", name: "سطيف", desk: 400, home: 650 },
+            { code: "20", name: "سعيدة", desk: 500, home: 800 },
+            { code: "21", name: "سكيكدة", desk: 450, home: 750 },
+            { code: "22", name: "سيدي بلعباس", desk: 500, home: 800 },
+            { code: "23", name: "عنابة", desk: 450, home: 7
