@@ -13,6 +13,7 @@
             --primary: #06b6d4;
             --primary-hover: #0891b2;
             --accent: #10b981;
+            --danger: #ef4444;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --border: #374151;
@@ -42,6 +43,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .logo {
@@ -58,6 +61,12 @@
             color: var(--primary);
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .badge-cod {
             background: rgba(16, 185, 129, 0.15);
             color: var(--accent);
@@ -66,6 +75,35 @@
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
+        }
+
+        .btn-cart {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-cart:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: #000;
+            font-size: 0.78rem;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 999px;
         }
 
         .hero {
@@ -171,9 +209,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             margin-top: auto;
             padding-top: 0.8rem;
             border-top: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
         .price {
@@ -182,13 +222,35 @@
             color: var(--accent);
         }
 
+        .card-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-add-cart {
+            background: var(--bg-input);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add-cart:hover {
+            background: rgba(6, 182, 212, 0.15);
+        }
+
         .btn-order {
             background: var(--primary);
             color: #000;
             border: none;
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 8px;
             font-weight: 700;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -216,7 +278,7 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             padding: 1.8rem;
             position: relative;
             max-height: 92vh;
@@ -238,22 +300,105 @@
             cursor: pointer;
         }
 
-        .selected-product-summary {
+        .cart-items-list {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--bg-input);
-            padding: 10px;
-            border-radius: 10px;
+            flex-direction: column;
+            gap: 10px;
             margin-bottom: 1.2rem;
-            border: 1px solid var(--border);
         }
 
-        .selected-product-summary img {
-            width: 60px;
-            height: 60px;
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .cart-item-info img {
+            width: 48px;
+            height: 48px;
             border-radius: 8px;
             object-fit: cover;
+        }
+
+        .cart-item-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .cart-item-sub {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qty-val {
+            min-width: 22px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .remove-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .checkout-items-summary {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .checkout-items-summary h4 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .checkout-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            margin-bottom: 5px;
+            color: var(--text-main);
         }
 
         .form-group {
@@ -390,6 +535,24 @@
             margin-bottom: 6px;
             display: flex;
             justify-content: space-between;
+            gap: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--accent);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
 
         footer {
@@ -410,7 +573,12 @@
 
     <header>
         <div class="logo">⚡ Electro <span>Maroza</span></div>
-        <div class="badge-cod">الدفع عند الاستلام 🇩🇿</div>
+        <div class="header-actions">
+            <button class="btn-cart" onclick="openCartModal()">
+                🛒 السلة <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <div class="badge-cod">الدفع عند الاستلام 🇩🇿</div>
+        </div>
     </header>
 
     <section class="hero">
@@ -429,20 +597,31 @@
         <div class="products-grid" id="productsGrid"></div>
     </main>
 
+    <!-- نافذة السلة -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeCartModal()">✕</button>
+            <h2 style="margin-bottom: 1rem; font-size: 1.3rem;">🛒 سلة المشتريات</h2>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="price-box" id="cartSummaryBox">
+                <div class="price-total" style="border-top: none; padding-top: 0; margin-top: 0;">
+                    <span>مجموع المنتجات:</span>
+                    <span id="cartSubtotalText">0 دج</span>
+                </div>
+            </div>
+            <button class="btn-submit" id="proceedCheckoutBtn" onclick="openCheckoutFromCart()">إتمام طلب السلة الآن ✓</button>
+        </div>
+    </div>
+
+    <!-- نافذة إتمام الطلب -->
     <div class="modal-overlay" id="orderModal">
         <div class="modal-box">
-            <button class="close-btn" onclick="closeModal()">✕</button>
+            <button class="close-btn" onclick="closeOrderModal()">✕</button>
 
             <div id="orderFormContainer">
-                <h2 style="margin-bottom: 1rem; font-size: 1.3rem;">إتمام الطلب السريع</h2>
+                <h2 style="margin-bottom: 1rem; font-size: 1.3rem;">إتمام الطلب</h2>
 
-                <div class="selected-product-summary">
-                    <img id="modalProdImg" src="" alt="">
-                    <div>
-                        <h4 id="modalProdName"></h4>
-                        <span id="modalProdPrice" style="color: var(--accent); font-weight: 700;"></span>
-                    </div>
-                </div>
+                <div class="checkout-items-summary" id="checkoutItemsBox"></div>
 
                 <form id="orderForm" action="https://formspree.io/f/xeakorqw" method="POST" onsubmit="submitOrder(event)">
                     <div class="form-row">
@@ -486,11 +665,6 @@
                     </div>
 
                     <div class="form-group">
-                        <label>الكمية المطلوبة *</label>
-                        <input type="number" id="custQty" value="1" min="1" max="50" required onchange="calculateTotal()" oninput="calculateTotal()">
-                    </div>
-
-                    <div class="form-group">
                         <label>ملاحظة إضافية (اختياري)</label>
                         <textarea id="custNote" rows="2" placeholder="أي تفاصيل إضافية حول العنوان أو الطلب..."></textarea>
                     </div>
@@ -525,10 +699,12 @@
 
                 <div class="receipt-box" id="receiptDetails"></div>
 
-                <button class="btn-order" style="width: 100%; padding: 12px;" onclick="closeModal()">العودة إلى المتجر</button>
+                <button class="btn-order" style="width: 100%; padding: 12px;" onclick="closeOrderModal()">العودة إلى المتجر</button>
             </div>
         </div>
     </div>
+
+    <div class="toast" id="toastMsg"></div>
 
     <footer>
         جميع الحقوق محفوظة © 2026 - متجر <strong>Electro Maroza</strong> للتجارة الإلكترونية
@@ -1006,7 +1182,8 @@
             }
         ];
 
-        let selectedProduct = null;
+        let cart = [];
+        let checkoutItems = [];
         let deliveryType = "desk";
 
         const productsGrid = document.getElementById("productsGrid");
@@ -1015,6 +1192,108 @@
         const officeGroup = document.getElementById("officeGroup");
         const communeGroup = document.getElementById("communeGroup");
         const communeInput = document.getElementById("custCommune");
+        const cartCountEl = document.getElementById("cartCount");
+        const toastEl = document.getElementById("toastMsg");
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.display = "block";
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.style.display = "none";
+            }, 2200);
+        }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCountEl.textContent = String(totalQty);
+        }
+
+        function addToCart(prodId, openCartAfter = false) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+            const existing = cart.find(item => item.id === prodId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ product: prod, id: prod.id, qty: 1 });
+            }
+            updateCartBadge();
+            if (openCartAfter) {
+                openCartModal();
+            } else {
+                showToast(`تمت إضافة "${prod.name}" إلى السلة`);
+            }
+        }
+
+        function changeCartQty(prodId, delta) {
+            const idx = cart.findIndex(item => item.id === prodId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartBadge();
+            renderCartModal();
+        }
+
+        function removeFromCart(prodId) {
+            cart = cart.filter(item => item.id !== prodId);
+            updateCartBadge();
+            renderCartModal();
+        }
+
+        function renderCartModal() {
+            const listEl = document.getElementById("cartItemsList");
+            const subEl = document.getElementById("cartSubtotalText");
+            const proceedBtn = document.getElementById("proceedCheckoutBtn");
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 1.5rem 0;">السلة فارغة حالياً. أضف منتجات لجمعها في طلب واحد.</p>`;
+                subEl.textContent = "0 دج";
+                proceedBtn.disabled = true;
+                proceedBtn.style.opacity = "0.5";
+                return;
+            }
+
+            proceedBtn.disabled = false;
+            proceedBtn.style.opacity = "1";
+
+            let subtotal = 0;
+            listEl.innerHTML = cart.map(item => {
+                const lineTotal = item.product.price * item.qty;
+                subtotal += lineTotal;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <img src="${item.product.img}" alt="${item.product.name}">
+                            <div>
+                                <div class="cart-item-title">${item.product.name}</div>
+                                <div class="cart-item-sub">${item.product.price} دج × ${item.qty} = ${lineTotal} دج</div>
+                            </div>
+                        </div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="changeCartQty(${item.id}, -1)">-</button>
+                            <span class="qty-val">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="changeCartQty(${item.id}, 1)">+</button>
+                            <button type="button" class="remove-btn" onclick="removeFromCart(${item.id})">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            subEl.textContent = `${subtotal} دج`;
+        }
+
+        function openCartModal() {
+            renderCartModal();
+            document.getElementById("cartModal").style.display = "flex";
+        }
+
+        function closeCartModal() {
+            document.getElementById("cartModal").style.display = "none";
+        }
 
         function renderProducts(list) {
             productsGrid.innerHTML = "";
@@ -1030,7 +1309,10 @@
                         </div>
                         <div class="product-footer">
                             <span class="price">${prod.price} دج</span>
-                            <button class="btn-order" onclick="openOrderModal(${prod.id})">اطلب الآن</button>
+                            <div class="card-actions">
+                                <button class="btn-add-cart" onclick="addToCart(${prod.id}, false)">+ سلة</button>
+                                <button class="btn-order" onclick="openSingleOrderModal(${prod.id})">اطلب الآن</button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1158,10 +1440,26 @@
             }
         }
 
+        function getItemsSubtotal() {
+            return checkoutItems.reduce((sum, item) => sum + (item.product.price * item.qty), 0);
+        }
+
+        function renderCheckoutItemsBox() {
+            const box = document.getElementById("checkoutItemsBox");
+            box.innerHTML = `
+                <h4>المنتجات المطلوبة (${checkoutItems.reduce((s, i) => s + i.qty, 0)} قطعة):</h4>
+                ${checkoutItems.map(item => `
+                    <div class="checkout-line">
+                        <span>${item.product.name} × ${item.qty}</span>
+                        <strong>${item.product.price * item.qty} دج</strong>
+                    </div>
+                `).join("")}
+            `;
+        }
+
         function calculateTotal() {
-            if (!selectedProduct) return;
-            const qty = Math.max(1, parseInt(document.getElementById("custQty").value, 10) || 1);
-            const subTotal = selectedProduct.price * qty;
+            if (!checkoutItems.length) return;
+            const subTotal = getItemsSubtotal();
             document.getElementById("subTotalText").textContent = `${subTotal} دج`;
 
             const info = getShippingInfo();
@@ -1177,16 +1475,11 @@
             document.getElementById("grandTotalText").textContent = `${subTotal + info.shipping} دج`;
         }
 
-        function openOrderModal(prodId) {
-            selectedProduct = products.find(p => p.id === prodId);
-            if (!selectedProduct) return;
-
-            document.getElementById("modalProdImg").src = selectedProduct.img;
-            document.getElementById("modalProdName").textContent = selectedProduct.name;
-            document.getElementById("modalProdPrice").textContent = `${selectedProduct.price} دج`;
+        function prepareAndOpenOrderModal(itemsList) {
+            checkoutItems = itemsList.map(i => ({ product: i.product, qty: i.qty }));
+            renderCheckoutItemsBox();
 
             document.getElementById("orderForm").reset();
-            document.getElementById("custQty").value = 1;
             setDeliveryType("desk");
             populateOffices(null);
             calculateTotal();
@@ -1196,19 +1489,30 @@
             document.getElementById("orderModal").style.display = "flex";
         }
 
-        function closeModal() {
+        function openSingleOrderModal(prodId) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+            prepareAndOpenOrderModal([{ product: prod, qty: 1 }]);
+        }
+
+        function openCheckoutFromCart() {
+            if (cart.length === 0) return;
+            closeCartModal();
+            prepareAndOpenOrderModal(cart);
+        }
+
+        function closeOrderModal() {
             document.getElementById("orderModal").style.display = "none";
         }
 
         async function submitOrder(e) {
             e.preventDefault();
-            if (!selectedProduct) return;
+            if (!checkoutItems.length) return;
 
             const name = document.getElementById("custName").value.trim();
             const phone = document.getElementById("custPhone").value.trim();
             const w = wilayas.find(item => item.code === wilayaSelect.value);
             const commune = deliveryType === "home" ? communeInput.value.trim() : "";
-            const qty = Math.max(1, parseInt(document.getElementById("custQty").value, 10) || 1);
             const note = document.getElementById("custNote").value.trim();
             const info = getShippingInfo();
 
@@ -1222,14 +1526,19 @@
                 return;
             }
 
-            const subTotal = selectedProduct.price * qty;
+            const subTotal = getItemsSubtotal();
             const total = subTotal + info.shipping;
+            const totalQty = checkoutItems.reduce((s, i) => s + i.qty, 0);
             const deliveryLabel = deliveryType === "desk" ? `مكتب (${info.officeName})` : "توصيل للمنزل";
             const locationSummary = deliveryType === "desk" ? `${w.name} - ${info.officeName}` : `${w.name} - ${commune}`;
 
+            const itemsTextSummary = checkoutItems
+                .map(i => `${i.product.name} (الكمية: ${i.qty} - السعر: ${i.product.price * i.qty} دج)`)
+                .join(" | ");
+
             const payload = new FormData();
-            payload.append("المنتج", selectedProduct.name);
-            payload.append("الكمية", String(qty));
+            payload.append("المنتجات", itemsTextSummary);
+            payload.append("إجمالي القطع", String(totalQty));
             payload.append("الزبون", name);
             payload.append("الهاتف", phone);
             payload.append("الولاية", `${w.name} - ${w.code}`);
@@ -1258,14 +1567,24 @@
                 return;
             }
 
+            // تفريغ السلة إذا تم الطلب من السلة
+            if (cart.length > 0 && checkoutItems.length > 1) {
+                cart = [];
+                updateCartBadge();
+            }
+
+            const receiptItemsHtml = checkoutItems
+                .map(i => `<p><span>${i.product.name} (×${i.qty}):</span><strong>${i.product.price * i.qty} دج</strong></p>`)
+                .join("");
+
             document.getElementById("receiptDetails").innerHTML = `
-                <p><span>المنتج:</span><strong>${selectedProduct.name}</strong></p>
-                <p><span>الكمية:</span><strong>${qty}</strong></p>
+                ${receiptItemsHtml}
                 <p><span>الزبون:</span><strong>${name}</strong></p>
                 <p><span>الهاتف:</span><strong>${phone}</strong></p>
                 <p><span>العنوان:</span><strong>${locationSummary}</strong></p>
                 <p><span>التوصيل:</span><strong>${deliveryLabel}</strong></p>
                 <p><span>شركة الشحن:</span><strong>${info.carrier}</strong></p>
+                <p><span>تكلفة التوصيل:</span><strong>${info.shipping} دج</strong></p>
                 <p><span>المبلغ الإجمالي:</span><strong style="color: var(--accent);">${total} دج</strong></p>
             `;
 
@@ -1275,6 +1594,7 @@
 
         populateWilayas();
         renderProducts(products);
+        updateCartBadge();
     </script>
 </body>
 </html>
