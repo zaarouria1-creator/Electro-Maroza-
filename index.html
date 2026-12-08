@@ -456,17 +456,11 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>الولاية *</label>
-                            <select id="custWilaya" required onchange="onWilayaChange()">
-                                <option value="">-- اختر الولاية --</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>البلدية *</label>
-                            <input type="text" id="custCommune" required placeholder="اكتب اسم بلديتك">
-                        </div>
+                    <div class="form-group">
+                        <label>الولاية *</label>
+                        <select id="custWilaya" required onchange="onWilayaChange()">
+                            <option value="">-- اختر الولاية --</option>
+                        </select>
                     </div>
 
                     <label>طريقة التوصيل *</label>
@@ -484,6 +478,11 @@
                         <select id="custOffice" onchange="calculateTotal()">
                             <option value="">-- اختر الولاية أولاً --</option>
                         </select>
+                    </div>
+
+                    <div class="form-group" id="communeGroup" style="display: none;">
+                        <label>البلدية *</label>
+                        <input type="text" id="custCommune" placeholder="اكتب اسم بلديتك">
                     </div>
 
                     <div class="form-group">
@@ -555,7 +554,6 @@
             }
         ];
 
-        // بيانات الشركتين (DHD و ZR Express) مع اختيار السعر الأدنى وتجميع المكاتب بدون تكرار
         const wilayas = [
             {
                 code: "01", name: "أدرار",
@@ -1015,6 +1013,8 @@
         const wilayaSelect = document.getElementById("custWilaya");
         const officeSelect = document.getElementById("custOffice");
         const officeGroup = document.getElementById("officeGroup");
+        const communeGroup = document.getElementById("communeGroup");
+        const communeInput = document.getElementById("custCommune");
 
         function renderProducts(list) {
             productsGrid.innerHTML = "";
@@ -1040,7 +1040,7 @@
 
         function filterProducts(category, btn) {
             document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            if (btn) btn.classList.add("active");
             if (category === "all") {
                 renderProducts(products);
             } else {
@@ -1107,11 +1107,20 @@
 
         function setDeliveryType(type) {
             deliveryType = type;
-            document.getElementById("optDesk").classList.toggle("active", type === "desk");
-            document.getElementById("optHome").classList.toggle("active", type === "home");
-            officeGroup.style.display = type === "desk" ? "block" : "none";
+            const isDesk = type === "desk";
+            document.getElementById("optDesk").classList.toggle("active", isDesk);
+            document.getElementById("optHome").classList.toggle("active", !isDesk);
+
+            officeGroup.style.display = isDesk ? "block" : "none";
+            communeGroup.style.display = isDesk ? "none" : "block";
+
+            communeInput.required = !isDesk;
+            if (isDesk) {
+                communeInput.value = "";
+            }
+
             const w = wilayas.find(item => item.code === wilayaSelect.value);
-            officeSelect.required = type === "desk" && !!(w && w.offices && w.offices.length > 0);
+            officeSelect.required = isDesk && !!(w && w.offices && w.offices.length > 0);
             calculateTotal();
         }
 
@@ -1198,7 +1207,7 @@
             const name = document.getElementById("custName").value.trim();
             const phone = document.getElementById("custPhone").value.trim();
             const w = wilayas.find(item => item.code === wilayaSelect.value);
-            const commune = document.getElementById("custCommune").value.trim();
+            const commune = deliveryType === "home" ? communeInput.value.trim() : "";
             const qty = Math.max(1, parseInt(document.getElementById("custQty").value, 10) || 1);
             const note = document.getElementById("custNote").value.trim();
             const info = getShippingInfo();
@@ -1207,10 +1216,16 @@
                 alert("يرجى اختيار الولاية وطريقة التوصيل / المكتب بشكل صحيح.");
                 return;
             }
+            if (deliveryType === "home" && !commune) {
+                alert("يرجى كتابة البلدية للتوصيل للمنزل.");
+                communeInput.focus();
+                return;
+            }
 
             const subTotal = selectedProduct.price * qty;
             const total = subTotal + info.shipping;
             const deliveryLabel = deliveryType === "desk" ? `مكتب (${info.officeName})` : "توصيل للمنزل";
+            const locationSummary = deliveryType === "desk" ? `${w.name} - ${info.officeName}` : `${w.name} - ${commune}`;
 
             const payload = new FormData();
             payload.append("المنتج", selectedProduct.name);
@@ -1218,7 +1233,9 @@
             payload.append("الزبون", name);
             payload.append("الهاتف", phone);
             payload.append("الولاية", `${w.name} - ${w.code}`);
-            payload.append("البلدية", commune);
+            if (deliveryType === "home") {
+                payload.append("البلدية", commune);
+            }
             payload.append("طريقة التوصيل", deliveryLabel);
             payload.append("شركة التوصيل", info.carrier);
             payload.append("سعر المنتجات", `${subTotal} دج`);
@@ -1246,7 +1263,7 @@
                 <p><span>الكمية:</span><strong>${qty}</strong></p>
                 <p><span>الزبون:</span><strong>${name}</strong></p>
                 <p><span>الهاتف:</span><strong>${phone}</strong></p>
-                <p><span>العنوان:</span><strong>${w.name} - ${commune}</strong></p>
+                <p><span>العنوان:</span><strong>${locationSummary}</strong></p>
                 <p><span>التوصيل:</span><strong>${deliveryLabel}</strong></p>
                 <p><span>شركة الشحن:</span><strong>${info.carrier}</strong></p>
                 <p><span>المبلغ الإجمالي:</span><strong style="color: var(--accent);">${total} دج</strong></p>
@@ -1261,4 +1278,3 @@
     </script>
 </body>
 </html>
-        
