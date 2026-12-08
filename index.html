@@ -444,7 +444,8 @@
                     </div>
                 </div>
 
-                <form id="orderForm" action="https://formspree.io/f/xeakorqw" method="POST">
+                <form id="orderForm" action="https://formspree.io/f/xeakorqw" method="POST" onsubmit="submitOrder(event)">
+                    
                     
                     
                     <div class="form-row">ض
@@ -672,7 +673,7 @@
             document.getElementById("grandTotalText").textContent = `${subTotal + shipping} دج`;
         }
 
-        function submitOrder(e) {
+                async function submitOrder(e) {
             e.preventDefault();
             if (!selectedProduct) return;
 
@@ -686,6 +687,37 @@
             const subTotal = selectedProduct.price * qty;
             const shipping = wilaya ? (deliveryType === "desk" ? wilaya.desk : wilaya.home) : 0;
             const total = subTotal + shipping;
+            const deliveryLabel = deliveryType === "desk" ? "مكتب التوصيل (Stop Desk)" : "توصيل للمنزل";
+            const wilayaLabel = wilaya ? `${wilaya.code} - ${wilaya.name}` : "";
+
+            const payload = new FormData();
+            payload.append("المنتج", selectedProduct.name);
+            payload.append("الكمية", String(qty));
+            payload.append("الزبون", name);
+            payload.append("الهاتف", phone);
+            payload.append("الولاية", wilayaLabel);
+            payload.append("البلدية", commune);
+            payload.append("طريقة التوصيل", deliveryLabel);
+            payload.append("سعر المنتجات", `${subTotal} دج`);
+            payload.append("تكلفة التوصيل", `${shipping} دج`);
+            payload.append("المبلغ الإجمالي", `${total} دج`);
+            if (note) payload.append("ملاحظة", note);
+
+            try {
+                const response = await fetch("https://formspree.io/f/xeakorqw", {
+                    method: "POST",
+                    body: payload,
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (!response.ok) {
+                    alert("تعذر إرسال الطلب حالياً، يرجى المحاولة مرة أخرى.");
+                    return;
+                }
+            } catch (err) {
+                alert("حدث خطأ في الاتصال أثناء إرسال الطلب.");
+                return;
+            }
 
             document.getElementById("receiptDetails").innerHTML = `
                 <p><strong>المنتج:</strong> <span>${selectedProduct.name}</span></p>
@@ -700,8 +732,9 @@
 
             document.getElementById("orderFormContainer").style.display = "none";
             document.getElementById("successScreen").style.display = "block";
-            document.getElementById("codForm").reset();
-        }
+            document.getElementById("orderForm").reset();
+                }
+        
 
         populateWilayas();
         renderProducts(products);
