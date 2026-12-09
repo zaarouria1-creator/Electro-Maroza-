@@ -688,7 +688,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-submit">تأكيد الطلب الآن ✓</button>
+                    <button type="submit" class="btn-submit" id="submitOrderBtn">تأكيد الطلب الآن ✓</button>
                 </form>
             </div>
 
@@ -711,6 +711,9 @@
     </footer>
 
     <script>
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9QwRoTsSgMwH4DayLsMR3IMI9RYVNKVD3j9IBW40zhrsSBlXOOTAFFBH993mbgie6/exec";
+        const FORMSPREE_URL = "https://formspree.io/f/xeakorqw";
+
         const products = [
             {
                 id: 7,
@@ -731,455 +734,62 @@
         ];
 
         const wilayas = [
-            {
-                code: "01", name: "أدرار",
-                dhdDesk: 600, dhdHome: 1100, zrDesk: 980, zrHome: 1400,
-                offices: [
-                    { name: "أدرار (Adrar)", dhd: 600, zr: 980 }
-                ]
-            },
-            {
-                code: "02", name: "الشلف",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "الشلف (Chlef)", dhd: 400, zr: 530 },
-                    { name: "تنس (Tenes)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "03", name: "الأغواط",
-                dhdDesk: 500, dhdHome: 900, zrDesk: 680, zrHome: 950,
-                offices: [
-                    { name: "الأغواط (Laghouat)", dhd: 500, zr: 680 }
-                ]
-            },
-            {
-                code: "04", name: "أم البواقي",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 700,
-                offices: [
-                    { name: "أم البواقي (Oum El Bouaghi)", dhd: 400, zr: 530 },
-                    { name: "عين فكرون (Ain Fekroune)", dhd: 400 },
-                    { name: "عين البيضاء (Ain Beida)", zr: 530 }
-                ]
-            },
-            {
-                code: "05", name: "باتنة",
-                dhdDesk: 400, dhdHome: 450, zrDesk: 380, zrHome: 500,
-                offices: [
-                    { name: "باتنة (Batna)", dhd: 400, zr: 380 },
-                    { name: "بريكة (Barika)", dhd: 400 },
-                    { name: "عين توتة (Ain Touta)", zr: 380 }
-                ]
-            },
-            {
-                code: "06", name: "بجاية",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "بجاية (Bejaia)", dhd: 400, zr: 530 },
-                    { name: "أقبو (Akbou)", dhd: 400, zr: 530 },
-                    { name: "خراطة (Kherrata)", dhd: 400 },
-                    { name: "سوق الاثنين (Souk El Tenine)", zr: 530 }
-                ]
-            },
-            {
-                code: "07", name: "بسكرة",
-                dhdDesk: 500, dhdHome: 650, zrDesk: 580, zrHome: 800,
-                offices: [
-                    { name: "بسكرة (Biskra)", dhd: 500, zr: 580 },
-                    { name: "طولقة (Tolga)", zr: 580 }
-                ]
-            },
-            {
-                code: "08", name: "بشار",
-                dhdDesk: 600, dhdHome: 1100, zrDesk: 730, zrHome: 1100,
-                offices: [
-                    { name: "بشار (Bechar)", dhd: 600, zr: 730 }
-                ]
-            },
-            {
-                code: "09", name: "البليدة",
-                dhdDesk: 400, dhdHome: 500, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "البليدة (Blida)", dhd: 400, zr: 530 },
-                    { name: "بني مراد (Beni Mered)", dhd: 400 },
-                    { name: "بوفاريك (Boufarik)", dhd: 400 },
-                    { name: "بوعينان (Bouinan)", dhd: 400 },
-                    { name: "أولاد يعيش (Ouled Yaich)", dhd: 400 },
-                    { name: "موزاية (Mouzaia)", zr: 530 },
-                    { name: "بوقرة (Bougara)", zr: 530 }
-                ]
-            },
-            {
-                code: "10", name: "البويرة",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "البويرة (Bouira)", dhd: 400, zr: 530 },
-                    { name: "الأخضرية (Lakhdaria)", zr: 530 }
-                ]
-            },
-            {
-                code: "11", name: "تمنراست",
-                dhdDesk: 800, dhdHome: 1300, zrDesk: 1130, zrHome: 1600,
-                offices: [
-                    { name: "تمنراست (Tamanrasset)", dhd: 800, zr: 1130 }
-                ]
-            },
-            {
-                code: "12", name: "تبسة",
-                dhdDesk: 500, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "تبسة (Tebessa)", dhd: 500, zr: 530 },
-                    { name: "بئر العاتر (Bir El Ater)", dhd: 500 }
-                ]
-            },
-            {
-                code: "13", name: "تلمسان",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 630, zrHome: 950,
-                offices: [
-                    { name: "تلمسان (Tlemcen)", dhd: 400 },
-                    { name: "سبدو (Sebdou)", dhd: 400 },
-                    { name: "مغنية (Maghnia)", zr: 630 }
-                ]
-            },
-            {
-                code: "14", name: "تيارت",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "تيارت (Tiaret)", dhd: 400, zr: 530 },
-                    { name: "قصر الشلالة (Ksar Chellala)", dhd: 400 }
-                ]
-            },
-            {
-                code: "15", name: "تيزي وزو",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "تيزي وزو (Tizi Ouzou)", dhd: 400, zr: 530 },
-                    { name: "ذراع بن خدة (Draa Ben Khedda)", zr: 530 }
-                ]
-            },
-            {
-                code: "16", name: "الجزائر العاصمة",
-                dhdDesk: 350, dhdHome: 500, zrDesk: 530, zrHome: 600,
-                offices: [
-                    { name: "الرغاية (Reghaia)", dhd: 350, zr: 530 },
-                    { name: "القبة (Kouba)", dhd: 350, zr: 530 },
-                    { name: "بئر توتة (Bir Touta)", dhd: 350, zr: 530 },
-                    { name: "الجمهورية / الكاليتوس (Les Eucalyptus)", dhd: 350, zr: 530 },
-                    { name: "باب الوادي (Bab El Oued)", dhd: 350 },
-                    { name: "باب الزوار (Bab Ezzouar)", dhd: 350 },
-                    { name: "الشراقة (Cheraga)", dhd: 350 },
-                    { name: "جسر قسنطينة (Djasr Kasentina)", dhd: 350 },
-                    { name: "الدرارية (Draria)", dhd: 350 },
-                    { name: "أولاد فايت (Ouled Fayet)", zr: 530 },
-                    { name: "برج الكيفان (Bordj El Kiffan)", zr: 530 },
-                    { name: "براقي (Baraki)", zr: 530 },
-                    { name: "بئر خادم (Birkhadem)", zr: 530 }
-                ]
-            },
-            {
-                code: "17", name: "الجلفة",
-                dhdDesk: 500, dhdHome: 900, zrDesk: 680, zrHome: 950,
-                offices: [
-                    { name: "الجلفة (Djelfa)", dhd: 500, zr: 680 },
-                    { name: "عين وسارة (Ain Oussera)", dhd: 500 },
-                    { name: "حاسي بحبح (Hassi Bahbah)", dhd: 500 }
-                ]
-            },
-            {
-                code: "18", name: "جيجل",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "جيجل (Jijel)", dhd: 400, zr: 530 },
-                    { name: "الطاهير (Taher)", zr: 530 }
-                ]
-            },
-            {
-                code: "19", name: "سطيف",
-                dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "سطيف (Setif)", dhd: 400, zr: 530 },
-                    { name: "العلمة (El Eulma)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "20", name: "سعيدة",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 580, zrHome: 800,
-                offices: [
-                    { name: "سعيدة (Saida)", dhd: 400, zr: 580 }
-                ]
-            },
-            {
-                code: "21", name: "سكيكدة",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "سكيكدة (Skikda)", dhd: 400, zr: 530 },
-                    { name: "العزابة / الحروش (El Arrouch)", dhd: 400 }
-                ]
-            },
-            {
-                code: "22", name: "سيدي بلعباس",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "سيدي بلعباس (Sidi Bel Abbes)", dhd: 400 },
-                    { name: "بن باديس (Ben Badis)", dhd: 400 },
-                    { name: "المقطع - سيدي بلعباس (La Macta3)", zr: 530 },
-                    { name: "بن حمودة - سيدي بلعباس (Benhamoud)", zr: 530 }
-                ]
-            },
-            {
-                code: "23", name: "عنابة",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "عنابة (Annaba)", dhd: 400, zr: 530 },
-                    { name: "البوني (El Bouni)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "24", name: "قالمة",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "قالمة (Guelma)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "25", name: "قسنطينة",
-                dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "قسنطينة (Constantine)", dhd: 400 },
-                    { name: "الخروب (El Khroub)", dhd: 400 },
-                    { name: "المنظر الجميل (Belle Vue)", zr: 530 },
-                    { name: "المدينة الجديدة (Nouvelle Ville)", zr: 530 },
-                    { name: "زواغي (Zouaghi)", zr: 530 }
-                ]
-            },
-            {
-                code: "26", name: "المدية",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "المدية (Medea)", dhd: 400, zr: 530 },
-                    { name: "القطب الجامعي (Pole Universitaire)", zr: 530 }
-                ]
-            },
-            {
-                code: "27", name: "مستغانم",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "مستغانم (Mostaganem)", dhd: 400, zr: 530 },
-                    { name: "مزغران (Mazagran)", dhd: 400 }
-                ]
-            },
-            {
-                code: "28", name: "المسيلة",
-                dhdDesk: 400, dhdHome: 650, zrDesk: 580, zrHome: 800,
-                offices: [
-                    { name: "المسيلة (M'sila)", dhd: 400, zr: 580 },
-                    { name: "بوسعادة (Bou Saada)", dhd: 400, zr: 580 }
-                ]
-            },
-            {
-                code: "29", name: "معسكر",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "معسكر (Mascara)", zr: 530 }
-                ]
-            },
-            {
-                code: "30", name: "ورقلة",
-                dhdDesk: 500, dhdHome: 900, zrDesk: 680, zrHome: 950,
-                offices: [
-                    { name: "ورقلة (Ouargla)", dhd: 500, zr: 680 },
-                    { name: "حاسي مسعود (Hassi Messaoud)", dhd: 500, zr: 680 }
-                ]
-            },
-            {
-                code: "31", name: "وهران",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "وهران (Oran)", dhd: 400 },
-                    { name: "بئر الجير (Bir El Djir)", dhd: 400 },
-                    { name: "سيدي الشامي (Sidi Chami)", dhd: 400 },
-                    { name: "مارافال (Maraval)", zr: 530 },
-                    { name: "كاناستال (Canastel)", zr: 530 }
-                ]
-            },
-            {
-                code: "32", name: "البيض",
-                dhdDesk: 500, dhdHome: 1000, zrDesk: 680, zrHome: 1100,
-                offices: [
-                    { name: "البيض (El Bayadh)", dhd: 500, zr: 680 }
-                ]
-            },
-            {
-                code: "33", name: "إليزي",
-                dhdDesk: 600, dhdHome: 1300, zrDesk: null, zrHome: null,
-                offices: [
-                    { name: "إليزي (Illizi)", dhd: 600 }
-                ]
-            },
-            {
-                code: "34", name: "برج بوعريريج",
-                dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "برج بوعريريج (Bordj Bou Arreridj)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "35", name: "بومرداس",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "بومرداس (Boumerdes)", dhd: 400, zr: 530 },
-                    { name: "برج منايل (Bordj Menaiel)", dhd: 400, zr: 530 },
-                    { name: "دلس (Dellys)", zr: 530 }
-                ]
-            },
-            {
-                code: "36", name: "الطارف",
-                dhdDesk: null, dhdHome: 800, zrDesk: 530, zrHome: 750,
-                offices: [
-                    { name: "الطارف (El Tarf)", zr: 530 }
-                ]
-            },
-            {
-                code: "37", name: "تندوف",
-                dhdDesk: 600, dhdHome: 1300, zrDesk: null, zrHome: null,
-                offices: [
-                    { name: "تندوف (Tindouf)", dhd: 600 }
-                ]
-            },
-            {
-                code: "38", name: "تيسمسيلت",
-                dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "تيسمسيلت (Tissemsilt)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "39", name: "الوادي",
-                dhdDesk: 500, dhdHome: 800, zrDesk: 680, zrHome: 950,
-                offices: [
-                    { name: "الوادي (El Oued)", dhd: 500, zr: 680 }
-                ]
-            },
-            {
-                code: "40", name: "خنشلة",
-                dhdDesk: 500, dhdHome: 600, zrDesk: 530, zrHome: 600,
-                offices: [
-                    { name: "خنشلة (Khenchela)", dhd: 500, zr: 530 }
-                ]
-            },
-            {
-                code: "41", name: "سوق أهراس",
-                dhdDesk: 500, dhdHome: 700, zrDesk: 530, zrHome: 700,
-                offices: [
-                    { name: "سوق أهراس (Souk Ahras)", dhd: 500, zr: 530 }
-                ]
-            },
-            {
-                code: "42", name: "تيبازة",
-                dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "تيبازة (Tipaza)", zr: 530 },
-                    { name: "القليعة (Kolea)", zr: 530 }
-                ]
-            },
-            {
-                code: "43", name: "ميلة",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 700,
-                offices: [
-                    { name: "ميلة (Mila)", dhd: 400, zr: 530 }
-                ]
-            },
-            {
-                code: "44", name: "عين الدفلى",
-                dhdDesk: 500, dhdHome: 1000, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "عين الدفلى (Ain Defla)", dhd: 500, zr: 530 },
-                    { name: "العطاف (El Attaf)", dhd: 500 },
-                    { name: "خميس مليانة (Khemis Miliana)", dhd: 500 }
-                ]
-            },
-            {
-                code: "45", name: "النعامة",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 680, zrHome: 1100,
-                offices: [
-                    { name: "المشرية (Mecheria)", dhd: 400 }
-                ]
-            },
-            {
-                code: "46", name: "عين تموشنت",
-                dhdDesk: 500, dhdHome: 900, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "عين تموشنت (Ain Temouchent)", dhd: 500, zr: 530 }
-                ]
-            },
-            {
-                code: "47", name: "غرداية",
-                dhdDesk: 400, dhdHome: 700, zrDesk: 680, zrHome: 950,
-                offices: [
-                    { name: "غرداية (Ghardaia)", dhd: 400, zr: 680 }
-                ]
-            },
-            {
-                code: "48", name: "غليزان",
-                dhdDesk: null, dhdHome: 1300, zrDesk: 530, zrHome: 800,
-                offices: [
-                    { name: "غليزان (Relizane)", zr: 530 }
-                ]
-            },
-            {
-                code: "49", name: "تيميمون",
-                dhdDesk: null, dhdHome: 900, zrDesk: 980, zrHome: 1400,
-                offices: [
-                    { name: "تيميمون (Timimoun)", zr: 980 }
-                ]
-            },
-            {
-                code: "51", name: "أولاد جلال",
-                dhdDesk: null, dhdHome: 1100, zrDesk: 580, zrHome: 950,
-                offices: [
-                    { name: "أولاد جلال (Ouled Djellal)", zr: 580 }
-                ]
-            },
-            {
-                code: "52", name: "بني عباس",
-                dhdDesk: 600, dhdHome: 1300, zrDesk: 980, zrHome: 1200,
-                offices: [
-                    { name: "بني عباس (Beni Abbes)", dhd: 600, zr: 980 }
-                ]
-            },
-            {
-                code: "53", name: "عين صالح",
-                dhdDesk: null, dhdHome: 900, zrDesk: 1130, zrHome: 1600,
-                offices: [
-                    { name: "عين صالح (In Salah)", zr: 1130 }
-                ]
-            },
-            {
-                code: "54", name: "عين قزام",
-                dhdDesk: null, dhdHome: null, zrDesk: null, zrHome: 1600,
-                offices: []
-            },
-            {
-                code: "55", name: "تقرت",
-                dhdDesk: null, dhdHome: 900, zrDesk: 680, zrHome: 950,
-                offices: [
-                    { name: "تقرت (Touggourt)", zr: 680 }
-                ]
-            },
-            {
-                code: "57", name: "المغير",
-                dhdDesk: 500, dhdHome: 1000, zrDesk: null, zrHome: 950,
-                offices: [
-                    { name: "المغير (El Meghaier)", dhd: 500 }
-                ]
-            },
-            {
-                code: "58", name: "المنيعة",
-                dhdDesk: null, dhdHome: null, zrDesk: 680, zrHome: 1000,
-                offices: [
-                    { name: "المنيعة (El Meniaa)", zr: 680 }
-                ]
-            }
+            { code: "01", name: "أدرار", dhdDesk: 600, dhdHome: 1100, zrDesk: 980, zrHome: 1400, offices: [{ name: "أدرار (Adrar)", dhd: 600, zr: 980 }] },
+            { code: "02", name: "الشلف", dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800, offices: [{ name: "الشلف (Chlef)", dhd: 400, zr: 530 }, { name: "تنس (Tenes)", dhd: 400, zr: 530 }] },
+            { code: "03", name: "الأغواط", dhdDesk: 500, dhdHome: 900, zrDesk: 680, zrHome: 950, offices: [{ name: "الأغواط (Laghouat)", dhd: 500, zr: 680 }] },
+            { code: "04", name: "أم البواقي", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 700, offices: [{ name: "أم البواقي (Oum El Bouaghi)", dhd: 400, zr: 530 }, { name: "عين فكرون (Ain Fekroune)", dhd: 400 }, { name: "عين البيضاء (Ain Beida)", zr: 530 }] },
+            { code: "05", name: "باتنة", dhdDesk: 400, dhdHome: 450, zrDesk: 380, zrHome: 500, offices: [{ name: "باتنة (Batna)", dhd: 400, zr: 380 }, { name: "بريكة (Barika)", dhd: 400 }, { name: "عين توتة (Ain Touta)", zr: 380 }] },
+            { code: "06", name: "بجاية", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750, offices: [{ name: "بجاية (Bejaia)", dhd: 400, zr: 530 }, { name: "أقبو (Akbou)", dhd: 400, zr: 530 }, { name: "خراطة (Kherrata)", dhd: 400 }, { name: "سوق الاثنين (Souk El Tenine)", zr: 530 }] },
+            { code: "07", name: "بسكرة", dhdDesk: 500, dhdHome: 650, zrDesk: 580, zrHome: 800, offices: [{ name: "بسكرة (Biskra)", dhd: 500, zr: 580 }, { name: "طولقة (Tolga)", zr: 580 }] },
+            { code: "08", name: "بشار", dhdDesk: 600, dhdHome: 1100, zrDesk: 730, zrHome: 1100, offices: [{ name: "بشار (Bechar)", dhd: 600, zr: 730 }] },
+            { code: "09", name: "البليدة", dhdDesk: 400, dhdHome: 500, zrDesk: 530, zrHome: 750, offices: [{ name: "البليدة (Blida)", dhd: 400, zr: 530 }, { name: "بني مراد (Beni Mered)", dhd: 400 }, { name: "بوفاريك (Boufarik)", dhd: 400 }, { name: "بوعينان (Bouinan)", dhd: 400 }, { name: "أولاد يعيش (Ouled Yaich)", dhd: 400 }, { name: "موزاية (Mouzaia)", zr: 530 }, { name: "بوقرة (Bougara)", zr: 530 }] },
+            { code: "10", name: "البويرة", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750, offices: [{ name: "البويرة (Bouira)", dhd: 400, zr: 530 }, { name: "الأخضرية (Lakhdaria)", zr: 530 }] },
+            { code: "11", name: "تمنراست", dhdDesk: 800, dhdHome: 1300, zrDesk: 1130, zrHome: 1600, offices: [{ name: "تمنراست (Tamanrasset)", dhd: 800, zr: 1130 }] },
+            { code: "12", name: "تبسة", dhdDesk: 500, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "تبسة (Tebessa)", dhd: 500, zr: 530 }, { name: "بئر العاتر (Bir El Ater)", dhd: 500 }] },
+            { code: "13", name: "تلمسان", dhdDesk: 400, dhdHome: 800, zrDesk: 630, zrHome: 950, offices: [{ name: "تلمسان (Tlemcen)", dhd: 400 }, { name: "سبدو (Sebdou)", dhd: 400 }, { name: "مغنية (Maghnia)", zr: 630 }] },
+            { code: "14", name: "تيارت", dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800, offices: [{ name: "تيارت (Tiaret)", dhd: 400, zr: 530 }, { name: "قصر الشلالة (Ksar Chellala)", dhd: 400 }] },
+            { code: "15", name: "تيزي وزو", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "تيزي وزو (Tizi Ouzou)", dhd: 400, zr: 530 }, { name: "ذراع بن خدة (Draa Ben Khedda)", zr: 530 }] },
+            { code: "16", name: "الجزائر العاصمة", dhdDesk: 350, dhdHome: 500, zrDesk: 530, zrHome: 600, offices: [{ name: "الرغاية (Reghaia)", dhd: 350, zr: 530 }, { name: "القبة (Kouba)", dhd: 350, zr: 530 }, { name: "بئر توتة (Bir Touta)", dhd: 350, zr: 530 }, { name: "الجمهورية / الكاليتوس (Les Eucalyptus)", dhd: 350, zr: 530 }, { name: "باب الوادي (Bab El Oued)", dhd: 350 }, { name: "باب الزوار (Bab Ezzouar)", dhd: 350 }, { name: "الشراقة (Cheraga)", dhd: 350 }, { name: "جسر قسنطينة (Djasr Kasentina)", dhd: 350 }, { name: "الدرارية (Draria)", dhd: 350 }, { name: "أولاد فايت (Ouled Fayet)", zr: 530 }, { name: "برج الكيفان (Bordj El Kiffan)", zr: 530 }, { name: "براقي (Baraki)", zr: 530 }, { name: "بئر خادم (Birkhadem)", zr: 530 }] },
+            { code: "17", name: "الجلفة", dhdDesk: 500, dhdHome: 900, zrDesk: 680, zrHome: 950, offices: [{ name: "الجلفة (Djelfa)", dhd: 500, zr: 680 }, { name: "عين وسارة (Ain Oussera)", dhd: 500 }, { name: "حاسي بحبح (Hassi Bahbah)", dhd: 500 }] },
+            { code: "18", name: "جيجل", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "جيجل (Jijel)", dhd: 400, zr: 530 }, { name: "الطاهير (Taher)", zr: 530 }] },
+            { code: "19", name: "سطيف", dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 750, offices: [{ name: "سطيف (Setif)", dhd: 400, zr: 530 }, { name: "العلمة (El Eulma)", dhd: 400, zr: 530 }] },
+            { code: "20", name: "سعيدة", dhdDesk: 400, dhdHome: 800, zrDesk: 580, zrHome: 800, offices: [{ name: "سعيدة (Saida)", dhd: 400, zr: 580 }] },
+            { code: "21", name: "سكيكدة", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750, offices: [{ name: "سكيكدة (Skikda)", dhd: 400, zr: 530 }, { name: "العزابة / الحروش (El Arrouch)", dhd: 400 }] },
+            { code: "22", name: "سيدي بلعباس", dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800, offices: [{ name: "سيدي بلعباس (Sidi Bel Abbes)", dhd: 400 }, { name: "بن باديس (Ben Badis)", dhd: 400 }, { name: "المقطع - سيدي بلعباس (La Macta3)", zr: 530 }, { name: "بن حمودة - سيدي بلعباس (Benhamoud)", zr: 530 }] },
+            { code: "23", name: "عنابة", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750, offices: [{ name: "عنابة (Annaba)", dhd: 400, zr: 530 }, { name: "البوني (El Bouni)", dhd: 400, zr: 530 }] },
+            { code: "24", name: "قالمة", dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 750, offices: [{ name: "قالمة (Guelma)", dhd: 400, zr: 530 }] },
+            { code: "25", name: "قسنطينة", dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 750, offices: [{ name: "قسنطينة (Constantine)", dhd: 400 }, { name: "الخروب (El Khroub)", dhd: 400 }, { name: "المنظر الجميل (Belle Vue)", zr: 530 }, { name: "المدينة الجديدة (Nouvelle Ville)", zr: 530 }, { name: "زواغي (Zouaghi)", zr: 530 }] },
+            { code: "26", name: "المدية", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "المدية (Medea)", dhd: 400, zr: 530 }, { name: "القطب الجامعي (Pole Universitaire)", zr: 530 }] },
+            { code: "27", name: "مستغانم", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "مستغانم (Mostaganem)", dhd: 400, zr: 530 }, { name: "مزغران (Mazagran)", dhd: 400 }] },
+            { code: "28", name: "المسيلة", dhdDesk: 400, dhdHome: 650, zrDesk: 580, zrHome: 800, offices: [{ name: "المسيلة (M'sila)", dhd: 400, zr: 580 }, { name: "بوسعادة (Bou Saada)", dhd: 400, zr: 580 }] },
+            { code: "29", name: "معسكر", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "معسكر (Mascara)", zr: 530 }] },
+            { code: "30", name: "ورقلة", dhdDesk: 500, dhdHome: 900, zrDesk: 680, zrHome: 950, offices: [{ name: "ورقلة (Ouargla)", dhd: 500, zr: 680 }, { name: "حاسي مسعود (Hassi Messaoud)", dhd: 500, zr: 680 }] },
+            { code: "31", name: "وهران", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 800, offices: [{ name: "وهران (Oran)", dhd: 400 }, { name: "بئر الجير (Bir El Djir)", dhd: 400 }, { name: "سيدي الشامي (Sidi Chami)", dhd: 400 }, { name: "مارافال (Maraval)", zr: 530 }, { name: "كاناستال (Canastel)", zr: 530 }] },
+            { code: "32", name: "البيض", dhdDesk: 500, dhdHome: 1000, zrDesk: 680, zrHome: 1100, offices: [{ name: "البيض (El Bayadh)", dhd: 500, zr: 680 }] },
+            { code: "33", name: "إليزي", dhdDesk: 600, dhdHome: 1300, zrDesk: null, zrHome: null, offices: [{ name: "إليزي (Illizi)", dhd: 600 }] },
+            { code: "34", name: "برج بوعريريج", dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 750, offices: [{ name: "برج بوعريريج (Bordj Bou Arreridj)", dhd: 400, zr: 530 }] },
+            { code: "35", name: "بومرداس", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 750, offices: [{ name: "بومرداس (Boumerdes)", dhd: 400, zr: 530 }, { name: "برج منايل (Bordj Menaiel)", dhd: 400, zr: 530 }, { name: "دلس (Dellys)", zr: 530 }] },
+            { code: "36", name: "الطارف", dhdDesk: null, dhdHome: 800, zrDesk: 530, zrHome: 750, offices: [{ name: "الطارف (El Tarf)", zr: 530 }] },
+            { code: "37", name: "تندوف", dhdDesk: 600, dhdHome: 1300, zrDesk: null, zrHome: null, offices: [{ name: "تندوف (Tindouf)", dhd: 600 }] },
+            { code: "38", name: "تيسمسيلت", dhdDesk: 400, dhdHome: 800, zrDesk: 530, zrHome: 800, offices: [{ name: "تيسمسيلت (Tissemsilt)", dhd: 400, zr: 530 }] },
+            { code: "39", name: "الوادي", dhdDesk: 500, dhdHome: 800, zrDesk: 680, zrHome: 950, offices: [{ name: "الوادي (El Oued)", dhd: 500, zr: 680 }] },
+            { code: "40", name: "خنشلة", dhdDesk: 500, dhdHome: 600, zrDesk: 530, zrHome: 600, offices: [{ name: "خنشلة (Khenchela)", dhd: 500, zr: 530 }] },
+            { code: "41", name: "سوق أهراس", dhdDesk: 500, dhdHome: 700, zrDesk: 530, zrHome: 700, offices: [{ name: "سوق أهراس (Souk Ahras)", dhd: 500, zr: 530 }] },
+            { code: "42", name: "تيبازة", dhdDesk: 400, dhdHome: 600, zrDesk: 530, zrHome: 800, offices: [{ name: "تيبازة (Tipaza)", zr: 530 }, { name: "القليعة (Kolea)", zr: 530 }] },
+            { code: "43", name: "ميلة", dhdDesk: 400, dhdHome: 700, zrDesk: 530, zrHome: 700, offices: [{ name: "ميلة (Mila)", dhd: 400, zr: 530 }] },
+            { code: "44", name: "عين الدفلى", dhdDesk: 500, dhdHome: 1000, zrDesk: 530, zrHome: 800, offices: [{ name: "عين الدفلى (Ain Defla)", dhd: 500, zr: 530 }, { name: "العطاف (El Attaf)", dhd: 500 }, { name: "خميس مليانة (Khemis Miliana)", dhd: 500 }] },
+            { code: "45", name: "النعامة", dhdDesk: 400, dhdHome: 700, zrDesk: 680, zrHome: 1100, offices: [{ name: "المشرية (Mecheria)", dhd: 400 }] },
+            { code: "46", name: "عين تموشنت", dhdDesk: 500, dhdHome: 900, zrDesk: 530, zrHome: 800, offices: [{ name: "عين تموشنت (Ain Temouchent)", dhd: 500, zr: 530 }] },
+            { code: "47", name: "غرداية", dhdDesk: 400, dhdHome: 700, zrDesk: 680, zrHome: 950, offices: [{ name: "غرداية (Ghardaia)", dhd: 400, zr: 680 }] },
+            { code: "48", name: "غليزان", dhdDesk: null, dhdHome: 1300, zrDesk: 530, zrHome: 800, offices: [{ name: "غليزان (Relizane)", zr: 530 }] },
+            { code: "49", name: "تيميمون", dhdDesk: null, dhdHome: 900, zrDesk: 980, zrHome: 1400, offices: [{ name: "تيميمون (Timimoun)", zr: 980 }] },
+            { code: "51", name: "أولاد جلال", dhdDesk: null, dhdHome: 1100, zrDesk: 580, zrHome: 950, offices: [{ name: "أولاد جلال (Ouled Djellal)", zr: 580 }] },
+            { code: "52", name: "بني عباس", dhdDesk: 600, dhdHome: 1300, zrDesk: 980, zrHome: 1200, offices: [{ name: "بني عباس (Beni Abbes)", dhd: 600, zr: 980 }] },
+            { code: "53", name: "عين صالح", dhdDesk: null, dhdHome: 900, zrDesk: 1130, zrHome: 1600, offices: [{ name: "عين صالح (In Salah)", zr: 1130 }] },
+            { code: "54", name: "عين قزام", dhdDesk: null, dhdHome: null, zrDesk: null, zrHome: 1600, offices: [] },
+            { code: "55", name: "تقرت", dhdDesk: null, dhdHome: 900, zrDesk: 680, zrHome: 950, offices: [{ name: "تقرت (Touggourt)", zr: 680 }] },
+            { code: "57", name: "المغير", dhdDesk: 500, dhdHome: 1000, zrDesk: null, zrHome: 950, offices: [{ name: "المغير (El Meghaier)", dhd: 500 }] },
+            { code: "58", name: "المنيعة", dhdDesk: null, dhdHome: null, zrDesk: 680, zrHome: 1000, offices: [{ name: "المنيعة (El Meniaa)", zr: 680 }] }
         ];
 
         let cart = [];
@@ -1194,6 +804,7 @@
         const communeInput = document.getElementById("custCommune");
         const cartCountEl = document.getElementById("cartCount");
         const toastEl = document.getElementById("toastMsg");
+        const submitBtn = document.getElementById("submitOrderBtn");
 
         let toastTimer = null;
         function showToast(msg) {
@@ -1536,38 +1147,68 @@
                 .map(i => `${i.product.name} (الكمية: ${i.qty} - السعر: ${i.product.price * i.qty} دج)`)
                 .join(" | ");
 
-            const payload = new FormData();
-            payload.append("المنتجات", itemsTextSummary);
-            payload.append("إجمالي القطع", String(totalQty));
-            payload.append("الزبون", name);
-            payload.append("الهاتف", phone);
-            payload.append("الولاية", `${w.name} - ${w.code}`);
-            if (deliveryType === "home") {
-                payload.append("البلدية", commune);
-            }
-            payload.append("طريقة التوصيل", deliveryLabel);
-            payload.append("شركة التوصيل", info.carrier);
-            payload.append("سعر المنتجات", `${subTotal} دج`);
-            payload.append("تكلفة التوصيل", `${info.shipping} دج`);
-            payload.append("المبلغ الإجمالي", `${total} دج`);
-            if (note) payload.append("ملاحظة", note);
+            const jsonPayload = {
+                name: name,
+                phone: phone,
+                wilaya: `${w.name} - ${w.code}`,
+                commune: commune,
+                deliveryLabel: deliveryLabel,
+                carrier: info.carrier,
+                itemsSummary: itemsTextSummary,
+                subTotal: `${subTotal} دج`,
+                shipping: `${info.shipping} دج`,
+                grandTotal: `${total} دج`,
+                note: note,
+                items: checkoutItems.map(i => ({
+                    id: i.product.id,
+                    qty: i.qty
+                }))
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "جاري إرسال الطلب...";
 
             try {
-                const response = await fetch("https://script.google.com/macros/s/AKfycbx9QwRoTsSgMwH4DayLsMR3IMI9RYVNKVD3j9IBW40zhrsSBlXOOTAFFBH993mbgie6/exec", {
-                    method: "POST",
-                    body: payload,
-                    headers: { "Accept": "application/json" }
-                });
-                if (!response.ok) {
-                    alert("تعذر إرسال الطلب حالياً، يرجى المحاولة مرة أخرى.");
-                    return;
+                if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL")) {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(jsonPayload)
+                    });
                 }
+
+                const formData = new FormData();
+                formData.append("المنتجات", itemsTextSummary);
+                formData.append("إجمالي القطع", String(totalQty));
+                formData.append("الزبون", name);
+                formData.append("الهاتف", phone);
+                formData.append("الولاية", `${w.name} - ${w.code}`);
+                if (deliveryType === "home") {
+                    formData.append("البلدية", commune);
+                }
+                formData.append("طريقة التوصيل", deliveryLabel);
+                formData.append("شركة التوصيل", info.carrier);
+                formData.append("سعر المنتجات", `${subTotal} دج`);
+                formData.append("تكلفة التوصيل", `${info.shipping} دج`);
+                formData.append("المبلغ الإجمالي", `${total} دج`);
+                if (note) formData.append("ملاحظة", note);
+
+                fetch(FORMSPREE_URL, {
+                    method: "POST",
+                    body: formData,
+                    headers: { "Accept": "application/json" }
+                }).catch(() => {});
             } catch (err) {
-                alert("حدث خطأ في الاتصال بالإنترنت، يرجى المحاولة مرة أخرى.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "تأكيد الطلب الآن ✓";
+                alert("حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى.");
                 return;
             }
 
-            // تفريغ السلة إذا تم الطلب من السلة
+            submitBtn.disabled = false;
+            submitBtn.textContent = "تأكيد الطلب الآن ✓";
+
             if (cart.length > 0 && checkoutItems.length > 1) {
                 cart = [];
                 updateCartBadge();
@@ -1598,3 +1239,4 @@
     </script>
 </body>
 </html>
+          
