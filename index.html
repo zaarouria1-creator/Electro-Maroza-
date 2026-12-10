@@ -692,65 +692,63 @@
         let checkoutItems = [];
 
         const wilayas = [
-            { code: "01", name: "أدرار", dhdDesk: 600, dhdHome: 1100, zrDesk: 500, zrHome: 950 },
-            { code: "02", name: "الشلف", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "03", name: "الأغواط", dhdDesk: 500, dhdHome: 800, zrDesk: 450, zrHome: 700 },
-            { code: "04", name: "أم البواقي", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "05", name: "باتنة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "06", name: "بجاية", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "07", name: "بسكرة", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "08", name: "بشار", dhdDesk: 650, dhdHome: 1150, zrDesk: 550, zrHome: 1000 },
-            { code: "09", name: "البليدة", dhdDesk: 350, dhdHome: 550, zrDesk: 300, zrHome: 450 },
-            { code: "10", name: "البويرة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "11", name: "تمنراست", dhdDesk: 750, dhdHome: 1300, zrDesk: 650, zrHome: 1150 },
-            { code: "12", name: "تبسة", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "13", name: "تلمسان", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "14", name: "تيارت", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "15", name: "تيزي وزو", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "16", name: "الجزائر", dhdDesk: 350, dhdHome: 500, zrDesk: 300, zrHome: 450 },
-            { code: "17", name: "الجلفة", dhdDesk: 500, dhdHome: 800, zrDesk: 450, zrHome: 700 },
-            { code: "18", name: "جيجل", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "19", name: "سطيف", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "20", name: "سعيدة", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "21", name: "سكيكدة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "22", name: "سيدي بلعباس", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "23", name: "عنابة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "24", name: "قالمة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "25", name: "قسنطينة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "26", name: "المدية", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "27", name: "مستغانم", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "28", name: "المسيلة", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "29", name: "معسكر", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "30", name: "ورقلة", dhdDesk: 550, dhdHome: 900, zrDesk: 500, zrHome: 800 },
-            { code: "31", name: "وهران", dhdDesk: 350, dhdHome: 550, zrDesk: 300, zrHome: 500 },
-            { code: "32", name: "البيض", dhdDesk: 550, dhdHome: 900, zrDesk: 500, zrHome: 800 },
-            { code: "33", name: "إليزي", dhdDesk: 750, dhdHome: 1300, zrDesk: 650, zrHome: 1150 },
-            { code: "34", name: "برج بوعريريج", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "35", name: "بومرداس", dhdDesk: 350, dhdHome: 550, zrDesk: 300, zrHome: 450 },
-            { code: "36", name: "الطارف", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "37", name: "تندوف", dhdDesk: 700, dhdHome: 1200, zrDesk: 600, zrHome: 1050 },
-            { code: "38", name: "تيسمسيلت", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "39", name: "الوادي", dhdDesk: 500, dhdHome: 850, zrDesk: 450, zrHome: 750 },
-            { code: "40", name: "خنشلة", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "41", name: "سوق أهراس", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "42", name: "تيبازة", dhdDesk: 350, dhdHome: 550, zrDesk: 300, zrHome: 450 },
-            { code: "43", name: "ميلة", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "44", name: "عين الدفلى", dhdDesk: 400, dhdHome: 650, zrDesk: 350, zrHome: 550 },
-            { code: "45", name: "النعامة", dhdDesk: 600, dhdHome: 1000, zrDesk: 500, zrHome: 850 },
-            { code: "46", name: "عين تموشنت", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "47", name: "غرداية", dhdDesk: 550, dhdHome: 900, zrDesk: 500, zrHome: 800 },
-            { code: "48", name: "غليزان", dhdDesk: 450, dhdHome: 750, zrDesk: 400, zrHome: 650 },
-            { code: "49", name: "تيميمون", dhdDesk: 650, dhdHome: 1150, zrDesk: 550, zrHome: 1000 },
-            { code: "50", name: "برج باجي مختار", dhdDesk: 750, dhdHome: 1300, zrDesk: 650, zrHome: 1150 },
-            { code: "51", name: "أولاد جلال", dhdDesk: 500, dhdHome: 800, zrDesk: 450, zrHome: 700 },
-            { code: "52", name: "بني عباس", dhdDesk: 650, dhdHome: 1150, zrDesk: 550, zrHome: 1000 },
-            { code: "53", name: "عين صالح", dhdDesk: 750, dhdHome: 1300, zrDesk: 650, zrHome: 1150 },
-            { code: "54", name: "عين قزام", dhdDesk: 750, dhdHome: 1300, zrDesk: 650, zrHome: 1150 },
-            { code: "55", name: "تقرت", dhdDesk: 550, dhdHome: 900, zrDesk: 500, zrHome: 800 },
-            { code: "56", name: "جانت", dhdDesk: 750, dhdHome: 1300, zrDesk: 650, zrHome: 1150 },
-            { code: "57", name: "المغير", dhdDesk: 500, dhdHome: 850, zrDesk: 450, zrHome: 750 },
-            { code: "58", name: "المنيعة", dhdDesk: 600, dhdHome: 1000, zrDesk: 500, zrHome: 850 }
-        ];
+  { code: "01", name: "أدرار", dhdHome: 1100, zrHome: 1400, dhdDesk: 600, zrDesk: 980 },
+  { code: "02", name: "الشلف", dhdHome: 800, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "03", name: "الأغواط", dhdHome: 900, zrHome: 950, dhdDesk: 500, zrDesk: 680 },
+  { code: "04", name: "أم البواقي", dhdHome: 700, zrHome: 700, dhdDesk: 400, zrDesk: 530 },
+  { code: "05", name: "باتنة", dhdHome: 450, zrHome: 500, dhdDesk: 400, zrDesk: 380 },
+  { code: "06", name: "بجاية", dhdHome: 700, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "07", name: "بسكرة", dhdHome: 650, zrHome: 800, dhdDesk: 500, zrDesk: 580 },
+  { code: "08", name: "بشار", dhdHome: 1100, zrHome: 1100, dhdDesk: 600, zrDesk: 730 },
+  { code: "09", name: "البليدة", dhdHome: 500, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "10", name: "البويرة", dhdHome: 700, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "11", name: "تمنراست", dhdHome: 1300, zrHome: 1600, dhdDesk: 800, zrDesk: 1130 },
+  { code: "12", name: "تبسة", dhdHome: 700, zrHome: 800, dhdDesk: 500, zrDesk: 530 },
+  { code: "13", name: "تلمسان", dhdHome: 800, zrHome: 950, dhdDesk: 400, zrDesk: 630 },
+  { code: "14", name: "تيارت", dhdHome: 800, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "15", name: "تيزي وزو", dhdHome: 700, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "16", name: "الجزائر", dhdHome: 500, zrHome: 600, dhdDesk: 350, zrDesk: 530 },
+  { code: "17", name: "الجلفة", dhdHome: 900, zrHome: 950, dhdDesk: 500, zrDesk: 680 },
+  { code: "18", name: "جيجل", dhdHome: 700, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "19", name: "سطيف", dhdHome: 600, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "20", name: "سعيدة", dhdHome: 800, zrHome: 800, dhdDesk: 400, zrDesk: 580 },
+  { code: "21", name: "سكيكدة", dhdHome: 700, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "22", name: "سيدي بلعباس", dhdHome: 800, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "23", name: "عنابة", dhdHome: 700, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "24", name: "قالمة", dhdHome: 800, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "25", name: "قسنطينة", dhdHome: 600, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "26", name: "المدية", dhdHome: 700, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "27", name: "مستغانم", dhdHome: 700, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "28", name: "المسيلة", dhdHome: 650, zrHome: 800, dhdDesk: 400, zrDesk: 580 },
+  { code: "29", name: "معسكر", dhdHome: 700, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "30", name: "ورقلة", dhdHome: 900, zrHome: 950, dhdDesk: 500, zrDesk: 680 },
+  { code: "31", name: "وهران", dhdHome: 700, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "32", name: "البيض", dhdHome: 1000, zrHome: 1100, dhdDesk: 500, zrDesk: 680 },
+  { code: "33", name: "إليزي", dhdHome: 1300, zrHome: null, dhdDesk: 600, zrDesk: null },
+  { code: "34", name: "برج بوعريريج", dhdHome: 600, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "35", name: "بومرداس", dhdHome: 700, zrHome: 750, dhdDesk: 400, zrDesk: 530 },
+  { code: "36", name: "الطارف", dhdHome: 800, zrHome: 750, dhdDesk: null, zrDesk: 530 },
+  { code: "37", name: "تندوف", dhdHome: 1300, zrHome: null, dhdDesk: 600, zrDesk: null },
+  { code: "38", name: "تيسمسيلت", dhdHome: 800, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "39", name: "الوادي", dhdHome: 800, zrHome: 950, dhdDesk: 500, zrDesk: 680 },
+  { code: "40", name: "خنشلة", dhdHome: 600, zrHome: 600, dhdDesk: 500, zrDesk: 530 },
+  { code: "41", name: "سوق أهراس", dhdHome: 700, zrHome: 700, dhdDesk: 500, zrDesk: 530 },
+  { code: "42", name: "تيبازة", dhdHome: 600, zrHome: 800, dhdDesk: 400, zrDesk: 530 },
+  { code: "43", name: "ميلة", dhdHome: 700, zrHome: 700, dhdDesk: 400, zrDesk: 530 },
+  { code: "44", name: "عين الدفلى", dhdHome: 1000, zrHome: 800, dhdDesk: 500, zrDesk: 530 },
+  { code: "45", name: "النعامة", dhdHome: 700, zrHome: 1100, dhdDesk: 400, zrDesk: 680 },
+  { code: "46", name: "عين تموشنت", dhdHome: 900, zrHome: 800, dhdDesk: 500, zrDesk: 530 },
+  { code: "47", name: "غرداية", dhdHome: 700, zrHome: 950, dhdDesk: 400, zrDesk: 680 },
+  { code: "48", name: "غليزان", dhdHome: 1300, zrHome: 800, dhdDesk: null, zrDesk: 530 },
+  { code: "49", name: "تيميمون", dhdHome: 900, zrHome: 1400, dhdDesk: null, zrDesk: 980 },
+  { code: "51", name: "أولاد جلال", dhdHome: 1100, zrHome: 950, dhdDesk: null, zrDesk: 580 },
+  { code: "52", name: "بني عباس", dhdHome: 1300, zrHome: 1200, dhdDesk: 600, zrDesk: 980 },
+  { code: "53", name: "عين صالح", dhdHome: 900, zrHome: 1600, dhdDesk: null, zrDesk: 1130 },
+  { code: "54", name: "عين قزام", dhdHome: null, zrHome: 1600, dhdDesk: null, zrDesk: null },
+  { code: "55", name: "تقرت", dhdHome: 900, zrHome: 950, dhdDesk: null, zrDesk: 680 },
+  { code: "57", name: "المغير", dhdHome: 1000, zrHome: 950, dhdDesk: 500, zrDesk: null },
+  { code: "58", name: "المنيعة", dhdHome: 1000, zrHome: 1000, dhdDesk: 500, zrDesk: 680 }
+];
 
         const productsGridEl = document.getElementById("productsGrid");
         const wilayaSelectEl = document.getElementById("custWilaya");
@@ -1132,19 +1130,179 @@
             return opts[0];
         }
 
-       const wilayaOffices = {
-  "16": [
-    { place: "الجزائر الوسطى", dhdPrice: 350, zrPrice: 300 },
-    { place: "باب الزوار", dhdPrice: 350, zrPrice: null },
-    { place: "رويبة", dhdPrice: null, zrPrice: 300 }
+      const wilayaOffices = {
+  "01": [{ place: "أدرار (Adrar)", dhdPrice: 600, zrPrice: 980 }],
+  "02": [
+    { place: "الشلف (Chlef)", dhdPrice: 400, zrPrice: 530 },
+    { place: "تنس (Tenes)", dhdPrice: 400, zrPrice: 530 }
   ],
+  "03": [{ place: "الأغواط (Laghouat)", dhdPrice: 500, zrPrice: 680 }],
+  "04": [
+    { place: "أم البواقي (Oum El Bouaghi)", dhdPrice: 400, zrPrice: 530 },
+    { place: "عين البيضاء (Ain Beida)", dhdPrice: null, zrPrice: 530 },
+    { place: "عين فكرون (Ain Fekroune)", dhdPrice: 400, zrPrice: null }
+  ],
+  "05": [
+    { place: "باتنة (Batna)", dhdPrice: 400, zrPrice: 380 },
+    { place: "عين توتة (Ain Touta)", dhdPrice: null, zrPrice: 380 },
+    { place: "بريكة (Barika)", dhdPrice: 400, zrPrice: null }
+  ],
+  "06": [
+    { place: "بجاية (Bejaia)", dhdPrice: 400, zrPrice: 530 },
+    { place: "أقبو (Akbou)", dhdPrice: 400, zrPrice: 530 },
+    { place: "سوق الاثنين (Souk El Tenine)", dhdPrice: null, zrPrice: 530 },
+    { place: "خراطة (Kherrata)", dhdPrice: 400, zrPrice: null }
+  ],
+  "07": [
+    { place: "بسكرة (Biskra)", dhdPrice: 500, zrPrice: 580 },
+    { place: "طولقة (Tolga)", dhdPrice: null, zrPrice: 580 }
+  ],
+  "08": [{ place: "بشار (Bechar)", dhdPrice: 600, zrPrice: 730 }],
+  "09": [
+    { place: "البليدة (Blida)", dhdPrice: 400, zrPrice: 530 },
+    { place: "موزاية (Mouzaia)", dhdPrice: null, zrPrice: 530 },
+    { place: "بوقرة (Bougara)", dhdPrice: null, zrPrice: 530 },
+    { place: "بني مراد (Beni Mered)", dhdPrice: 400, zrPrice: null },
+    { place: "بوفاريك (Boufarik)", dhdPrice: 400, zrPrice: null },
+    { place: "بوعينان (Bouinan)", dhdPrice: 400, zrPrice: null },
+    { place: "أولاد يعيش (Ouled Yaich)", dhdPrice: 400, zrPrice: null }
+  ],
+  "10": [
+    { place: "البويرة (Bouira)", dhdPrice: 400, zrPrice: 530 },
+    { place: "الأخضرية (Lakhdaria)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "11": [{ place: "تمنراست (Tamanrasset)", dhdPrice: 800, zrPrice: 1130 }],
+  "12": [
+    { place: "تبسة (Tebessa)", dhdPrice: 500, zrPrice: null },
+    { place: "بئر العاتر (Bir El Ater)", dhdPrice: 500, zrPrice: null }
+  ],
+  "13": [
+    { place: "تلمسان (Tlemcen)", dhdPrice: 400, zrPrice: null },
+    { place: "مغنية (Maghnia)", dhdPrice: null, zrPrice: 630 },
+    { place: "سبدو (Sebdou)", dhdPrice: 400, zrPrice: null }
+  ],
+  "14": [
+    { place: "تيارت (Tiaret)", dhdPrice: 400, zrPrice: 530 },
+    { place: "قصر الشلالة (Ksar Chellala)", dhdPrice: 400, zrPrice: null }
+  ],
+  "15": [
+    { place: "تيزي وزو (Tizi Ouzou)", dhdPrice: 400, zrPrice: 530 },
+    { place: "ذراع بن خدة (Draa Ben Khedda)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "16": [
+    { place: "باب الزوار (Bab Ezzouar)", dhdPrice: 350, zrPrice: null },
+    { place: "القبة (Kouba)", dhdPrice: 350, zrPrice: 530 },
+    { place: "الرغاية (Reghaia)", dhdPrice: 350, zrPrice: 530 },
+    { place: "بئر توتة (Bir Touta)", dhdPrice: 350, zrPrice: 530 },
+    { place: "السمار / الكاليتوس (Les Eucalyptus)", dhdPrice: 350, zrPrice: 530 },
+    { place: "باب الواد (Bab El Oued)", dhdPrice: 350, zrPrice: null },
+    { place: "الشراقة (Cheraga)", dhdPrice: 350, zrPrice: null },
+    { place: "جسر قسنطينة (Djasr Kasentina)", dhdPrice: 350, zrPrice: null },
+    { place: "الدرارية (Draria)", dhdPrice: 350, zrPrice: null },
+    { place: "أولاد فايت (Ouled Fayet)", dhdPrice: null, zrPrice: 530 },
+    { place: "برج الكيفان (Bordj El Kiffan)", dhdPrice: null, zrPrice: 530 },
+    { place: "براقي (Baraki)", dhdPrice: null, zrPrice: 530 },
+    { place: "بئر خادم (Birkhadem)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "17": [
+    { place: "الجلفة (Djelfa)", dhdPrice: 500, zrPrice: 680 },
+    { place: "عين وسارة (Ain Oussera)", dhdPrice: 500, zrPrice: null },
+    { place: "حاسي بحبح (Hassi Bahbah)", dhdPrice: 500, zrPrice: null }
+  ],
+  "18": [
+    { place: "جيجل (Jijel)", dhdPrice: 400, zrPrice: 530 },
+    { place: "الطاهير (Taher)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "19": [
+    { place: "سطيف (Setif)", dhdPrice: 400, zrPrice: 530 },
+    { place: "العلمة (El Eulma)", dhdPrice: 400, zrPrice: 530 }
+  ],
+  "20": [{ place: "سعيدة (Saida)", dhdPrice: 400, zrPrice: 580 }],
+  "21": [
+    { place: "سكيكدة (Skikda)", dhdPrice: 400, zrPrice: 530 },
+    { place: "القل / العروش (El Arrouch)", dhdPrice: 400, zrPrice: null }
+  ],
+  "22": [
+    { place: "سيدي بلعباس (Sidi Bel Abbes)", dhdPrice: 400, zrPrice: 530 },
+    { place: "بن باديس (Ben Badis)", dhdPrice: 400, zrPrice: null }
+  ],
+  "23": [
+    { place: "عنابة (Annaba)", dhdPrice: 400, zrPrice: 530 },
+    { place: "البوني (El Bouni)", dhdPrice: 400, zrPrice: 530 }
+  ],
+  "24": [{ place: "قالمة (Guelma)", dhdPrice: 400, zrPrice: 530 }],
   "25": [
-    { place: "قسنطينة - وسط المدينة", dhdPrice: 400, zrPrice: 350 },
-    { place: "الخروب", dhdPrice: 400, zrPrice: null },
-    { place: "علي منجلي", dhdPrice: null, zrPrice: 350 }
-  ]
+    { place: "قسنطينة (Constantine)", dhdPrice: 400, zrPrice: 530 },
+    { place: "الخروب (El Khroub)", dhdPrice: 400, zrPrice: null },
+    { place: "المدينة الجديدة علي منجلي (Nouvelle Ville)", dhdPrice: null, zrPrice: 530 },
+    { place: "زواغي (Zouaghi)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "26": [
+    { place: "المدية (Medea)", dhdPrice: 400, zrPrice: 530 },
+    { place: "القطب الجامعي (Pole Universitaire)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "27": [
+    { place: "مستغانم (Mostaganem)", dhdPrice: 400, zrPrice: 530 },
+    { place: "مزغران (Mazagran)", dhdPrice: 400, zrPrice: null }
+  ],
+  "28": [
+    { place: "المسيلة (M'sila)", dhdPrice: 400, zrPrice: 580 },
+    { place: "بوسعادة (Bou Saada)", dhdPrice: 400, zrPrice: 580 }
+  ],
+  "29": [{ place: "معسكر (Mascara)", dhdPrice: null, zrPrice: 530 }],
+  "30": [
+    { place: "ورقلة (Ouargla)", dhdPrice: 500, zrPrice: 680 },
+    { place: "حاسي مسعود (Hassi Messaoud)", dhdPrice: 500, zrPrice: 680 }
+  ],
+  "31": [
+    { place: "وهران (Oran)", dhdPrice: 400, zrPrice: 530 },
+    { place: "بئر الجير (Bir El Djir)", dhdPrice: 400, zrPrice: null },
+    { place: "سيدي الشامي (Sidi Chami)", dhdPrice: 400, zrPrice: null },
+    { place: "مارافال (Maraval)", dhdPrice: null, zrPrice: 530 },
+    { place: "كاناستال (Canastel)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "32": [{ place: "البيض (El Bayadh)", dhdPrice: 500, zrPrice: 680 }],
+  "33": [{ place: "إليزي (Illizi)", dhdPrice: 600, zrPrice: null }],
+  "34": [{ place: "برج بوعريريج (Bordj Bou Arreridj)", dhdPrice: 400, zrPrice: 530 }],
+  "35": [
+    { place: "بومرداس (Boumerdes)", dhdPrice: 400, zrPrice: 530 },
+    { place: "برج منايل (Bordj Menaiel)", dhdPrice: 400, zrPrice: 530 },
+    { place: "دلس (Dellys)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "36": [{ place: "الطارف (El Tarf)", dhdPrice: null, zrPrice: 530 }],
+  "37": [{ place: "تندوف (Tindouf)", dhdPrice: 600, zrPrice: null }],
+  "38": [{ place: "تيسمسيلت (Tissemsilt)", dhdPrice: 400, zrPrice: 530 }],
+  "39": [{ place: "الوادي (El Oued)", dhdPrice: 500, zrPrice: 680 }],
+  "40": [{ place: "خنشلة (Khenchela)", dhdPrice: 500, zrPrice: 530 }],
+  "41": [{ place: "سوق أهراس (Souk Ahras)", dhdPrice: 500, zrPrice: 530 }],
+  "42": [
+    { place: "تيبازة (Tipaza)", dhdPrice: null, zrPrice: 530 },
+    { place: "القليعة (Kolea)", dhdPrice: null, zrPrice: 530 }
+  ],
+  "43": [{ place: "ميلة (Mila)", dhdPrice: 400, zrPrice: 530 }],
+  "44": [
+    { place: "عين الدفلى (Ain Defla)", dhdPrice: 500, zrPrice: 530 },
+    { place: "العطاف (El Attaf)", dhdPrice: 500, zrPrice: null },
+    { place: "خميس مليانة (Khemis Miliana)", dhdPrice: 500, zrPrice: null }
+  ],
+  "45": [
+    { place: "المشرية (Mecheria)", dhdPrice: 400, zrPrice: null },
+    { place: "مكتب الولاية — النعامة (Naama)", dhdPrice: null, zrPrice: 680 }
+  ],
+  "46": [{ place: "عين تموشنت (Ain Temouchent)", dhdPrice: 500, zrPrice: 530 }],
+  "47": [{ place: "غرداية (Ghardaia)", dhdPrice: 400, zrPrice: 680 }],
+  "48": [{ place: "غليزان (Relizane)", dhdPrice: null, zrPrice: 530 }],
+  "49": [{ place: "تيميمون (Timimoun)", dhdPrice: null, zrPrice: 980 }],
+  "51": [{ place: "أولاد جلال (Ouled Djellal)", dhdPrice: null, zrPrice: 580 }],
+  "52": [
+    { place: "مكتب الولاية — بني عباس (Beni Abbes)", dhdPrice: 600, zrPrice: 980 }
+  ],
+  "53": [{ place: "عين صالح (In Salah)", dhdPrice: null, zrPrice: 1130 }],
+  "54": [],
+  "55": [{ place: "تقرت (Touggourt)", dhdPrice: null, zrPrice: 680 }],
+  "57": [{ place: "مكتب الولاية — المغير (El Meghaier)", dhdPrice: 500, zrPrice: null }],
+  "58": [{ place: "المنيعة (El Meniaa)", dhdPrice: 500, zrPrice: 680 }]
 };
-
 function pickBestCarrierForOffice(office) {
   const candidates = [];
   if (typeof office.dhdPrice === "number") {
