@@ -829,7 +829,7 @@ function addToCart(prodId, openCartAfter = false) {
 
   updateCartBadge();
   renderCartModal();
-  showToast(`تمت إضافة "${prod.Name}" إلى السلة`);
+  showToast(`تمت إضافة "${prod.name}" إلى السلة`);
   if (openCartAfter) openCartModal();
 }
 
@@ -889,9 +889,9 @@ function renderCartModal() {
       <div class="cart-item">
         <img src="${item.product.Image || ""}" alt="${item.product.Name}" class="cart-item-img" onerror="this.style.display='none'">
         <div class="cart-item-info">
-        <div class="cart-item-title">${item.product.Name}</div>
-          <div class="cart-item-title">${item.product.Name}</div>
-          <div class="cart-item-sub">${Number(item.product.Price).toLocaleString()} دج × ${item.qty} = <b>${lineTotal.toLocaleString()} دج</b></div>
+        <div class="cart-item-title">${item.product.name}</div>
+          <div class="cart-item-title">${item.product.name}</div>
+          <div class="cart-item-sub">${Number(item.product.price).toLocaleString()} دج × ${item.qty} = <b>${lineTotal.toLocaleString()} دج</b></div>
         </div>
         <div class="qty-controls">
           <button type="button" class="qty-btn" onclick="changeCartQty(${item.product.id}, -1)">-</button>
