@@ -801,13 +801,26 @@ function showToast(msg) {
   }, 2400);
 }
 
+function getProdTitle(prod) {
+  return prod.name || prod.Name || "";
+}
+
+function getProdPrice(prod) {
+  return Number(prod.price ?? prod.Price ?? 0);
+}
+
+function getProdImg(prod) {
+  return prod.img || prod.Image || "";
+}
+
 function updateCartBadge() {
-  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-  if (cartCountEl) cartCountEl.textContent = totalQty;
+  const badge = document.getElementById("cartCount");
+  const totalQty = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+  if (badge) badge.textContent = totalQty;
 }
 
 function addToCart(prodId, openCartAfter = false) {
-  const prod = products.find(p => Number(p.id) === Number(prodId));
+  const prod = products.find(p => String(p.id) === String(prodId));
   if (!prod) return;
 
   const stock = Number(prod.stock ?? 999);
@@ -816,7 +829,7 @@ function addToCart(prodId, openCartAfter = false) {
     return;
   }
 
-  const existing = cart.find(item => Number(item.product.id) === Number(prodId));
+  const existing = cart.find(item => String(item.product.id) === String(prodId));
   if (existing) {
     if (existing.qty >= stock) {
       showToast("وصلت للحد الأقصى المتوفر في المخزون");
@@ -829,12 +842,12 @@ function addToCart(prodId, openCartAfter = false) {
 
   updateCartBadge();
   renderCartModal();
-  showToast(`تمت إضافة "${prod.name}" إلى السلة`);
+  showToast(`تمت إضافة "${getProdTitle(prod)}" إلى السلة`);
   if (openCartAfter) openCartModal();
 }
 
 function changeCartQty(prodId, delta) {
-  const idx = cart.findIndex(item => Number(item.product.id) === Number(prodId));
+  const idx = cart.findIndex(item => String(item.product.id) === String(prodId));
   if (idx === -1) return;
 
   const item = cart[idx];
@@ -855,18 +868,18 @@ function changeCartQty(prodId, delta) {
 }
 
 function removeFromCart(prodId) {
-  cart = cart.filter(item => Number(item.product.id) !== Number(prodId));
+  cart = cart.filter(item => String(item.product.id) !== String(prodId));
   updateCartBadge();
   renderCartModal();
 }
 
 function renderCartModal() {
-  const container = document.getElementById("cartItemsContainer");
-  const subtotalEl = document.getElementById("cartSubtotal");
-  const checkoutBtn = document.getElementById("cartCheckoutBtn");
+  const container = document.getElementById("cartItemsList") || document.getElementById("cartItemsContainer");
+  const subtotalEl = document.getElementById("cartSubtotalText") || document.getElementById("cartSubtotal");
+  const checkoutBtn = document.getElementById("proceedCheckoutBtn") || document.getElementById("cartCheckoutBtn");
   if (!container) return;
 
-  if (cart.length === 0) {
+  if (!cart.length) {
     container.innerHTML = `<div style="text-align:center; padding:24px; opacity:0.75;">السلة فارغة حالياً</div>`;
     if (subtotalEl) subtotalEl.textContent = "0 دج";
     if (checkoutBtn) {
@@ -883,21 +896,26 @@ function renderCartModal() {
 
   let subtotal = 0;
   container.innerHTML = cart.map(item => {
-    const lineTotal = Number(item.product.price) * item.qty;
+    const unitPrice = getProdPrice(item.product);
+    const lineTotal = unitPrice * Number(item.qty || 1);
+    const title = getProdTitle(item.product);
+    const imgSrc = getProdImg(item.product);
     subtotal += lineTotal;
+
     return `
       <div class="cart-item">
-        <img src="${item.product.Image || ""}" alt="${item.product.Name}" class="cart-item-img" onerror="this.style.display='none'">
         <div class="cart-item-info">
-        <div class="cart-item-title">${item.product.name}</div>
-          <div class="cart-item-title">${item.product.name}</div>
-          <div class="cart-item-sub">${Number(item.product.price).toLocaleString()} دج × ${item.qty} = <b>${lineTotal.toLocaleString()} دج</b></div>
+          ${imgSrc ? `<img src="${imgSrc}" alt="${title}" onerror="this.style.display='none'">` : ""}
+          <div>
+            <div class="cart-item-title">${title}</div>
+            <div class="cart-item-sub">${unitPrice.toLocaleString()} دج × ${item.qty} = <b>${lineTotal.toLocaleString()} دج</b></div>
+          </div>
         </div>
         <div class="qty-controls">
-          <button type="button" class="qty-btn" onclick="changeCartQty(${item.product.id}, -1)">-</button>
-          <span>${item.qty}</span>
-          <button type="button" class="qty-btn" onclick="changeCartQty(${item.product.id}, 1)">+</button>
-          <button type="button" class="qty-btn" onclick="removeFromCart(${item.product.id})" title="حذف">×</button>
+          <button type="button" class="qty-btn" onclick="changeCartQty('${item.product.id}', -1)">-</button>
+          <span class="qty-val">${item.qty}</span>
+          <button type="button" class="qty-btn" onclick="changeCartQty('${item.product.id}', 1)">+</button>
+          <button type="button" class="remove-btn" onclick="removeFromCart('${item.product.id}')" title="حذف">×</button>
         </div>
       </div>
     `;
@@ -906,17 +924,24 @@ function renderCartModal() {
   if (subtotalEl) subtotalEl.textContent = `${subtotal.toLocaleString()} دج`;
 }
 
-function openCartModal() {
-  renderCartModal();
-  const modal = document.getElementById("cartModal");
+function openCheckoutFromCart() {
+  if (!cart.length) {
+    showToast("السلة فارغة");
+    return;
+  }
+  checkoutItems = cart.map(item => ({ ...item }));
+  closeCartModal();
+  renderCheckoutItems();
+
+  const formEl = document.getElementById("orderForm");
+  const successEl = document.getElementById("successScreen") || document.getElementById("orderSuccess");
+  if (formEl) formEl.style.display = "block";
+  if (successEl) successEl.style.display = "none";
+
+  const modal = document.getElementById("orderModal");
   if (modal) modal.style.display = "flex";
 }
-
-function closeCartModal() {
-  const modal = document.getElementById("cartModal");
-  if (modal) modal.style.display = "none";
-}
-
+    
 function ensureProductDetailModal() {
   if (document.getElementById("productDetailModal")) return;
 
