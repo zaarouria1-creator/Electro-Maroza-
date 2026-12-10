@@ -1235,7 +1235,17 @@ function openOrderModalForProduct(prodId) {
   const modal = document.getElementById("orderModal");
   if (modal) modal.style.display = "flex";
 }
+function openCartModal() {
+  renderCartModal();
+  const modal = document.getElementById("cartModal");
+  if (modal) modal.style.display = "flex";
+}
 
+function closeCartModal() {
+  const modal = document.getElementById("cartModal");
+  if (modal) modal.style.display = "none";
+}
+        
 function openOrderModalFromCart() {
   if (!cart.length) return;
   checkoutItems = cart.map(item => ({ ...item }));
