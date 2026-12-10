@@ -788,33 +788,37 @@
             if (badge) badge.textContent = totalQty;
         }
 
-        function addToCart(prodId, openCartAfter = false) {
-            const prod = products.find(p => String(p.id) === String(prodId));
-            if (!prod) return;
+        function addToCart(prodId, openCartAfter = false, qtyToAdd = 1) {
+    const prod = products.find(p => String(p.id) === String(prodId));
+    if (!prod) return;
 
-            const stock = Number(prod.stock ?? 999);
-            if (stock <= 0) {
-                showToast("هذا المنتج غير متوفر حالياً في المخزون");
-                return;
-            }
+    const stock = Number(prod.stock ?? 999);
+    if (stock <= 0) {
+        showToast("هذا المنتج غير متوفر حالياً في المخزون");
+        return;
+    }
 
-            const existing = cart.find(item => String(item.product.id) === String(prodId));
-            if (existing) {
-                if (existing.qty >= stock) {
-                    showToast("وصلت للحد الأقصى المتوفر في المخزون");
-                    return;
-                }
-                existing.qty += 1;
-            } else {
-                cart.push({ product: prod, qty: 1 });
-            }
+    const reqQty = Math.max(1, Number(qtyToAdd) || 1);
+    const existing = cart.find(item => String(item.product.id) === String(prodId));
+    const currentQty = existing ? Number(existing.qty || 0) : 0;
 
-            updateCartBadge();
-            renderCartModal();
-            showToast(`تمت إضافة "${getProdTitle(prod)}" إلى السلة`);
-            if (openCartAfter) openCartModal();
-        }
+    if (currentQty + reqQty > stock) {
+        const remaining = Math.max(0, stock - currentQty);
+        showToast(remaining > 0 ? `يمكنك إضافة ${remaining} قطعة إضافية فقط حسب المخزون` : "وصلت للحد الأقصى المتوفر في المخزون");
+        return;
+    }
 
+    if (existing) {
+        existing.qty += reqQty;
+    } else {
+        cart.push({ product: prod, qty: reqQty });
+    }
+
+    updateCartBadge();
+    renderCartModal();
+    showToast(`تمت إضافة (${reqQty}) من "${getProdTitle(prod)}" إلى السلة`);
+    if (openCartAfter) openCartModal();
+}
         function changeCartQty(prodId, delta) {
             const idx = cart.findIndex(item => String(item.product.id) === String(prodId));
             if (idx === -1) return;
@@ -988,7 +992,21 @@
                             flex:1; padding:12px 16px; border-radius:10px; border:none;
                             background:#2563eb; color:#fff; font-weight:bold; cursor:pointer;
                         ">أضف إلى السلة</button>
-                        <button id="pdBuyNowBtn" type="button" style="
+                       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.05);">
+                <span style="font-size:14px; font-weight:bold;">الكمية:</span>
+                <div style="display:flex; align-items:center; gap:10px;" dir="ltr">
+                    <button id="pdMinusBtn" type="button" style="
+                        width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2);
+                        background:#1e293b; color:#fff; font-size:18px; font-weight:bold; cursor:pointer;
+                    ">-</button>
+                    <span id="pdQtyVal" style="min-width:26px; text-align:center; font-size:16px; font-weight:bold;">1</span>
+                    <button id="pdPlusBtn" type="button" style="
+                        width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2);
+                        background:#1e293b; color:#fff; font-size:18px; font-weight:bold; cursor:pointer;
+                    ">+</button>
+                </div>
+            </div>
+            <button id="pdBuyNowBtn" type="button" style="
                             flex:1; padding:12px 16px; border-radius:10px; border:none;
                             background:#16a34a; color:#fff; font-weight:bold; cursor:pointer;
                         ">اطلب الآن</button>
@@ -1034,20 +1052,53 @@
             const addBtn = document.getElementById("pdAddBtn");
             const buyBtn = document.getElementById("pdBuyNowBtn");
 
-            addBtn.disabled = stock <= 0;
-            buyBtn.disabled = stock <= 0;
-            addBtn.style.opacity = stock <= 0 ? "0.5" : "1";
-            buyBtn.style.opacity = stock <= 0 ? "0.5" : "1";
+           let selectedQty = 1;
+    const qtyValEl = document.getElementById("pdQtyVal");
+    const minusBtn = document.getElementById("pdMinusBtn");
+    const plusBtn = document.getElementById("pdPlusBtn");
 
-            addBtn.onclick = () => {
-                addToCart(prod.id, false);
-                closeProductDetailModal();
-            };
+    function updatePdQtyUI() {
+        if (qtyValEl) qtyValEl.textContent = String(selectedQty);
+        if (minusBtn) minusBtn.disabled = stock <= 0 || selectedQty <= 1;
+        if (plusBtn) plusBtn.disabled = stock <= 0 || selectedQty >= stock;
+        if (minusBtn) minusBtn.style.opacity = minusBtn.disabled ? "0.45" : "1";
+        if (plusBtn) plusBtn.style.opacity = plusBtn.disabled ? "0.45" : "1";
+    }
 
-            buyBtn.onclick = () => {
-                closeProductDetailModal();
-                openOrderModalForProduct(prod.id);
-            };
+    updatePdQtyUI();
+
+    if (minusBtn) {
+        minusBtn.onclick = () => {
+            if (selectedQty > 1) {
+                selectedQty -= 1;
+                updatePdQtyUI();
+            }
+        };
+    }
+
+    if (plusBtn) {
+        plusBtn.onclick = () => {
+            if (selectedQty < stock) {
+                selectedQty += 1;
+                updatePdQtyUI();
+            }
+        };
+    }
+
+    addBtn.disabled = stock <= 0;
+    buyBtn.disabled = stock <= 0;
+    addBtn.style.opacity = stock <= 0 ? "0.5" : "1";
+    buyBtn.style.opacity = stock <= 0 ? "0.5" : "1";
+
+    addBtn.onclick = () => {
+        addToCart(prod.id, false, selectedQty);
+        closeProductDetailModal();
+    };
+
+    buyBtn.onclick = () => {
+        closeProductDetailModal();
+        openOrderModalForProduct(prod.id, selectedQty);
+    };
 
             document.getElementById("productDetailModal").style.display = "flex";
         }
@@ -1056,7 +1107,20 @@
             const modal = document.getElementById("productDetailModal");
             if (modal) modal.style.display = "none";
         }
+function changeCardQty(prodId, delta, maxStock) {
+    const el = document.getElementById(`cardQty-${prodId}`);
+    if (!el) return;
+    const stock = Math.max(1, Number(maxStock) || 999);
+    const current = Number(el.textContent) || 1;
+    const next = Math.min(Math.max(1, current + delta), stock);
+    el.textContent = String(next);
+}
 
+function addCardQtyToCart(prodId, openCartAfter = false) {
+    const el = document.getElementById(`cardQty-${prodId}`);
+    const qty = el ? (Number(el.textContent) || 1) : 1;
+    addToCart(prodId, openCartAfter, qty);
+}
         function renderProducts(list) {
             if (!productsGridEl) return;
             productsGridEl.innerHTML = "";
@@ -1081,7 +1145,13 @@
                             <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
                             <div style="display:flex; gap:6px; flex-wrap:wrap;">
                                 <button type="button" class="btn-add-cart" style="background:#334155;" onclick="openProductDetailModal(${prod.id})">التفاصيل</button>
-                                <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addToCart(${prod.id}, false)">أضف للسلة</button>
+                                <div style="display:flex; align-items:center; gap:4px;" dir="ltr">
+                    <button type="button" onclick="changeCardQty(${prod.id}, -1, ${stock})" style="width:24px; height:24px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">-</button>
+                    <span id="cardQty-${prod.id}" style="min-width:18px; text-align:center; font-size:13px; font-weight:bold;">1</span>
+                    <button type="button" onclick="changeCardQty(${prod.id}, 1, ${stock})" style="width:24px; height:24px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">+</button>
+                </div>
+                <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addCardQtyToCart(${prod.id}, false)">أضف للسلة</button>
+                                
                             </div>
                         </div>
                     </div>
