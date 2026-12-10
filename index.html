@@ -883,7 +883,7 @@ function renderCartModal() {
 
   let subtotal = 0;
   container.innerHTML = cart.map(item => {
-    const lineTotal = Number(item.product.Price) * item.qty;
+    const lineTotal = Number(item.product.price) * item.qty;
     subtotal += lineTotal;
     return `
       <div class="cart-item">
