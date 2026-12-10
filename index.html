@@ -1330,9 +1330,10 @@ function populateOffices(wilayaCode) {
       if (!best) return;
       const opt = document.createElement("option");
       opt.value = best.carrier;
-      opt.textContent = `${off.place} — ${best.carrier} (${best.price} دج)`;
+      opt.textContent = `${off.place} (${best.price} دج)`;
       opt.dataset.price = best.price;
       opt.dataset.place = off.place;
+      opt.dataset.carrier = best.carrier;
       officeSelectEl.appendChild(opt);
     });
     return;
@@ -1347,9 +1348,10 @@ function populateOffices(wilayaCode) {
     const best = opts[0];
     const opt = document.createElement("option");
     opt.value = best.carrier;
-    opt.textContent = `مكتب الولاية — ${best.carrier} (${best.price} دج)`;
+    opt.textContent = `مكتب الولاية (${best.price} دج)`;
     opt.dataset.price = best.price;
     opt.dataset.place = w.name;
+    opt.dataset.carrier = best.carrier;
     officeSelectEl.appendChild(opt);
   }
 }
