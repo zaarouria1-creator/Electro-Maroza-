@@ -1132,22 +1132,69 @@
             return opts[0];
         }
 
-        function populateOffices(wilayaCode) {
-            if (!officeSelectEl) return;
-            officeSelectEl.innerHTML = `<option value="">-- اختر مكتب التوصيل --</option>`;
-            const w = wilayas.find(item => item.code === wilayaCode);
-            if (!w) return;
+       const wilayaOffices = {
+  "16": [
+    { place: "الجزائر الوسطى", dhdPrice: 350, zrPrice: 300 },
+    { place: "باب الزوار", dhdPrice: 350, zrPrice: null },
+    { place: "رويبة", dhdPrice: null, zrPrice: 300 }
+  ],
+  "25": [
+    { place: "قسنطينة - وسط المدينة", dhdPrice: 400, zrPrice: 350 },
+    { place: "الخروب", dhdPrice: 400, zrPrice: null },
+    { place: "علي منجلي", dhdPrice: null, zrPrice: 350 }
+  ]
+};
 
-            const bestDesk = getBestOfficeShipping(w);
-            if (bestDesk) {
-                const opt = document.createElement("option");
-                opt.value = bestDesk.carrier;
-                opt.textContent = `${bestDesk.carrier} (${bestDesk.price} دج)`;
-                opt.dataset.price = bestDesk.price;
-                officeSelectEl.appendChild(opt);
-            }
-        }
+function pickBestCarrierForOffice(office) {
+  const candidates = [];
+  if (typeof office.dhdPrice === "number") {
+    candidates.push({ carrier: "DHD Delivery", price: office.dhdPrice });
+  }
+  if (typeof office.zrPrice === "number") {
+    candidates.push({ carrier: "ZR Express", price: office.zrPrice });
+  }
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => a.price - b.price);
+  return candidates[0];
+}
 
+function populateOffices(wilayaCode) {
+  if (!officeSelectEl) return;
+  officeSelectEl.innerHTML = `<option value="">-- اختر مكتب التوصيل --</option>`;
+  const w = wilayas.find(item => item.code === wilayaCode);
+  if (!w) return;
+
+  const customOffices = wilayaOffices[wilayaCode];
+
+  if (Array.isArray(customOffices) && customOffices.length > 0) {
+    customOffices.forEach(off => {
+      const best = pickBestCarrierForOffice(off);
+      if (!best) return;
+      const opt = document.createElement("option");
+      opt.value = best.carrier;
+      opt.textContent = `${off.place} — ${best.carrier} (${best.price} دج)`;
+      opt.dataset.price = best.price;
+      opt.dataset.place = off.place;
+      officeSelectEl.appendChild(opt);
+    });
+    return;
+  }
+
+  const opts = [];
+  if (typeof w.dhdDesk === "number") opts.push({ carrier: "DHD Delivery", price: w.dhdDesk });
+  if (typeof w.zrDesk === "number") opts.push({ carrier: "ZR Express", price: w.zrDesk });
+  opts.sort((a, b) => a.price - b.price);
+
+  if (opts.length > 0) {
+    const best = opts[0];
+    const opt = document.createElement("option");
+    opt.value = best.carrier;
+    opt.textContent = `مكتب الولاية — ${best.carrier} (${best.price} دج)`;
+    opt.dataset.price = best.price;
+    opt.dataset.place = w.name;
+    officeSelectEl.appendChild(opt);
+  }
+}
         function setDeliveryType(type) {
             const deskBtn = document.getElementById("optDesk");
             const homeBtn = document.getElementById("optHome");
