@@ -1278,8 +1278,8 @@ async function submitOrder(e) {
     return;
   }
 
-  const customerName = (document.getElementById("customerName")?.value || "").trim();
-  const customerPhone = (document.getElementById("customerPhone")?.value || "").trim();
+  const customerName = (document.getElementById("custName")?.value || "").trim();
+  const customerPhone = (document.getElementById("custPhone")?.value || "").trim();
   const commune = communeInputEl ? communeInputEl.value.trim() : "";
   const shipping = getShippingInfo();
   const deliveryType = document.getElementById("deliveryType")?.value || "desk";
