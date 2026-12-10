@@ -1093,7 +1093,7 @@ function renderProducts(list) {
 }
 
 function filterProducts(category, btnEl) {
-  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
 
   if (category === "all") {
@@ -1102,6 +1102,7 @@ function filterProducts(category, btnEl) {
     renderProducts(products.filter(p => (p.category || "").toLowerCase() === category.toLowerCase()));
   }
 }
+        
 
 function populateWilayas() {
   if (!wilayaSelectEl) return;
