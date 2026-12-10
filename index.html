@@ -889,6 +889,7 @@ function renderCartModal() {
       <div class="cart-item">
         <img src="${item.product.Image || ""}" alt="${item.product.Name}" class="cart-item-img" onerror="this.style.display='none'">
         <div class="cart-item-info">
+        <div class="cart-item-title">${item.product.Name}</div>
           <div class="cart-item-title">${item.product.Name}</div>
           <div class="cart-item-sub">${Number(item.product.Price).toLocaleString()} دج × ${item.qty} = <b>${lineTotal.toLocaleString()} دج</b></div>
         </div>
