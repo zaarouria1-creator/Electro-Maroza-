@@ -1122,33 +1122,36 @@ function addCardQtyToCart(prodId, openCartAfter = false) {
     addToCart(prodId, openCartAfter, qty);
 }
         function renderProducts(list) {
-            if (!productsGridEl) return;
-            productsGridEl.innerHTML = "";
+    if (!productsGridEl) return;
+    productsGridEl.innerHTML = "";
 
-            if (!list || list.length === 0) {
-                productsGridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; opacity:0.8;">لا توجد منتجات متاحة حالياً</div>`;
-                return;
-            }
+    const items = Array.isArray(list) ? list : (window.products || []);
+    if (items.length === 0) {
+        productsGridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; opacity:0.8;">لا توجد منتجات متاحة حالياً</div>`;
+        return;
+    }
 
-            list.forEach(prod => {
-                const stock = Number(prod.stock ?? 0);
-                const card = document.createElement("div");
-                card.className = "product-card";
-                card.innerHTML = `
-                    <img src="${prod.img || ""}" alt="${prod.name}" class="product-img" onclick="openProductPage(${prod.id})" style="cursor:pointer;" onerror="this.style.display='none'">
-                    <div class="product-body">
-                        <div class="product-title" onclick="openProductPage(${prod.id})" style="cursor:pointer;">${prod.name}</div>
-                        <div style="font-size:12px; opacity:0.8; margin:4px 0; color:${stock > 0 ? "#4ade80" : "#f87171"};">
-                            ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
-                        </div>
-                       <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                    <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
-                    <button type="button" class="btn-add-cart" style="background:#334155;" onclick="openProductPage(${prod.id})">التفاصيل</button>
+    items.forEach(prod => {
+        const stock = Number(prod.stock ?? 0);
+        const safeId = encodeURIComponent(String(prod.id ?? ""));
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <img src="${prod.img || ""}" alt="${prod.name || ""}" class="product-img" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;" onerror="this.style.display='none'">
+            <div class="product-body">
+                <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
+                <div style="font-size:12px; opacity:0.8; margin:4px 0; color:${stock > 0 ? "#4ade80" : "#f87171"};">
+                    ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
                 </div>
-                `;
-                productsGridEl.appendChild(card);
-            });
-        }
+                <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
+                    <button type="button" class="btn-add-cart" style="background:#334155;" onclick="openProductPage(decodeURIComponent('${safeId}'))">التفاصيل</button>
+                </div>
+            </div>
+        `;
+        productsGridEl.appendChild(card);
+    });
+}
 
         function filterProducts(category, btnEl) {
             document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
