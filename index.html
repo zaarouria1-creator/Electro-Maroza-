@@ -1135,26 +1135,16 @@ function addCardQtyToCart(prodId, openCartAfter = false) {
                 const card = document.createElement("div");
                 card.className = "product-card";
                 card.innerHTML = `
-                    <img src="${prod.img || ""}" alt="${prod.name}" class="product-img" onclick="openProductDetailModal(${prod.id})" style="cursor:pointer;" onerror="this.style.display='none'">
+                    <img src="${prod.img || ""}" alt="${prod.name}" class="product-img" onclick="openProductPage(${prod.id})" style="cursor:pointer;" onerror="this.style.display='none'">
                     <div class="product-body">
-                        <div class="product-title" onclick="openProductDetailModal(${prod.id})" style="cursor:pointer;">${prod.name}</div>
+                        <div class="product-title" onclick="openProductPage(${prod.id})" style="cursor:pointer;">${prod.name}</div>
                         <div style="font-size:12px; opacity:0.8; margin:4px 0; color:${stock > 0 ? "#4ade80" : "#f87171"};">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
                         </div>
-                        <div class="product-footer">
-                            <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <button type="button" class="btn-add-cart" style="background:#334155;" onclick="openProductDetailModal(${prod.id})">التفاصيل</button>
-                                <div style="display:flex; align-items:center; gap:4px;" dir="ltr">
-                    <button type="button" onclick="changeCardQty(${prod.id}, -1, ${stock})" style="width:24px; height:24px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">-</button>
-                    <span id="cardQty-${prod.id}" style="min-width:18px; text-align:center; font-size:13px; font-weight:bold;">1</span>
-                    <button type="button" onclick="changeCardQty(${prod.id}, 1, ${stock})" style="width:24px; height:24px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">+</button>
+                       <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
+                    <button type="button" class="btn-add-cart" style="background:#334155;" onclick="openProductPage(${prod.id})">التفاصيل</button>
                 </div>
-                <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addCardQtyToCart(${prod.id}, false)">أضف للسلة</button>
-                                
-                            </div>
-                        </div>
-                    </div>
                 `;
                 productsGridEl.appendChild(card);
             });
@@ -1170,7 +1160,160 @@ function addCardQtyToCart(prodId, openCartAfter = false) {
                 renderProducts(products.filter(p => (p.category || "").toLowerCase() === category.toLowerCase()));
             }
         }
+function buildSpecsTableHTML(rawSpecs) {
+    if (!rawSpecs || !String(rawSpecs).trim()) {
+        return `<p style="opacity:0.75; font-size:14px; margin:8px 0;">لا توجد مواصفات إضافية لهذا المنتج.</p>`;
+    }
+    const lines = String(rawSpecs).split(/\r?\n|\|/).map(l => l.trim()).filter(Boolean);
+    let rowsHTML = "";
 
+    for (const line of lines) {
+        const colonIdx = line.indexOf(":");
+        if (colonIdx > 0) {
+            const key = line.slice(0, colonIdx).trim();
+            const val = line.slice(colonIdx + 1).trim();
+            rowsHTML += `
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                    <td style="padding:10px 12px; font-weight:bold; width:42%; background:rgba(255,255,255,0.03);">${key}</td>
+                    <td style="padding:10px 12px; opacity:0.95;">${val}</td>
+                </tr>`;
+        } else {
+            rowsHTML += `
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.15); background:rgba(59,130,246,0.12);">
+                    <td colspan="2" style="padding:10px 12px; font-weight:bold; color:#93c5fd;">${line}</td>
+                </tr>`;
+        }
+    }
+
+    return `
+        <table style="width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; border:1px solid rgba(255,255,255,0.12); border-radius:8px; overflow:hidden;">
+            <tbody>${rowsHTML}</tbody>
+        </table>`;
+}
+
+function ensureProductPageContainer() {
+    let pageEl = document.getElementById("productPageView");
+    if (!pageEl) {
+        pageEl = document.createElement("section");
+        pageEl.id = "productPageView";
+        pageEl.style.cssText = "display:none; max-width:1100px; margin:20px auto; padding:16px;";
+        const anchor = document.getElementById("productsGrid") || document.body;
+        anchor.parentNode.insertBefore(pageEl, anchor.nextSibling);
+    }
+    return pageEl;
+}
+
+function closeProductPage(updateUrl = true) {
+    const pageEl = document.getElementById("productPageView");
+    if (pageEl) pageEl.style.display = "none";
+    const gridEl = document.getElementById("productsGrid");
+    if (gridEl) gridEl.style.display = "";
+    if (updateUrl && window.location.search.includes("product=")) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("product");
+        window.history.pushState({}, "", url.toString());
+    }
+}
+
+function openProductPage(prodId, updateUrl = true) {
+    const prod = (window.products || []).find(p => String(p.id) === String(prodId));
+    if (!prod) return;
+
+    const stock = Number(prod.stock ?? 0);
+    const pageEl = ensureProductPageContainer();
+    const gridEl = document.getElementById("productsGrid");
+    if (gridEl) gridEl.style.display = "none";
+
+    pageEl.innerHTML = `
+        <div style="margin-bottom:16px;">
+            <button type="button" onclick="closeProductPage(true)" style="padding:8px 14px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; cursor:pointer;">← رجوع إلى المنتجات</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:start;">
+            <div>
+                <img src="${prod.img || ""}" alt="${prod.name}" style="width:100%; max-height:380px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,0.03); padding:12px;">
+            </div>
+            <div>
+                <h2 style="margin:0 0 8px 0;">${prod.name}</h2>
+                <div style="font-size:20px; font-weight:bold; margin-bottom:8px;">${Number(prod.price || 0).toLocaleString()} دج</div>
+                <div style="font-size:13px; margin-bottom:14px; color:${stock > 0 ? "#4ade80" : "#f87171"};">
+                    ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
+                </div>
+                <p style="line-height:1.6; opacity:0.9; margin-bottom:16px;">${prod.desc || prod.description || ""}</p>
+
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;" dir="ltr">
+                    <button type="button" onclick="changeDetailQty(-1, ${stock})" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">-</button>
+                    <span id="detailQty" style="min-width:28px; text-align:center; font-size:15px; font-weight:bold;">1</span>
+                    <button type="button" onclick="changeDetailQty(1, ${stock})" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">+</button>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+                    <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addDetailQtyToCart(${prod.id}, false)">أضف إلى السلة</button>
+                    <button type="button" class="btn-add-cart" style="background:#16a34a;" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="buyNowDetail(${prod.id})">اطلب الآن</button>
+                </div>
+
+                <div>
+                    <h3 style="margin:0 0 6px 0; font-size:16px;">المواصفات التفصيلية</h3>
+                    ${buildSpecsTableHTML(prod.specs)}
+                </div>
+            </div>
+        </div>
+    `;
+    pageEl.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("product", prod.id);
+        window.history.pushState({ productId: prod.id }, "", url.toString());
+    }
+}
+
+window.addEventListener("popstate", () => {
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get("product");
+    if (pid) {
+        openProductPage(pid, false);
+    } else {
+        closeProductPage(false);
+    }
+});
+        function changeDetailQty(delta, stock) {
+    const el = document.getElementById("detailQty");
+    if (!el) return;
+    const maxStock = Number(stock) > 0 ? Number(stock) : 99;
+    const current = Number(el.textContent) || 1;
+    const next = Math.min(Math.max(1, current + delta), maxStock);
+    el.textContent = String(next);
+}
+
+function addDetailQtyToCart(prodId, openCartAfter = false) {
+    const el = document.getElementById("detailQty");
+    const qty = el ? (Number(el.textContent) || 1) : 1;
+    if (typeof addToCart === "function") {
+        addToCart(prodId, openCartAfter, qty);
+    }
+}
+
+function buyNowDetail(prodId) {
+    const el = document.getElementById("detailQty");
+    const qty = el ? (Number(el.textContent) || 1) : 1;
+    const prod = (window.products || []).find(p => String(p.id) === String(prodId));
+    if (!prod) return;
+
+    window.directBuyItem = {
+        id: prod.id,
+        name: prod.name,
+        price: Number(prod.price || 0),
+        img: prod.img || "",
+        qty: qty
+    };
+
+    if (typeof openCheckout === "function") {
+        openCheckout(window.directBuyItem);
+    } else if (typeof addToCart === "function") {
+        addToCart(prod.id, true, qty);
+    }
+}
         function populateWilayas() {
             if (!wilayaSelectEl) return;
             wilayaSelectEl.innerHTML = `<option value="">-- اختر الولاية --</option>`;
