@@ -108,42 +108,58 @@
 
         .hero {
             text-align: center;
-            padding: 3.5rem 5% 2.5rem;
+            padding: 2.5rem 5% 1.8rem;
             background: radial-gradient(circle at top, rgba(6, 182, 212, 0.15), transparent 70%);
         }
 
         .hero h1 {
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: 900;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
         }
 
         .hero p {
             color: var(--text-muted);
             max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* القائمة الرئيسية: سحب أفقي من اليمين إلى اليسار */
+        .categories-section {
+            max-width: 1200px;
             margin: 0 auto 1.5rem;
-            font-size: 1.05rem;
+            padding: 0 5%;
+        }
+
+        .categories-section.hidden {
+            display: none;
         }
 
         .categories {
             display: flex;
-            justify-content: center;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
             gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 1.2rem;
-            padding: 0 5%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-card);
+            padding: 6px 2px 10px;
         }
 
         .cat-btn {
+            flex: 0 0 auto;
+            white-space: nowrap;
             background: var(--bg-card);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 8px 16px;
-            border-radius: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
             cursor: pointer;
-            font-weight: 600;
-            font-size: 0.92rem;
-            transition: 0.25s;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.2s;
         }
 
         .cat-btn.active, .cat-btn:hover {
@@ -152,23 +168,66 @@
             border-color: var(--primary);
         }
 
-        /* شريط القوائم الثانوية ببطاقات وصور مصغرة */
-        .subcategories-wrapper {
+        /* صفحة/قسم القائمة الثانوية المستقل عند اختيار فئة رئيسية */
+        .subcategories-page {
             display: none;
             max-width: 1200px;
             margin: 0 auto 2rem;
-            padding: 0 5%;
+            padding: 1.2rem 5%;
+            background: rgba(17, 24, 39, 0.65);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
-        .subcategories-wrapper.visible {
+        .subcategories-page.visible {
             display: block;
+        }
+
+        .subcat-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .active-category-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.14);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 900;
+        }
+
+        .btn-back-cats {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-back-cats:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .subcategories-track {
             display: flex;
             gap: 12px;
             overflow-x: auto;
-            padding: 6px 2px 12px;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 2px 10px;
             scrollbar-width: thin;
             scrollbar-color: var(--primary) var(--bg-card);
         }
@@ -223,10 +282,9 @@
         }
 
         .subcat-placeholder {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: var(--primary);
-            opacity: 0.9;
         }
 
         .subcat-label {
@@ -234,6 +292,12 @@
             font-weight: 700;
             line-height: 1.25;
             word-break: break-word;
+        }
+
+        .subcat-empty-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 6px 0;
         }
 
         .container {
@@ -637,7 +701,7 @@
 
         @media (max-width: 500px) {
             .form-row { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 1.7rem; }
+            .hero h1 { font-size: 1.65rem; }
             .subcat-card { flex: 0 0 98px; }
         }
     </style>
@@ -659,33 +723,41 @@
         <p>نوفر لك أجود القطع الإلكترونية، وحدات الطاقة، مستلزمات المشاريع الذكية والأجهزة التقنية مع توصيل سريع لجميع الولايات.</p>
     </section>
 
-    <div class="categories" id="categoriesBar">
-        <button type="button" class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Semiconductor', this)">Semiconductor</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Passive Component', this)">Passive Component</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Development Boards', this)">Development Boards</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Circuit Protection', this)">Circuit Protection</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Electromechanical', this)">Electromechanical</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Power', this)">Power</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Connectors', this)">Connectors</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Thermal', this)">Thermal</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Tools & Supplies', this)">Tools & Supplies</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Audio & Video Devices', this)">Audio & Video Devices</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Industrial', this)">Industrial</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Wire & Cables', this)">Wire & Cables</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('LED & LCD', this)">LED & LCD</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Gadgets', this)">Gadgets</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Wireless', this)">Wireless</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Sensor', this)">Sensor</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Measurement', this)">Measurement</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Programmer', this)">Programmer</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Enclosures', this)">Enclosures</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('Uncategorized', this)">Uncategorized</button>
+    <div class="categories-section" id="categoriesSection">
+        <div class="categories" id="categoriesBar" aria-label="القوائم الرئيسية">
+            <button type="button" class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Semiconductor', this)">Semiconductor</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Passive Component', this)">Passive Component</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Development Boards', this)">Development Boards</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Circuit Protection', this)">Circuit Protection</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Electromechanical', this)">Electromechanical</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Power', this)">Power</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Connectors', this)">Connectors</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Thermal', this)">Thermal</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Tools & Supplies', this)">Tools & Supplies</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Audio & Video Devices', this)">Audio & Video Devices</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Industrial', this)">Industrial</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Wire & Cables', this)">Wire & Cables</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('LED & LCD', this)">LED & LCD</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Gadgets', this)">Gadgets</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Wireless', this)">Wireless</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Sensor', this)">Sensor</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Measurement', this)">Measurement</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Programmer', this)">Programmer</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Enclosures', this)">Enclosures</button>
+            <button type="button" class="cat-btn" onclick="openSubcategoryPage('Uncategorized', this)">Uncategorized</button>
+        </div>
     </div>
 
-    <div class="subcategories-wrapper" id="subcategoriesWrapper" aria-label="قوائم ثانوية">
+    <!-- قسم القائمة الثانوية المستقل: يظهر اسم القائمة الرئيسية فقط في الأعلى -->
+    <section class="subcategories-page" id="subcategoriesPage" aria-label="صفحة القائمة الثانوية">
+        <div class="subcat-page-header">
+            <div class="active-category-indicator" id="activeCategoryBadge"></div>
+            <button type="button" class="btn-back-cats" onclick="backToAllCategories()">← جميع القوائم الرئيسية</button>
+        </div>
         <div class="subcategories-track" id="subcategoriesTrack"></div>
-    </div>
+        <div class="subcat-empty-note" id="subcatEmptyNote" style="display:none;">لا توجد قوائم ثانوية مسجلة لهذه الفئة حالياً.</div>
+    </section>
 
     <main class="container">
         <div class="products-grid" id="productsGrid"></div>
@@ -913,7 +985,7 @@
             "Uncategorized": []
         };
 
-        // ضع هنا مسار أو رابط الصورة المصغرة لكل فئة ثانوية عند توفرها، مثل:
+        // ضع هنا رابط أو مسار الصورة المصغرة لكل فئة ثانوية عند توفرها:
         // "BMS": "images/subcats/bms.jpg",
         const SUBCATEGORY_IMAGES = {};
 
@@ -983,8 +1055,11 @@
 ];
 
         const productsGridEl = document.getElementById("productsGrid");
-        const subcategoriesWrapperEl = document.getElementById("subcategoriesWrapper");
+        const categoriesSectionEl = document.getElementById("categoriesSection");
+        const subcategoriesPageEl = document.getElementById("subcategoriesPage");
+        const activeCategoryBadgeEl = document.getElementById("activeCategoryBadge");
         const subcategoriesTrackEl = document.getElementById("subcategoriesTrack");
+        const subcatEmptyNoteEl = document.getElementById("subcatEmptyNote");
         const wilayaSelectEl = document.getElementById("custWilaya");
         const officeSelectEl = document.getElementById("custOffice");
         const officeGroupEl = document.getElementById("officeGroup");
@@ -1258,13 +1333,28 @@
             `;
         }
 
-        function renderSubcategoriesBar(category) {
-            if (!subcategoriesWrapperEl || !subcategoriesTrackEl) return;
+        function syncNavigationVisibility() {
+            const inCategoryView = activeCategory !== "all";
+            if (categoriesSectionEl) {
+                categoriesSectionEl.classList.toggle("hidden", inCategoryView);
+            }
+            if (subcategoriesPageEl) {
+                subcategoriesPageEl.classList.toggle("visible", inCategoryView);
+            }
+        }
+
+        function renderSubcategoriesPage(category) {
+            if (!subcategoriesPageEl || !subcategoriesTrackEl) return;
 
             if (category === "all") {
-                subcategoriesWrapperEl.classList.remove("visible");
                 subcategoriesTrackEl.innerHTML = "";
+                if (subcatEmptyNoteEl) subcatEmptyNoteEl.style.display = "none";
+                syncNavigationVisibility();
                 return;
+            }
+
+            if (activeCategoryBadgeEl) {
+                activeCategoryBadgeEl.textContent = category;
             }
 
             const catNorm = normalizeKey(category);
@@ -1280,10 +1370,13 @@
 
             const allSubcats = [...baseSubcats, ...extraSubcats];
             if (!allSubcats.length) {
-                subcategoriesWrapperEl.classList.remove("visible");
                 subcategoriesTrackEl.innerHTML = "";
+                if (subcatEmptyNoteEl) subcatEmptyNoteEl.style.display = "block";
+                syncNavigationVisibility();
                 return;
             }
+
+            if (subcatEmptyNoteEl) subcatEmptyNoteEl.style.display = "none";
 
             const allCardHTML = buildSubcatCardHTML(
                 "all",
@@ -1304,7 +1397,7 @@
             }).join("");
 
             subcategoriesTrackEl.innerHTML = allCardHTML + subCardsHTML;
-            subcategoriesWrapperEl.classList.add("visible");
+            syncNavigationVisibility();
         }
 
         function applyFilters() {
@@ -1321,14 +1414,34 @@
             renderProducts(filtered);
         }
 
+        function setActiveMainButton(category) {
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const txt = normalizeKey(btn.textContent);
+                const match = (category === "all" && txt === "الكل") || txt === normalizeKey(category);
+                btn.classList.toggle("active", match);
+            });
+        }
+
         function filterProducts(category, btnEl) {
-            document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+            setActiveMainButton(category);
             if (btnEl) btnEl.classList.add("active");
 
             activeCategory = category;
             activeSubcategory = "all";
-            renderSubcategoriesBar(category);
+            renderSubcategoriesPage(category);
             applyFilters();
+        }
+
+        function openSubcategoryPage(category, btnEl) {
+            filterProducts(category, btnEl);
+            if (subcategoriesPageEl) {
+                subcategoriesPageEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+
+        function backToAllCategories() {
+            const allBtn = document.querySelector(".cat-btn");
+            filterProducts("all", allBtn);
         }
 
         function filterBySubcategory(subcategory, btnEl) {
@@ -1388,10 +1501,8 @@
             const gridEl = document.getElementById("productsGrid");
             if (gridEl) gridEl.style.display = "";
             const heroEl = document.querySelector(".hero");
-            const catsEl = document.querySelector(".categories");
             if (heroEl) heroEl.style.display = "";
-            if (catsEl) catsEl.style.display = "";
-            if (activeCategory !== "all") renderSubcategoriesBar(activeCategory);
+            syncNavigationVisibility();
 
             if (updateUrl && window.location.search.includes("product=")) {
                 const url = new URL(window.location.href);
@@ -1409,7 +1520,7 @@
             const pageEl = ensureProductPageContainer();
             const gridEl = document.getElementById("productsGrid");
             if (gridEl) gridEl.style.display = "none";
-            const headerExtras = document.querySelectorAll(".hero, .hero-section, .categories, .subcategories-wrapper");
+            const headerExtras = document.querySelectorAll(".hero, .hero-section, .categories-section, .subcategories-page");
             headerExtras.forEach(el => { el.style.display = "none"; });
 
             pageEl.innerHTML = `
@@ -1954,7 +2065,7 @@
             } catch (err) {
                 showToast("تعذر تحديث المنتجات من الجدول حالياً");
             } finally {
-                renderSubcategoriesBar(activeCategory);
+                renderSubcategoriesPage(activeCategory);
                 applyFilters();
             }
         }
