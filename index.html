@@ -1779,8 +1779,9 @@ function populateOffices(wilayaCode) {
                 const res = await fetch(APPS_SCRIPT_URL);
                 const data = await res.json();
                 if (data && data.status === "success" && Array.isArray(data.products)) {
-                    products = data.products;
-                }
+    products = data.products;
+    window.products = products;
+}
             } catch (err) {
                 showToast("تعذر تحديث المنتجات من الجدول حالياً");
             } finally {
