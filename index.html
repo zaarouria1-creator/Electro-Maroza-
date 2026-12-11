@@ -1226,6 +1226,8 @@ function openProductPage(prodId, updateUrl = true) {
     const pageEl = ensureProductPageContainer();
     const gridEl = document.getElementById("productsGrid");
     if (gridEl) gridEl.style.display = "none";
+    const headerExtras = document.querySelectorAll(".hero, .hero-section, .categories");
+headerExtras.forEach(el => { el.style.display = "none"; });
 
     pageEl.innerHTML = `
         <div style="margin-bottom:16px;">
