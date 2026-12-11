@@ -130,32 +130,20 @@
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             padding: 0 5%;
-        }
-
-        .subcategories {
-            display: none;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-            padding: 0 5%;
-        }
-
-        .subcategories.visible {
-            display: flex;
         }
 
         .cat-btn {
             background: var(--bg-card);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            transition: 0.3s;
+            font-size: 0.92rem;
+            transition: 0.25s;
         }
 
         .cat-btn.active, .cat-btn:hover {
@@ -164,22 +152,88 @@
             border-color: var(--primary);
         }
 
-        .subcat-btn {
-            background: var(--bg-input);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            padding: 6px 14px;
-            border-radius: 999px;
-            cursor: pointer;
-            font-size: 0.86rem;
-            font-weight: 600;
-            transition: 0.25s;
+        /* شريط القوائم الثانوية ببطاقات وصور مصغرة */
+        .subcategories-wrapper {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            padding: 0 5%;
         }
 
-        .subcat-btn.active, .subcat-btn:hover {
-            background: rgba(6, 182, 212, 0.18);
-            color: var(--primary);
+        .subcategories-wrapper.visible {
+            display: block;
+        }
+
+        .subcategories-track {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 6px 2px 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-card);
+        }
+
+        .subcat-card {
+            flex: 0 0 112px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 7px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+            color: var(--text-muted);
+        }
+
+        .subcat-card:hover {
+            transform: translateY(-3px);
             border-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .subcat-card.active {
+            border-color: var(--primary);
+            background: rgba(6, 182, 212, 0.14);
+            color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35);
+        }
+
+        .subcat-thumb-box {
+            width: 100%;
+            height: 64px;
+            border-radius: 8px;
+            background: var(--bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .subcat-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .subcat-placeholder {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary);
+            opacity: 0.9;
+        }
+
+        .subcat-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1.25;
+            word-break: break-word;
         }
 
         .container {
@@ -584,6 +638,7 @@
         @media (max-width: 500px) {
             .form-row { grid-template-columns: 1fr; }
             .hero h1 { font-size: 1.7rem; }
+            .subcat-card { flex: 0 0 98px; }
         }
     </style>
 </head>
@@ -604,14 +659,33 @@
         <p>نوفر لك أجود القطع الإلكترونية، وحدات الطاقة، مستلزمات المشاريع الذكية والأجهزة التقنية مع توصيل سريع لجميع الولايات.</p>
     </section>
 
-    <div class="categories">
+    <div class="categories" id="categoriesBar">
         <button type="button" class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('components', this)">قطع إلكترونية</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('power', this)">طاقة وبطاريات</button>
-        <button type="button" class="cat-btn" onclick="filterProducts('tools', this)">أجهزة ومعدات</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Semiconductor', this)">Semiconductor</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Passive Component', this)">Passive Component</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Development Boards', this)">Development Boards</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Circuit Protection', this)">Circuit Protection</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Electromechanical', this)">Electromechanical</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Power', this)">Power</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Connectors', this)">Connectors</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Thermal', this)">Thermal</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Tools & Supplies', this)">Tools & Supplies</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Audio & Video Devices', this)">Audio & Video Devices</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Industrial', this)">Industrial</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Wire & Cables', this)">Wire & Cables</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('LED & LCD', this)">LED & LCD</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Gadgets', this)">Gadgets</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Wireless', this)">Wireless</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Sensor', this)">Sensor</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Measurement', this)">Measurement</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Programmer', this)">Programmer</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Enclosures', this)">Enclosures</button>
+        <button type="button" class="cat-btn" onclick="filterProducts('Uncategorized', this)">Uncategorized</button>
     </div>
 
-    <div class="subcategories" id="subcategoriesBar" aria-label="قوائم ثانوية"></div>
+    <div class="subcategories-wrapper" id="subcategoriesWrapper" aria-label="قوائم ثانوية">
+        <div class="subcategories-track" id="subcategoriesTrack"></div>
+    </div>
 
     <main class="container">
         <div class="products-grid" id="productsGrid"></div>
@@ -733,7 +807,51 @@
         const FORMSPREE_URL = "";
 
         const SUBCATEGORIES_BY_CATEGORY = {
-            power: [
+            "Semiconductor": [
+                "Transistor",
+                "Thyristor",
+                "Regulator",
+                "Diode & Rectifier",
+                "Triac",
+                "IC's",
+                "CMOS",
+                "TTL",
+                "STK",
+                "STR",
+                "Microcontrollers",
+                "Memory",
+                "Opto Electronics",
+                "Zener"
+            ],
+            "Passive Component": [
+                "Capacitor",
+                "Potentiometer & Trimmers",
+                "Resistor",
+                "Inductor & Coils",
+                "Crystals",
+                "NTC & PTC"
+            ],
+            "Development Boards": [
+                "Arduino"
+            ],
+            "Circuit Protection": [
+                "Fuse",
+                "Thermal Fuse",
+                "Varistors"
+            ],
+            "Electromechanical": [
+                "Switches",
+                "Knob & Dials",
+                "Relay & Solenoids",
+                "PCB & LAB",
+                "Buzzer - Mic's - Speackers",
+                "Motors",
+                "Keypad",
+                "Air Pump",
+                "Water Pump",
+                "Hardware"
+            ],
+            "Power": [
                 "Dc Adapters",
                 "BMS",
                 "Batteries",
@@ -745,19 +863,59 @@
                 "Speed Controller",
                 "Transformer"
             ],
-            components: [
-                "Step-Up",
-                "Resistors",
-                "Capacitors",
-                "Modules",
-                "Sensors"
+            "Connectors": [
+                "bannana",
+                "Adaptor",
+                "Audio & Video",
+                "Automotive",
+                "Circular",
+                "D-Sub",
+                "DC Power",
+                "FFC & FPC",
+                "headers",
+                "Ic's Socket",
+                "Terminal Blocks",
+                "Terminals",
+                "USB"
             ],
-            tools: [
-                "Multimeters",
-                "Soldering",
-                "Testing Tools"
-            ]
+            "Thermal": [
+                "Fan",
+                "PELTIER"
+            ],
+            "Tools & Supplies": [
+                "CNC",
+                "Proskit",
+                "Soldering"
+            ],
+            "Audio & Video Devices": [
+                "Audio Amplifiers"
+            ],
+            "Industrial": [],
+            "Wire & Cables": [
+                "Heat Shrink Tube"
+            ],
+            "LED & LCD": [
+                "Display",
+                "LED"
+            ],
+            "Gadgets": [
+                "Phone Accessories"
+            ],
+            "Wireless": [
+                "Smart"
+            ],
+            "Sensor": [
+                "Hall Effect"
+            ],
+            "Measurement": [],
+            "Programmer": [],
+            "Enclosures": [],
+            "Uncategorized": []
         };
+
+        // ضع هنا مسار أو رابط الصورة المصغرة لكل فئة ثانوية عند توفرها، مثل:
+        // "BMS": "images/subcats/bms.jpg",
+        const SUBCATEGORY_IMAGES = {};
 
         let products = [];
         let cart = [];
@@ -825,7 +983,8 @@
 ];
 
         const productsGridEl = document.getElementById("productsGrid");
-        const subcategoriesBarEl = document.getElementById("subcategoriesBar");
+        const subcategoriesWrapperEl = document.getElementById("subcategoriesWrapper");
+        const subcategoriesTrackEl = document.getElementById("subcategoriesTrack");
         const wilayaSelectEl = document.getElementById("custWilaya");
         const officeSelectEl = document.getElementById("custOffice");
         const officeGroupEl = document.getElementById("officeGroup");
@@ -845,6 +1004,10 @@
             }, 2400);
         }
 
+        function normalizeKey(str) {
+            return String(str || "").trim().toLowerCase();
+        }
+
         function getProdTitle(prod) {
             return prod.name || prod.Name || "";
         }
@@ -857,8 +1020,29 @@
             return prod.img || prod.Image || "";
         }
 
+        function getProdCategory(prod) {
+            return String(prod.category || prod.Category || "").trim();
+        }
+
         function getProdSubcategory(prod) {
             return String(prod.subcategory || prod.subCategory || prod.SubCategory || "").trim();
+        }
+
+        function getSubcategoryImage(subcatName) {
+            if (SUBCATEGORY_IMAGES[subcatName]) return SUBCATEGORY_IMAGES[subcatName];
+            const foundKey = Object.keys(SUBCATEGORY_IMAGES).find(
+                k => normalizeKey(k) === normalizeKey(subcatName)
+            );
+            return foundKey ? SUBCATEGORY_IMAGES[foundKey] : "";
+        }
+
+        function getSubcategoryInitials(subcatName) {
+            if (!subcatName || normalizeKey(subcatName) === "all") return "الكل";
+            const words = String(subcatName).trim().split(/\s+/);
+            if (words.length >= 2) {
+                return (words[0][0] + words[1][0]).toUpperCase();
+            }
+            return String(subcatName).trim().slice(0, 2).toUpperCase();
         }
 
         function updateCartBadge() {
@@ -1058,46 +1242,80 @@
             });
         }
 
+        function buildSubcatCardHTML(subcatName, labelText, isActive, onClickAttr) {
+            const imgUrl = subcatName === "all" ? "" : getSubcategoryImage(subcatName);
+            const initials = getSubcategoryInitials(subcatName);
+            const thumbContent = imgUrl
+                ? `<img src="${imgUrl}" alt="${labelText}" class="subcat-thumb-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                   <span class="subcat-placeholder" style="display:none;">${initials}</span>`
+                : `<span class="subcat-placeholder">${initials}</span>`;
+
+            return `
+                <button type="button" class="subcat-card ${isActive ? "active" : ""}" onclick="${onClickAttr}">
+                    <div class="subcat-thumb-box">${thumbContent}</div>
+                    <span class="subcat-label">${labelText}</span>
+                </button>
+            `;
+        }
+
         function renderSubcategoriesBar(category) {
-            if (!subcategoriesBarEl) return;
+            if (!subcategoriesWrapperEl || !subcategoriesTrackEl) return;
 
             if (category === "all") {
-                subcategoriesBarEl.classList.remove("visible");
-                subcategoriesBarEl.innerHTML = "";
+                subcategoriesWrapperEl.classList.remove("visible");
+                subcategoriesTrackEl.innerHTML = "";
                 return;
             }
 
-            const catKey = category.toLowerCase();
-            const baseSubcats = SUBCATEGORIES_BY_CATEGORY[catKey] || [];
+            const catNorm = normalizeKey(category);
+            const matchedCatKey = Object.keys(SUBCATEGORIES_BY_CATEGORY).find(
+                k => normalizeKey(k) === catNorm
+            );
+            const baseSubcats = matchedCatKey ? SUBCATEGORIES_BY_CATEGORY[matchedCatKey] : [];
+
             const extraSubcats = products
-                .filter(p => (p.category || "").toLowerCase() === catKey)
+                .filter(p => normalizeKey(getProdCategory(p)) === catNorm)
                 .map(p => getProdSubcategory(p))
-                .filter(s => s && !baseSubcats.some(b => b.toLowerCase() === s.toLowerCase()));
+                .filter(s => s && !baseSubcats.some(b => normalizeKey(b) === normalizeKey(s)));
 
             const allSubcats = [...baseSubcats, ...extraSubcats];
             if (!allSubcats.length) {
-                subcategoriesBarEl.classList.remove("visible");
-                subcategoriesBarEl.innerHTML = "";
+                subcategoriesWrapperEl.classList.remove("visible");
+                subcategoriesTrackEl.innerHTML = "";
                 return;
             }
 
-            subcategoriesBarEl.innerHTML = `
-                <button type="button" class="subcat-btn ${activeSubcategory === "all" ? "active" : ""}" onclick="filterBySubcategory('all', this)">الكل</button>
-                ${allSubcats.map(sub => {
-                    const isActive = activeSubcategory.toLowerCase() === sub.toLowerCase();
-                    const escaped = sub.replace(/'/g, "\\'");
-                    return `<button type="button" class="subcat-btn ${isActive ? "active" : ""}" onclick="filterBySubcategory('${escaped}', this)">${sub}</button>`;
-                }).join("")}
-            `;
-            subcategoriesBarEl.classList.add("visible");
+            const allCardHTML = buildSubcatCardHTML(
+                "all",
+                "الكل",
+                activeSubcategory === "all",
+                "filterBySubcategory('all', this)"
+            );
+
+            const subCardsHTML = allSubcats.map(sub => {
+                const isActive = normalizeKey(activeSubcategory) === normalizeKey(sub);
+                const escaped = sub.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                return buildSubcatCardHTML(
+                    sub,
+                    sub,
+                    isActive,
+                    `filterBySubcategory('${escaped}', this)`
+                );
+            }).join("");
+
+            subcategoriesTrackEl.innerHTML = allCardHTML + subCardsHTML;
+            subcategoriesWrapperEl.classList.add("visible");
         }
 
         function applyFilters() {
             let filtered = products;
             if (activeCategory !== "all") {
-                filtered = filtered.filter(p => (p.category || "").toLowerCase() === activeCategory.toLowerCase());
+                const catNorm = normalizeKey(activeCategory);
+                filtered = filtered.filter(p => normalizeKey(getProdCategory(p)) === catNorm);
+
                 if (activeSubcategory !== "all") {
-                    filtered = filtered.filter(p => getProdSubcategory(p).toLowerCase() === activeSubcategory.toLowerCase());
+                    const subNorm = normalizeKey(activeSubcategory);
+                    filtered = filtered.filter(p => normalizeKey(getProdSubcategory(p)) === subNorm);
                 }
             }
             renderProducts(filtered);
@@ -1114,7 +1332,7 @@
         }
 
         function filterBySubcategory(subcategory, btnEl) {
-            document.querySelectorAll(".subcat-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".subcat-card").forEach(b => b.classList.remove("active"));
             if (btnEl) btnEl.classList.add("active");
 
             activeSubcategory = subcategory;
@@ -1191,7 +1409,7 @@
             const pageEl = ensureProductPageContainer();
             const gridEl = document.getElementById("productsGrid");
             if (gridEl) gridEl.style.display = "none";
-            const headerExtras = document.querySelectorAll(".hero, .hero-section, .categories, .subcategories");
+            const headerExtras = document.querySelectorAll(".hero, .hero-section, .categories, .subcategories-wrapper");
             headerExtras.forEach(el => { el.style.display = "none"; });
 
             pageEl.innerHTML = `
