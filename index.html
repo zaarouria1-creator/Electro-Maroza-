@@ -326,6 +326,75 @@
             padding: 6px 0;
         }
 
+        /* محرك البحث في الصفحة الرئيسية */
+        .main-search-wrap {
+            max-width: 1200px;
+            margin: 0 auto 1.2rem;
+            padding: 0 5%;
+        }
+
+        body.in-category-view .main-search-wrap,
+        body.in-product-view .main-search-wrap {
+            display: none;
+        }
+
+        .search-box-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px 12px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box-inner:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.18);
+        }
+
+        .search-input-field {
+            width: 100%;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 8px 6px !important;
+            font-size: 0.95rem !important;
+            color: var(--text-main) !important;
+        }
+
+        .search-clear-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 2px 6px;
+            display: none;
+        }
+
+        .search-clear-btn:hover {
+            color: var(--danger);
+        }
+
+        /* محرك البحث الصغير داخل القائمة الرئيسية / الفرعية */
+        .scoped-search-wrap {
+            margin-bottom: 0.85rem;
+            max-width: 360px;
+        }
+
+        .scoped-search-wrap .search-box-inner {
+            border-radius: 9px;
+            padding: 2px 10px;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .scoped-search-wrap .search-input-field {
+            padding: 6px 4px !important;
+            font-size: 0.86rem !important;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -781,9 +850,28 @@
             <div class="active-category-indicator" id="activeCategoryBadge"></div>
             <button type="button" class="btn-back-cats" onclick="backToAllCategories()">← جميع القوائم الرئيسية</button>
         </div>
+        <div class="scoped-search-wrap" id="scopedSearchWrap">
+            <div class="search-box-inner">
+                <span>🔎</span>
+                <input type="search" id="scopedSearchInput" class="search-input-field"
+                       placeholder="ابحث داخل هذه القائمة..."
+                       oninput="handleSearchInput(this.value)">
+                <button type="button" class="search-clear-btn" id="scopedSearchClear" onclick="clearSearchQuery()" title="مسح البحث">×</button>
+            </div>
+        </div>
         <div class="subcategories-track" id="subcategoriesTrack"></div>
         <div class="subcat-empty-note" id="subcatEmptyNote" style="display:none;">لا توجد قوائم ثانوية مسجلة لهذه الفئة حالياً.</div>
     </section>
+
+    <div class="main-search-wrap" id="mainSearchWrap">
+        <div class="search-box-inner">
+            <span>🔍</span>
+            <input type="search" id="mainSearchInput" class="search-input-field"
+                   placeholder="ابحث مباشرة في جميع المنتجات (اسم القطعة، الموديل، الوصف...)"
+                   oninput="handleSearchInput(this.value)">
+            <button type="button" class="search-clear-btn" id="mainSearchClear" onclick="clearSearchQuery()" title="مسح البحث">×</button>
+        </div>
+    </div>
 
     <main class="container">
         <div class="products-grid" id="productsGrid"></div>
@@ -1139,6 +1227,7 @@
         let activeCategory = "all";
         let activeSubcategory = "all";
         let currentProductId = null;
+        let searchQuery = "";
 
         const wilayas = [
   { code: "01", name: "أدرار", dhdHome: 1100, zrHome: 1400, dhdDesk: 600, zrDesk: 980 },
@@ -1273,6 +1362,66 @@
                 return (words[0][0] + words[1][0]).toUpperCase();
             }
             return String(subcatName).trim().slice(0, 2).toUpperCase();
+        }
+
+        function updateScopedSearchPlaceholder() {
+            const scopedInput = document.getElementById("scopedSearchInput");
+            if (!scopedInput) return;
+
+            if (activeCategory !== "all" && activeSubcategory !== "all") {
+                scopedInput.placeholder = `ابحث داخل "${activeSubcategory}"...`;
+            } else if (activeCategory !== "all") {
+                scopedInput.placeholder = `ابحث داخل "${activeCategory}"...`;
+            } else {
+                scopedInput.placeholder = "ابحث داخل هذه القائمة...";
+            }
+        }
+
+        function syncSearchInputsUI() {
+            const mainInput = document.getElementById("mainSearchInput");
+            const scopedInput = document.getElementById("scopedSearchInput");
+            const mainClear = document.getElementById("mainSearchClear");
+            const scopedClear = document.getElementById("scopedSearchClear");
+
+            if (mainInput && mainInput.value !== searchQuery) mainInput.value = searchQuery;
+            if (scopedInput && scopedInput.value !== searchQuery) scopedInput.value = searchQuery;
+
+            const hasText = Boolean(searchQuery && searchQuery.trim());
+            if (mainClear) mainClear.style.display = hasText ? "inline-block" : "none";
+            if (scopedClear) scopedClear.style.display = hasText ? "inline-block" : "none";
+
+            updateScopedSearchPlaceholder();
+        }
+
+        function handleSearchInput(val) {
+            searchQuery = String(val || "");
+            syncSearchInputsUI();
+            applyFilters();
+        }
+
+        function clearSearchQuery() {
+            searchQuery = "";
+            syncSearchInputsUI();
+            applyFilters();
+        }
+
+        function matchesSearch(prod) {
+            const q = normalizeKey(searchQuery);
+            if (!q) return true;
+
+            const title = normalizeKey(getProdTitle(prod));
+            const cat = normalizeKey(getProdCategory(prod));
+            const sub = normalizeKey(getProdSubcategory(prod));
+            const desc = normalizeKey(prod.desc || prod.description || "");
+            const specs = normalizeKey(prod.specs || "");
+
+            return (
+                title.includes(q) ||
+                cat.includes(q) ||
+                sub.includes(q) ||
+                desc.includes(q) ||
+                specs.includes(q)
+            );
         }
 
         function updateUrlState() {
@@ -1445,7 +1594,7 @@
         }
 
         function openOrderModalForProduct(prodId, qty = 1) {
-            const prod = products.find(p => String(p.id) === String(prodId));
+            const prod = products.find(p => Number(p.id) === Number(prodId));
             if (!prod) return;
             checkoutItems = [{ product: prod, qty: Math.max(1, Number(qty) || 1) }];
             resetOrderModalState();
@@ -1476,7 +1625,10 @@
 
             const items = Array.isArray(list) ? list : (window.products || []);
             if (items.length === 0) {
-                productsGridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; opacity:0.8;">لا توجد منتجات متاحة في هذا التصنيف حالياً</div>`;
+                const emptyMsg = (searchQuery && searchQuery.trim())
+                    ? `لا توجد منتجات مطابقة لبحثك "${searchQuery.trim()}" في هذا النطاق`
+                    : "لا توجد منتجات متاحة في هذا التصنيف حالياً";
+                productsGridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; opacity:0.8;">${emptyMsg}</div>`;
                 return;
             }
 
@@ -1599,6 +1751,7 @@
 
         function applyFilters() {
             let filtered = products;
+
             if (activeCategory !== "all") {
                 const catNorm = normalizeKey(activeCategory);
                 filtered = filtered.filter(p => normalizeKey(getProdCategory(p)) === catNorm);
@@ -1608,6 +1761,12 @@
                     filtered = filtered.filter(p => normalizeKey(getProdSubcategory(p)) === subNorm);
                 }
             }
+
+            if (searchQuery && searchQuery.trim()) {
+                filtered = filtered.filter(matchesSearch);
+            }
+
+            updateScopedSearchPlaceholder();
             renderProducts(filtered);
         }
 
@@ -1633,6 +1792,7 @@
 
             activeCategory = category;
             activeSubcategory = "all";
+            syncSearchInputsUI();
             renderSubcategoriesPage(category);
             applyFilters();
 
@@ -1659,6 +1819,7 @@
             if (btnEl) btnEl.classList.add("active");
 
             activeSubcategory = subcategory;
+            syncSearchInputsUI();
             applyFilters();
 
             if (updateUrl) {
@@ -1797,6 +1958,7 @@
             setActiveMainButton(matchedCat);
             activeCategory = matchedCat;
             activeSubcategory = "all";
+            syncSearchInputsUI();
             renderSubcategoriesPage(matchedCat);
 
             if (matchedCat !== "all" && rawSub) {
@@ -1807,6 +1969,7 @@
                 document.querySelectorAll(".subcat-card").forEach(b => b.classList.remove("active"));
                 if (subCard) subCard.classList.add("active");
                 activeSubcategory = subName;
+                syncSearchInputsUI();
             }
 
             applyFilters();
