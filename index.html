@@ -848,7 +848,7 @@
             cursor: pointer;
         }
 
-        /* خيارات الألوان داخل صفحة المنتج */
+        /* خيارات الألوان والأحجام داخل صفحة المنتج */
         .variant-colors-wrap {
             margin: 14px 0 18px;
             padding: 12px;
@@ -1449,7 +1449,7 @@
 
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
-                        <span>Color (اللون)</span>
+                        <span>Color / Options (الألوان والخيارات والأحجام)</span>
                         <span>▾</span>
                     </button>
                     <div class="filter-section-content" id="filterColorBox"></div>
@@ -1909,12 +1909,12 @@
         }
 
         function notifyOutOfStock(colorName = "") {
-            const label = colorName ? `اللون "${colorName}"` : "هذا المنتج";
+            const label = colorName ? `الخيار "${colorName}"` : "هذا المنتج";
             showToast(`⚠️ عذراً، ${label} غير متوفر حالياً في المخزون`);
             const stockEl = document.getElementById("detailProductStock");
             if (stockEl) {
                 stockEl.textContent = colorName
-                    ? `غير متوفر حالياً — اختر لوناً آخر (اللون ${colorName} نفد)`
+                    ? `غير متوفر حالياً — اختر خياراً آخر (${colorName} نفد)`
                     : "غير متوفر حالياً في المخزون";
                 stockEl.style.color = "#f87171";
                 stockEl.style.fontWeight = "900";
@@ -2054,7 +2054,7 @@
             for (const key of Object.keys(COLOR_SWATCH_MAP)) {
                 if (k.includes(key)) return `background: ${COLOR_SWATCH_MAP[key]};`;
             }
-            return "background: var(--primary);";
+            return "";
         }
 
         function getProdSearchableBlob(prod) {
@@ -2225,7 +2225,7 @@
 
             const chips = [];
             filtersState.subcategories.forEach(v => chips.push({ label: `فئة: ${v}`, onRemove: `removeFilterItem('subcategories', '${encodeURIComponent(v)}')` }));
-            filtersState.colors.forEach(v => chips.push({ label: `لون: ${v}`, onRemove: `removeFilterItem('colors', '${encodeURIComponent(v)}')` }));
+            filtersState.colors.forEach(v => chips.push({ label: `خيار: ${v}`, onRemove: `removeFilterItem('colors', '${encodeURIComponent(v)}')` }));
             filtersState.manufacturers.forEach(v => chips.push({ label: `صانع: ${v}`, onRemove: `removeFilterItem('manufacturers', '${encodeURIComponent(v)}')` }));
             filtersState.irModels.forEach(v => chips.push({ label: `IR: ${v}`, onRemove: `removeFilterItem('irModels', '${encodeURIComponent(v)}')` }));
             filtersState.models.forEach(v => chips.push({ label: `موديل: ${v}`, onRemove: `removeFilterItem('models', '${encodeURIComponent(v)}')` }));
@@ -2795,7 +2795,7 @@
                 const unitPrice = getCartItemUnitPrice(item);
                 const lineTotal = unitPrice * Number(item.qty || 1);
                 const title = getProdTitle(item.product);
-                const colorLabel = item.selectedColor ? ` — اللون: <b style="color:var(--primary);">${item.selectedColor}</b>` : "";
+                const colorLabel = item.selectedColor ? ` — الخيار: <b style="color:var(--primary);">${item.selectedColor}</b>` : "";
                 const imgSrc = getCartItemImg(item);
                 subtotal += lineTotal;
 
@@ -2914,7 +2914,7 @@
                         <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
                         <div style="font-size:12px; opacity:0.8; margin:4px 0; color:${stock > 0 ? "#4ade80" : "#f87171"};">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
-                            ${variants.length > 1 ? `<span style="color:var(--primary); margin-right:6px;">• ${variants.length} ألوان</span>` : ""}
+                            ${variants.length > 1 ? `<span style="color:var(--primary); margin-right:6px;">• ${variants.length} خيارات</span>` : ""}
                         </div>
                         <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
@@ -3217,17 +3217,21 @@
 
             const colorsHTML = variants.length > 0 ? `
                 <div class="variant-colors-wrap">
-                    <div class="variant-colors-header">اللون المختار: <span id="selectedColorNameLabel">${activeVar.colorName}</span></div>
+                    <div class="variant-colors-header">الخيار / اللون المختار: <span id="selectedColorNameLabel">${activeVar.colorName}</span></div>
                     <div class="variant-colors-list">
                         ${variants.map(v => {
                             const isAct = normalizeKey(v.name) === normalizeKey(activeVar.colorName);
                             const escapedColor = encodeURIComponent(v.name);
+                            const swatchStyle = getColorSwatchStyle(v.name);
+                            const dotHTML = swatchStyle
+                                ? `<span class="color-swatch-dot" style="${swatchStyle}"></span>`
+                                : "";
                             return `
                                 <button type="button"
                                         class="color-choice-btn ${isAct ? "active" : ""}"
                                         data-color-name="${v.name}"
                                         onclick="selectProductColor('${prod.id}', decodeURIComponent('${escapedColor}'))">
-                                    <span class="color-swatch-dot" style="${getColorSwatchStyle(v.name)}"></span>
+                                    ${dotHTML}
                                     <span>${v.name}</span>
                                 </button>
                             `;
@@ -3740,7 +3744,7 @@
             const subtotal = getItemsSubtotal();
             const grandTotal = subtotal + shipping.price;
             const productsText = checkoutItems.map(i => {
-                const colorPart = i.selectedColor ? ` - اللون: ${i.selectedColor}` : "";
+                const colorPart = i.selectedColor ? ` - الخيار: ${i.selectedColor}` : "";
                 return `${i.product.name}${colorPart} (${i.qty})`;
             }).join(" | ");
 
