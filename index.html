@@ -1125,11 +1125,21 @@ const CATEGORY_IMAGES = {
         }
 
         function getSubcategoryImage(subcatName) {
-            if (SUBCATEGORY_IMAGES[subcatName]) return SUBCATEGORY_IMAGES[subcatName];
-            const foundKey = Object.keys(SUBCATEGORY_IMAGES).find(
-                k => normalizeKey(k) === normalizeKey(subcatName)
-            );
-            return foundKey ? SUBCATEGORY_IMAGES[foundKey] : "";
+            if (typeof SUBCATEGORY_IMAGES !== "undefined") {
+                if (SUBCATEGORY_IMAGES[subcatName]) return SUBCATEGORY_IMAGES[subcatName];
+                const foundSubKey = Object.keys(SUBCATEGORY_IMAGES).find(
+                    k => normalizeKey(k) === normalizeKey(subcatName)
+                );
+                if (foundSubKey && SUBCATEGORY_IMAGES[foundSubKey]) return SUBCATEGORY_IMAGES[foundSubKey];
+            }
+            if (typeof CATEGORY_IMAGES !== "undefined") {
+                if (CATEGORY_IMAGES[subcatName]) return CATEGORY_IMAGES[subcatName];
+                const foundCatKey = Object.keys(CATEGORY_IMAGES).find(
+                    k => normalizeKey(k) === normalizeKey(subcatName)
+                );
+                if (foundCatKey && CATEGORY_IMAGES[foundCatKey]) return CATEGORY_IMAGES[foundCatKey];
+            }
+            return "";
         }
 
         function getSubcategoryInitials(subcatName) {
