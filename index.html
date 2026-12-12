@@ -55,6 +55,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
         }
 
         .logo span {
@@ -110,6 +111,11 @@
             text-align: center;
             padding: 2.5rem 5% 1.8rem;
             background: radial-gradient(circle at top, rgba(6, 182, 212, 0.15), transparent 70%);
+        }
+
+        body.in-category-view .hero,
+        body.in-product-view .hero {
+            display: none !important;
         }
 
         .hero h1 {
@@ -182,15 +188,15 @@
             border-color: var(--primary);
         }
 
-        /* صفحة/قسم القائمة الثانوية المستقل عند اختيار فئة رئيسية */
+        /* صفحة/قسم القائمة الثانوية المستقل */
         .subcategories-page {
             display: none;
             max-width: 1200px;
             margin: 0 auto 2rem;
-            padding: 1.2rem 5%;
-            background: rgba(17, 24, 39, 0.65);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 5% 1.1rem;
+            background: rgba(17, 24, 39, 0.55);
+            border-top: 1px solid rgba(55, 65, 81, 0.6);
+            border-bottom: 1px solid rgba(55, 65, 81, 0.6);
         }
 
         .subcategories-page.visible {
@@ -203,36 +209,42 @@
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
         }
 
+        /* إشارة صغيرة وخفيفة باسم القائمة الرئيسية بدون إطار أو دائرة */
         .active-category-indicator {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(6, 182, 212, 0.14);
+            gap: 6px;
+            background: transparent;
             color: var(--primary);
-            border: 1px solid var(--primary);
-            padding: 6px 16px;
-            border-radius: 999px;
-            font-size: 1.05rem;
-            font-weight: 900;
+            border: none;
+            border-radius: 0;
+            padding: 0 2px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            opacity: 0.92;
         }
 
+        /* زر العودة: سهم صغير وخفيف بدون مربع أو إطار */
         .btn-back-cats {
-            background: var(--bg-input);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.86rem;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 2px 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
             cursor: pointer;
-            transition: 0.2s;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .btn-back-cats:hover {
-            border-color: var(--primary);
             color: var(--primary);
         }
 
@@ -723,7 +735,7 @@
 <body>
 
     <header>
-        <div class="logo">⚡ Electro <span>Maroza</span></div>
+        <div class="logo" onclick="backToAllCategories()">⚡ Electro <span>Maroza</span></div>
         <div class="header-actions">
             <button type="button" class="btn-cart" onclick="openCartModal()">
                 🛒 السلة <span class="cart-count" id="cartCount">0</span>
@@ -891,7 +903,7 @@
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYJWW6X8CUyBztIBdxWhbxyisRSROxm8sacLNq269rxTt4Benx_goduErt4o9gPN0/exec";
         const FORMSPREE_URL = "";
-const CATEGORY_IMAGES = {
+        const CATEGORY_IMAGES = {
             "Semiconductor": "images/cats/semiconductor.jpg",
             "Passive Component": "images/cats/passive-component.jpg",
             "Development Boards": "images/cats/development-boards.jpg",
@@ -1020,113 +1032,113 @@ const CATEGORY_IMAGES = {
             "Uncategorized": []
         };
 
-        // ضع هنا رابط أو مسار الصورة المصغرة لكل فئة ثانوية عند توفرها:
-        // "BMS": "images/subcats/bms.jpg",
-       const SUBCATEGORY_IMAGES = {
-    // Semiconductor
-    "Transistor": "images/subcats/transistor.jpg",
-    "Thyristor": "images/subcats/thyristor.jpg",
-    "Regulator": "images/subcats/regulator.jpg",
-    "Diode & Rectifier": "images/subcats/diode-rectifier.jpg",
-    "Triac": "images/subcats/triac.jpg",
-    "IC's": "images/subcats/ics.jpg",
-    "CMOS": "images/subcats/cmos.jpg",
-    "TTL": "images/subcats/ttl.jpg",
-    "STK": "images/subcats/stk.jpg",
-    "STR": "images/subcats/str.jpg",
-    "Microcontrollers": "images/subcats/microcontrollers.jpg",
-    "Memory": "images/subcats/memory.jpg",
-    "Opto Electronics": "images/subcats/opto-electronics.jpg",
-    "Zener": "images/subcats/zener.jpg",
+        const SUBCATEGORY_IMAGES = {
+            // Semiconductor
+            "Transistor": "images/subcats/transistor.jpg",
+            "Thyristor": "images/subcats/thyristor.jpg",
+            "Regulator": "images/subcats/regulator.jpg",
+            "Diode & Rectifier": "images/subcats/diode-rectifier.jpg",
+            "Triac": "images/subcats/triac.jpg",
+            "IC's": "images/subcats/ics.jpg",
+            "CMOS": "images/subcats/cmos.jpg",
+            "TTL": "images/subcats/ttl.jpg",
+            "STK": "images/subcats/stk.jpg",
+            "STR": "images/subcats/str.jpg",
+            "Microcontrollers": "images/subcats/microcontrollers.jpg",
+            "Memory": "images/subcats/memory.jpg",
+            "Opto Electronics": "images/subcats/opto-electronics.jpg",
+            "Zener": "images/subcats/zener.jpg",
 
-    // Passive Component
-    "Capacitor": "images/subcats/capacitor.jpg",
-    "Potentiometer & Trimmers": "images/subcats/potentiometer-trimmers.jpg",
-    "Resistor": "images/subcats/resistor.jpg",
-    "Inductor & Coils": "images/subcats/inductor-coils.jpg",
-    "Crystals": "images/subcats/crystals.jpg",
-    "NTC & PTC": "images/subcats/ntc-ptc.jpg",
+            // Passive Component
+            "Capacitor": "images/subcats/capacitor.jpg",
+            "Potentiometer & Trimmers": "images/subcats/potentiometer-trimmers.jpg",
+            "Resistor": "images/subcats/resistor.jpg",
+            "Inductor & Coils": "images/subcats/inductor-coils.jpg",
+            "Crystals": "images/subcats/crystals.jpg",
+            "NTC & PTC": "images/subcats/ntc-ptc.jpg",
 
-    // Development Boards
-    "Arduino": "images/subcats/arduino.jpg",
+            // Development Boards
+            "Arduino": "images/subcats/arduino.jpg",
 
-    // Circuit Protection
-    "Fuse": "images/subcats/fuse.jpg",
-    "Thermal Fuse": "images/subcats/thermal-fuse.jpg",
-    "Varistors": "images/subcats/varistors.jpg",
+            // Circuit Protection
+            "Fuse": "images/subcats/fuse.jpg",
+            "Thermal Fuse": "images/subcats/thermal-fuse.jpg",
+            "Varistors": "images/subcats/varistors.jpg",
 
-    // Electromechanical
-    "Switches": "images/subcats/switches.jpg",
-    "Knob & Dials": "images/subcats/knob-dials.jpg",
-    "Relay & Solenoids": "images/subcats/relay-solenoids.jpg",
-    "PCB & LAB": "images/subcats/pcb-lab.jpg",
-    "Buzzer - Mic's - Speackers": "images/subcats/buzzer-mic-speakers.jpg",
-    "Motors": "images/subcats/motors.jpg",
-    "Keypad": "images/subcats/keypad.jpg",
-    "Air Pump": "images/subcats/air-pump.jpg",
-    "Water Pump": "images/subcats/water-pump.jpg",
-    "Hardware": "images/subcats/hardware.jpg",
+            // Electromechanical
+            "Switches": "images/subcats/switches.jpg",
+            "Knob & Dials": "images/subcats/knob-dials.jpg",
+            "Relay & Solenoids": "images/subcats/relay-solenoids.jpg",
+            "PCB & LAB": "images/subcats/pcb-lab.jpg",
+            "Buzzer - Mic's - Speackers": "images/subcats/buzzer-mic-speakers.jpg",
+            "Motors": "images/subcats/motors.jpg",
+            "Keypad": "images/subcats/keypad.jpg",
+            "Air Pump": "images/subcats/air-pump.jpg",
+            "Water Pump": "images/subcats/water-pump.jpg",
+            "Hardware": "images/subcats/hardware.jpg",
 
-    // Power
-    "DC Adapters": "images/subcats/dc-adapters.jpg",
-    "BMS": "images/subcats/bms.jpg",
-    "Batteries": "images/subcats/batteries.jpg",
-    "Battery Holder": "images/subcats/battery-holder.jpg",
-    "Battery Charger": "images/subcats/battery-charger.jpg",
-    "Inverter": "images/subcats/inverter.jpg",
-    "SMPS": "images/subcats/smps.jpg",
-    "Solar": "images/subcats/solar.jpg",
-    "Speed Controller": "images/subcats/speed-controller.jpg",
-    "Transformer": "images/subcats/transformer.jpg",
+            // Power
+            "DC Adapters": "images/subcats/dc-adapters.jpg",
+            "BMS": "images/subcats/bms.jpg",
+            "Batteries": "images/subcats/batteries.jpg",
+            "Battery Holder": "images/subcats/battery-holder.jpg",
+            "Battery Charger": "images/subcats/battery-charger.jpg",
+            "Inverter": "images/subcats/inverter.jpg",
+            "SMPS": "images/subcats/smps.jpg",
+            "Solar": "images/subcats/solar.jpg",
+            "Speed Controller": "images/subcats/speed-controller.jpg",
+            "Transformer": "images/subcats/transformer.jpg",
 
-    // Connectors
-    "bannana": "images/subcats/banana.jpg",
-    "Adaptor": "images/subcats/adaptor.jpg",
-    "Audio & Video": "images/subcats/audio-video.jpg",
-    "Automotive": "images/subcats/automotive.jpg",
-    "Circular": "images/subcats/circular.jpg",
-    "D-Sub": "images/subcats/d-sub.jpg",
-    "DC Power": "images/subcats/dc-power.jpg",
-    "FFC & FPC": "images/subcats/ffc-fpc.jpg",
-    "headers": "images/subcats/headers.jpg",
-    "Ic's Socket": "images/subcats/ics-socket.jpg",
-    "Terminal Blocks": "images/subcats/terminal-blocks.jpg",
-    "Terminals": "images/subcats/terminals.jpg",
-    "USB": "images/subcats/usb.jpg",
+            // Connectors
+            "bannana": "images/subcats/banana.jpg",
+            "Adaptor": "images/subcats/adaptor.jpg",
+            "Audio & Video": "images/subcats/audio-video.jpg",
+            "Automotive": "images/subcats/automotive.jpg",
+            "Circular": "images/subcats/circular.jpg",
+            "D-Sub": "images/subcats/d-sub.jpg",
+            "DC Power": "images/subcats/dc-power.jpg",
+            "FFC & FPC": "images/subcats/ffc-fpc.jpg",
+            "headers": "images/subcats/headers.jpg",
+            "Ic's Socket": "images/subcats/ics-socket.jpg",
+            "Terminal Blocks": "images/subcats/terminal-blocks.jpg",
+            "Terminals": "images/subcats/terminals.jpg",
+            "USB": "images/subcats/usb.jpg",
 
-    // Thermal
-    "Fan": "images/subcats/fan.jpg",
-    "Peltier": "images/subcats/peltier.jpg",
+            // Thermal
+            "Fan": "images/subcats/fan.jpg",
+            "Peltier": "images/subcats/peltier.jpg",
 
-    // Tools & Supplies
-    "CNC": "images/subcats/cnc.jpg",
-    "Proskit": "images/subcats/proskit.jpg",
-    "Soldering": "images/subcats/soldering.jpg",
+            // Tools & Supplies
+            "CNC": "images/subcats/cnc.jpg",
+            "Proskit": "images/subcats/proskit.jpg",
+            "Soldering": "images/subcats/soldering.jpg",
 
-    // Audio & Video Devices
-    "Audio Amplifiers": "images/subcats/audio-amplifiers.jpg",
+            // Audio & Video Devices
+            "Audio Amplifiers": "images/subcats/audio-amplifiers.jpg",
 
-    // Wire & Cables
-    "Heat Shrink Tube": "images/subcats/heat-shrink-tube.jpg",
+            // Wire & Cables
+            "Heat Shrink Tube": "images/subcats/heat-shrink-tube.jpg",
 
-    // LED & LCD
-    "Display": "images/subcats/display.jpg",
-    "LED": "images/subcats/led.jpg",
+            // LED & LCD
+            "Display": "images/subcats/display.jpg",
+            "LED": "images/subcats/led.jpg",
 
-    // Gadgets
-    "Phone Accessories": "images/subcats/phone-accessories.jpg",
+            // Gadgets
+            "Phone Accessories": "images/subcats/phone-accessories.jpg",
 
-    // Wireless
-    "Smart": "images/subcats/smart.jpg",
+            // Wireless
+            "Smart": "images/subcats/smart.jpg",
 
-    // Sensor
-    "Hall Effect": "images/subcats/hall-effect.jpg"
-};
+            // Sensor
+            "Hall Effect": "images/subcats/hall-effect.jpg"
+        };
+
         let products = [];
         let cart = [];
         let checkoutItems = [];
         let activeCategory = "all";
         let activeSubcategory = "all";
+        let currentProductId = null;
 
         const wilayas = [
   { code: "01", name: "أدرار", dhdHome: 1100, zrHome: 1400, dhdDesk: 600, zrDesk: 980 },
@@ -1261,6 +1273,38 @@ const CATEGORY_IMAGES = {
                 return (words[0][0] + words[1][0]).toUpperCase();
             }
             return String(subcatName).trim().slice(0, 2).toUpperCase();
+        }
+
+        function updateUrlState() {
+            const url = new URL(window.location.href);
+
+            if (activeCategory && activeCategory !== "all") {
+                url.searchParams.set("cat", activeCategory);
+            } else {
+                url.searchParams.delete("cat");
+            }
+
+            if (activeCategory && activeCategory !== "all" && activeSubcategory && activeSubcategory !== "all") {
+                url.searchParams.set("sub", activeSubcategory);
+            } else {
+                url.searchParams.delete("sub");
+            }
+
+            if (currentProductId !== null && currentProductId !== undefined && String(currentProductId) !== "") {
+                url.searchParams.set("product", String(currentProductId));
+            } else {
+                url.searchParams.delete("product");
+            }
+
+            window.history.pushState(
+                {
+                    cat: activeCategory,
+                    sub: activeSubcategory,
+                    productId: currentProductId
+                },
+                "",
+                url.toString()
+            );
         }
 
         function updateCartBadge() {
@@ -1401,7 +1445,7 @@ const CATEGORY_IMAGES = {
         }
 
         function openOrderModalForProduct(prodId, qty = 1) {
-            const prod = products.find(p => Number(p.id) === Number(prodId));
+            const prod = products.find(p => String(p.id) === String(prodId));
             if (!prod) return;
             checkoutItems = [{ product: prod, qty: Math.max(1, Number(qty) || 1) }];
             resetOrderModalState();
@@ -1477,12 +1521,22 @@ const CATEGORY_IMAGES = {
         }
 
         function syncNavigationVisibility() {
-            const inCategoryView = activeCategory !== "all";
+            const inProduct = Boolean(currentProductId);
+            const inCategoryView = !inProduct && activeCategory !== "all";
+
+            document.body.classList.toggle("in-product-view", inProduct);
+            document.body.classList.toggle("in-category-view", inCategoryView);
+
             if (categoriesSectionEl) {
-                categoriesSectionEl.classList.toggle("hidden", inCategoryView);
+                categoriesSectionEl.style.display = "";
+                categoriesSectionEl.classList.toggle("hidden", inProduct || inCategoryView);
             }
             if (subcategoriesPageEl) {
-                subcategoriesPageEl.classList.toggle("visible", inCategoryView);
+                subcategoriesPageEl.style.display = "";
+                subcategoriesPageEl.classList.toggle("visible", !inProduct && inCategoryView);
+            }
+            if (productsGridEl) {
+                productsGridEl.style.display = inProduct ? "none" : "";
             }
         }
 
@@ -1565,7 +1619,15 @@ const CATEGORY_IMAGES = {
             });
         }
 
-        function filterProducts(category, btnEl) {
+        function filterProducts(category, btnEl, options = {}) {
+            const { updateUrl = true, closeProduct = true } = options;
+
+            if (closeProduct && currentProductId) {
+                const pageEl = document.getElementById("productPageView");
+                if (pageEl) pageEl.style.display = "none";
+                currentProductId = null;
+            }
+
             setActiveMainButton(category);
             if (btnEl) btnEl.classList.add("active");
 
@@ -1573,10 +1635,14 @@ const CATEGORY_IMAGES = {
             activeSubcategory = "all";
             renderSubcategoriesPage(category);
             applyFilters();
+
+            if (updateUrl) {
+                updateUrlState();
+            }
         }
 
         function openSubcategoryPage(category, btnEl) {
-            filterProducts(category, btnEl);
+            filterProducts(category, btnEl, { updateUrl: true, closeProduct: true });
             if (subcategoriesPageEl) {
                 subcategoriesPageEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
             }
@@ -1584,15 +1650,20 @@ const CATEGORY_IMAGES = {
 
         function backToAllCategories() {
             const allBtn = document.querySelector(".cat-btn");
-            filterProducts("all", allBtn);
+            filterProducts("all", allBtn, { updateUrl: true, closeProduct: true });
         }
 
-        function filterBySubcategory(subcategory, btnEl) {
+        function filterBySubcategory(subcategory, btnEl, options = {}) {
+            const { updateUrl = true } = options;
             document.querySelectorAll(".subcat-card").forEach(b => b.classList.remove("active"));
             if (btnEl) btnEl.classList.add("active");
 
             activeSubcategory = subcategory;
             applyFilters();
+
+            if (updateUrl) {
+                updateUrlState();
+            }
         }
 
         function buildSpecsTableHTML(rawSpecs) {
@@ -1639,18 +1710,13 @@ const CATEGORY_IMAGES = {
         }
 
         function closeProductPage(updateUrl = true) {
+            currentProductId = null;
             const pageEl = document.getElementById("productPageView");
             if (pageEl) pageEl.style.display = "none";
-            const gridEl = document.getElementById("productsGrid");
-            if (gridEl) gridEl.style.display = "";
-            const heroEl = document.querySelector(".hero");
-            if (heroEl) heroEl.style.display = "";
             syncNavigationVisibility();
 
-            if (updateUrl && window.location.search.includes("product=")) {
-                const url = new URL(window.location.href);
-                url.searchParams.delete("product");
-                window.history.pushState({}, "", url.toString());
+            if (updateUrl) {
+                updateUrlState();
             }
         }
 
@@ -1658,13 +1724,12 @@ const CATEGORY_IMAGES = {
             const prod = (window.products || []).find(p => String(p.id) === String(prodId));
             if (!prod) return;
 
+            currentProductId = prod.id;
             const stock = Number(prod.stock ?? 0);
             const subcat = getProdSubcategory(prod);
             const pageEl = ensureProductPageContainer();
-            const gridEl = document.getElementById("productsGrid");
-            if (gridEl) gridEl.style.display = "none";
-            const headerExtras = document.querySelectorAll(".hero, .hero-section, .categories-section, .subcategories-page");
-            headerExtras.forEach(el => { el.style.display = "none"; });
+
+            syncNavigationVisibility();
 
             pageEl.innerHTML = `
                 <div style="margin-bottom:16px;">
@@ -1690,8 +1755,8 @@ const CATEGORY_IMAGES = {
                         </div>
 
                         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-                            <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addDetailQtyToCart(${prod.id}, false)">أضف إلى السلة</button>
-                            <button type="button" class="btn-add-cart" style="background:#16a34a;" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="buyNowDetail(${prod.id})">اطلب الآن</button>
+                            <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
+                            <button type="button" class="btn-add-cart" style="background:#16a34a; color:#fff; border-color:#16a34a;" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
                         </div>
 
                         <div>
@@ -1705,20 +1770,63 @@ const CATEGORY_IMAGES = {
             window.scrollTo({ top: 0, behavior: "smooth" });
 
             if (updateUrl) {
-                const url = new URL(window.location.href);
-                url.searchParams.set("product", prod.id);
-                window.history.pushState({ productId: prod.id }, "", url.toString());
+                updateUrlState();
             }
         }
 
-        window.addEventListener("popstate", () => {
+        function applyStateFromUrl() {
             const params = new URLSearchParams(window.location.search);
-            const pid = params.get("product");
-            if (pid) {
-                openProductPage(pid, false);
-            } else {
-                closeProductPage(false);
+            const rawCat = params.get("cat");
+            const rawSub = params.get("sub");
+            const rawProd = params.get("product");
+
+            let matchedCat = "all";
+            if (rawCat) {
+                const foundBtn = Array.from(document.querySelectorAll(".cat-btn")).find(
+                    b => normalizeKey(b.textContent) === normalizeKey(rawCat)
+                );
+                if (foundBtn) {
+                    matchedCat = normalizeKey(foundBtn.textContent) === "الكل"
+                        ? "all"
+                        : foundBtn.textContent.trim();
+                } else {
+                    matchedCat = rawCat.trim();
+                }
             }
+
+            setActiveMainButton(matchedCat);
+            activeCategory = matchedCat;
+            activeSubcategory = "all";
+            renderSubcategoriesPage(matchedCat);
+
+            if (matchedCat !== "all" && rawSub) {
+                const subCard = Array.from(document.querySelectorAll(".subcat-card")).find(
+                    c => normalizeKey(c.querySelector(".subcat-label")?.textContent) === normalizeKey(rawSub)
+                );
+                const subName = subCard ? subCard.querySelector(".subcat-label").textContent.trim() : rawSub.trim();
+                document.querySelectorAll(".subcat-card").forEach(b => b.classList.remove("active"));
+                if (subCard) subCard.classList.add("active");
+                activeSubcategory = subName;
+            }
+
+            applyFilters();
+
+            if (rawProd) {
+                const foundProd = (window.products || []).find(p => String(p.id) === String(rawProd));
+                if (foundProd) {
+                    openProductPage(foundProd.id, false);
+                    return;
+                }
+            }
+
+            currentProductId = null;
+            const pageEl = document.getElementById("productPageView");
+            if (pageEl) pageEl.style.display = "none";
+            syncNavigationVisibility();
+        }
+
+        window.addEventListener("popstate", () => {
+            applyStateFromUrl();
         });
 
         function changeDetailQty(delta, stock) {
@@ -2194,7 +2302,7 @@ const CATEGORY_IMAGES = {
 
         async function loadProductsFromSheet() {
             if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) {
-                applyFilters();
+                applyStateFromUrl();
                 return;
             }
 
@@ -2208,11 +2316,11 @@ const CATEGORY_IMAGES = {
             } catch (err) {
                 showToast("تعذر تحديث المنتجات من الجدول حالياً");
             } finally {
-                renderSubcategoriesPage(activeCategory);
-                applyFilters();
+                applyStateFromUrl();
             }
         }
-function hydrateMainCategoryThumbnails() {
+
+        function hydrateMainCategoryThumbnails() {
             const bar = document.getElementById("categoriesBar");
             if (!bar) return;
 
