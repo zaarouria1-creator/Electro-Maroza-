@@ -395,6 +395,101 @@
             font-size: 0.86rem !important;
         }
 
+        /* قائمة الاقتراحات المنسدلة الفورية تحت محرك البحث */
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+            z-index: 500;
+            max-height: 360px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-dropdown.open {
+            display: block;
+        }
+
+        .search-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-result-count {
+            background: rgba(6, 182, 212, 0.16);
+            color: var(--primary);
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .search-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .search-dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-dropdown-item:hover {
+            background: rgba(6, 182, 212, 0.12);
+        }
+
+        .search-dd-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--bg-input);
+            flex-shrink: 0;
+        }
+
+        .search-dd-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .search-dd-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-dd-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-dd-price {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -855,8 +950,10 @@
                 <span>🔎</span>
                 <input type="search" id="scopedSearchInput" class="search-input-field"
                        placeholder="ابحث داخل هذه القائمة..."
-                       oninput="handleSearchInput(this.value)">
+                       oninput="handleSearchInput(this.value)"
+                       onfocus="renderSearchDropdowns(getFilteredProducts())">
                 <button type="button" class="search-clear-btn" id="scopedSearchClear" onclick="clearSearchQuery()" title="مسح البحث">×</button>
+                <div class="search-dropdown" id="scopedSearchDropdown"></div>
             </div>
         </div>
         <div class="subcategories-track" id="subcategoriesTrack"></div>
@@ -868,8 +965,10 @@
             <span>🔍</span>
             <input type="search" id="mainSearchInput" class="search-input-field"
                    placeholder="ابحث مباشرة في جميع المنتجات (اسم القطعة، الموديل، الوصف...)"
-                   oninput="handleSearchInput(this.value)">
+                   oninput="handleSearchInput(this.value)"
+                   onfocus="renderSearchDropdowns(getFilteredProducts())">
             <button type="button" class="search-clear-btn" id="mainSearchClear" onclick="clearSearchQuery()" title="مسح البحث">×</button>
+            <div class="search-dropdown" id="mainSearchDropdown"></div>
         </div>
     </div>
 
@@ -1317,6 +1416,40 @@
             return String(str || "").trim().toLowerCase();
         }
 
+        function normalizeCompact(str) {
+            return normalizeKey(str).replace(/[\s\-_\/]+/g, "");
+        }
+
+        const ARABIC_TECH_ALIASES = {
+            "تي بي": "tp",
+            "تيبي": "tp",
+            "اي سي": "ic",
+            "ايسي": "ic",
+            "مقاومة": "resistor",
+            "مكثف": "capacitor",
+            "ترانزستور": "transistor",
+            "ريلاي": "relay",
+            "حساس": "sensor",
+            "شاحن": "charger",
+            "بطارية": "battery",
+            "محرك": "motor",
+            "مروحة": "fan"
+        };
+
+        function expandSearchTerm(rawTerm) {
+            const clean = normalizeKey(rawTerm);
+            if (!clean) return [];
+            const variants = new Set([clean, normalizeCompact(clean)]);
+            Object.keys(ARABIC_TECH_ALIASES).forEach(alias => {
+                if (clean.includes(alias)) {
+                    const mapped = ARABIC_TECH_ALIASES[alias];
+                    variants.add(clean.replaceAll(alias, mapped));
+                    variants.add(normalizeCompact(clean.replaceAll(alias, mapped)));
+                }
+            });
+            return Array.from(variants).filter(Boolean);
+        }
+
         function getProdTitle(prod) {
             return prod.name || prod.Name || "";
         }
@@ -1409,20 +1542,123 @@
             const q = normalizeKey(searchQuery);
             if (!q) return true;
 
-            const title = normalizeKey(getProdTitle(prod));
-            const cat = normalizeKey(getProdCategory(prod));
-            const sub = normalizeKey(getProdSubcategory(prod));
-            const desc = normalizeKey(prod.desc || prod.description || "");
-            const specs = normalizeKey(prod.specs || "");
+            const combinedText = [
+                getProdTitle(prod),
+                getProdCategory(prod),
+                getProdSubcategory(prod),
+                prod.desc || prod.description || "",
+                prod.specs || ""
+            ].join(" ");
 
-            return (
-                title.includes(q) ||
-                cat.includes(q) ||
-                sub.includes(q) ||
-                desc.includes(q) ||
-                specs.includes(q)
+            const textNorm = normalizeKey(combinedText);
+            const textCompact = normalizeCompact(combinedText);
+
+            const tokens = q.split(/\s+/).filter(Boolean);
+            if (tokens.length <= 1) {
+                return expandSearchTerm(q).some(v =>
+                    textNorm.includes(v) || textCompact.includes(normalizeCompact(v))
+                );
+            }
+
+            const allTokensMatch = tokens.every(tok =>
+                expandSearchTerm(tok).some(v =>
+                    textNorm.includes(v) || textCompact.includes(normalizeCompact(v))
+                )
             );
+            const phraseMatches = expandSearchTerm(q).some(v =>
+                textNorm.includes(v) || textCompact.includes(normalizeCompact(v))
+            );
+
+            return allTokensMatch || phraseMatches;
         }
+
+        function getScopedBaseProducts() {
+            let base = products;
+            if (activeCategory !== "all") {
+                const catNorm = normalizeKey(activeCategory);
+                base = base.filter(p => normalizeKey(getProdCategory(p)) === catNorm);
+
+                if (activeSubcategory !== "all") {
+                    const subNorm = normalizeKey(activeSubcategory);
+                    base = base.filter(p => normalizeKey(getProdSubcategory(p)) === subNorm);
+                }
+            }
+            return base;
+        }
+
+        function getFilteredProducts() {
+            const scopedBase = getScopedBaseProducts();
+            if (searchQuery && searchQuery.trim()) {
+                return scopedBase.filter(matchesSearch);
+            }
+            return scopedBase;
+        }
+
+        function renderSearchDropdowns(matchedList) {
+            const hasQuery = Boolean(searchQuery && searchQuery.trim());
+            const activeDropdownId = (activeCategory !== "all") ? "scopedSearchDropdown" : "mainSearchDropdown";
+            const inactiveDropdownId = (activeCategory !== "all") ? "mainSearchDropdown" : "scopedSearchDropdown";
+
+            const activeDd = document.getElementById(activeDropdownId);
+            const inactiveDd = document.getElementById(inactiveDropdownId);
+
+            if (inactiveDd) {
+                inactiveDd.classList.remove("open");
+                inactiveDd.innerHTML = "";
+            }
+            if (!activeDd) return;
+
+            if (!hasQuery) {
+                activeDd.classList.remove("open");
+                activeDd.innerHTML = "";
+                return;
+            }
+
+            const scopeLabel = (activeCategory !== "all" && activeSubcategory !== "all")
+                ? activeSubcategory
+                : (activeCategory !== "all" ? activeCategory : "كل المتجر");
+
+            const previewItems = matchedList.slice(0, 8);
+            const rowsHTML = previewItems.length
+                ? previewItems.map(prod => {
+                    const title = getProdTitle(prod);
+                    const price = getProdPrice(prod);
+                    const img = getProdImg(prod);
+                    const desc = prod.desc || prod.description || getProdSubcategory(prod) || "";
+                    const safeId = encodeURIComponent(String(prod.id ?? ""));
+                    return `
+                        <div class="search-dropdown-item" onclick="selectSearchResult(decodeURIComponent('${safeId}'))">
+                            ${img ? `<img src="${img}" alt="${title}" class="search-dd-img" onerror="this.style.display='none'">` : `<div class="search-dd-img"></div>`}
+                            <div class="search-dd-info">
+                                <div class="search-dd-title">${title}</div>
+                                <div class="search-dd-desc">${desc}</div>
+                            </div>
+                            <div class="search-dd-price">${price.toLocaleString()} دج</div>
+                        </div>
+                    `;
+                }).join("")
+                : `<div style="padding:14px; text-align:center; font-size:0.85rem; color:var(--text-muted);">لا توجد نتائج مطابقة</div>`;
+
+            activeDd.innerHTML = `
+                <div class="search-dropdown-header">
+                    <span>النطاق: <b>${scopeLabel}</b></span>
+                    <span class="search-result-count">${matchedList.length} نتيجة</span>
+                </div>
+                ${rowsHTML}
+            `;
+            activeDd.classList.add("open");
+        }
+
+        function selectSearchResult(prodId) {
+            document.querySelectorAll(".search-dropdown").forEach(dd => dd.classList.remove("open"));
+            openProductPage(prodId, true);
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-box-inner")) {
+                document.querySelectorAll(".search-dropdown").forEach(dd => dd.classList.remove("open"));
+            }
+        });
 
         function updateUrlState() {
             const url = new URL(window.location.href);
@@ -1750,23 +1986,9 @@
         }
 
         function applyFilters() {
-            let filtered = products;
-
-            if (activeCategory !== "all") {
-                const catNorm = normalizeKey(activeCategory);
-                filtered = filtered.filter(p => normalizeKey(getProdCategory(p)) === catNorm);
-
-                if (activeSubcategory !== "all") {
-                    const subNorm = normalizeKey(activeSubcategory);
-                    filtered = filtered.filter(p => normalizeKey(getProdSubcategory(p)) === subNorm);
-                }
-            }
-
-            if (searchQuery && searchQuery.trim()) {
-                filtered = filtered.filter(matchesSearch);
-            }
-
+            const filtered = getFilteredProducts();
             updateScopedSearchPlaceholder();
+            renderSearchDropdowns(filtered);
             renderProducts(filtered);
         }
 
