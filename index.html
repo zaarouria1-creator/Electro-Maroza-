@@ -2114,7 +2114,33 @@ const CATEGORY_IMAGES = {
                 applyFilters();
             }
         }
+function hydrateMainCategoryThumbnails() {
+            const bar = document.getElementById("categoriesBar");
+            if (!bar) return;
 
+            bar.querySelectorAll(".cat-btn").forEach(btn => {
+                const label = btn.textContent.trim();
+                if (!label || label === "الكل") return;
+
+                const imgUrl = getSubcategoryImage(label);
+                if (!imgUrl) return;
+
+                let imgEl = btn.querySelector(".cat-thumb-img");
+                if (!imgEl) {
+                    imgEl = document.createElement("img");
+                    imgEl.className = "cat-thumb-img";
+                    imgEl.alt = label;
+                    imgEl.onerror = function () {
+                        this.style.display = "none";
+                    };
+                    btn.prepend(imgEl);
+                }
+                imgEl.src = imgUrl;
+                imgEl.style.display = "block";
+            });
+        }
+
+        hydrateMainCategoryThumbnails();
         populateWilayas();
         updateCartBadge();
         loadProductsFromSheet();
