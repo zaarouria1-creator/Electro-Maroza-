@@ -401,7 +401,6 @@
             color: var(--danger);
         }
 
-        /* زر وأيقونة الفرز (Sort By) */
         .sort-control {
             display: inline-flex;
             align-items: center;
@@ -447,7 +446,6 @@
             color: var(--text-main);
         }
 
-        /* زر الفيلتر */
         .btn-filter-trigger {
             display: inline-flex;
             align-items: center;
@@ -494,7 +492,6 @@
             display: inline-block;
         }
 
-        /* قائمة الاقتراحات المنسدلة الفورية تحت محرك البحث */
         .search-dropdown {
             position: absolute;
             top: calc(100% + 6px);
@@ -589,7 +586,6 @@
             white-space: nowrap;
         }
 
-        /* شريط الفلاتر النشطة */
         .active-filters-bar {
             max-width: 1200px;
             margin: 0 auto 1rem;
@@ -637,7 +633,7 @@
             cursor: pointer;
         }
 
-        /* درج الفلتر الجانبي (مثل الفيديو) */
+        /* درج الفلتر الجانبي */
         .filter-drawer-overlay {
             position: fixed;
             inset: 0;
@@ -831,6 +827,66 @@
             font-weight: 800;
             font-size: 0.88rem;
             cursor: pointer;
+        }
+
+        /* خيارات الألوان داخل صفحة المنتج */
+        .variant-colors-wrap {
+            margin: 14px 0 18px;
+            padding: 12px;
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .variant-colors-header {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .variant-colors-header span {
+            color: var(--primary);
+        }
+
+        .variant-colors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .color-choice-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .color-choice-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .color-choice-btn.active {
+            border-color: var(--primary);
+            background: rgba(6, 182, 212, 0.16);
+            color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.4);
+        }
+
+        .color-swatch-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            flex-shrink: 0;
         }
 
         .container {
@@ -1364,7 +1420,6 @@
             </div>
 
             <div class="filter-drawer-body">
-                <!-- 1. Categories -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn open" onclick="toggleFilterSection(this)">
                         <span>Categories (التصنيفات)</span>
@@ -1373,7 +1428,6 @@
                     <div class="filter-section-content open" id="filterCatBox"></div>
                 </div>
 
-                <!-- 2. Color -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
                         <span>Color (اللون)</span>
@@ -1382,7 +1436,6 @@
                     <div class="filter-section-content" id="filterColorBox"></div>
                 </div>
 
-                <!-- 3. Manufacturer -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
                         <span>Manufacturer (الشركة المصنعة)</span>
@@ -1391,7 +1444,6 @@
                     <div class="filter-section-content" id="filterManufacturerBox"></div>
                 </div>
 
-                <!-- 4. IR Model -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
                         <span>IR Model</span>
@@ -1400,7 +1452,6 @@
                     <div class="filter-section-content" id="filterIrModelBox"></div>
                 </div>
 
-                <!-- 5. Model -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
                         <span>Model (الموديل)</span>
@@ -1409,7 +1460,6 @@
                     <div class="filter-section-content" id="filterModelBox"></div>
                 </div>
 
-                <!-- 6. Light Color -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
                         <span>Light Color (لون الإضاءة)</span>
@@ -1418,7 +1468,6 @@
                     <div class="filter-section-content" id="filterLightColorBox"></div>
                 </div>
 
-                <!-- 7. Price Range -->
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn open" onclick="toggleFilterSection(this)">
                         <span>Price Range (نطاق السعر)</span>
@@ -1716,12 +1765,32 @@
             lightColors: ["Red Light", "Green Light", "Yellow Light", "White Light", "Blue Light"]
         };
 
+        const COLOR_SWATCH_MAP = {
+            "red": "#ef4444",
+            "أحمر": "#ef4444",
+            "black": "#111827",
+            "أسود": "#111827",
+            "white": "#f9fafb",
+            "أبيض": "#f9fafb",
+            "yellow": "#eab308",
+            "أصفر": "#eab308",
+            "blue": "#3b82f6",
+            "أزرق": "#3b82f6",
+            "green": "#22c55e",
+            "أخضر": "#22c55e",
+            "transparent": "linear-gradient(135deg, #cbd5e1 45%, #475569 55%)",
+            "شفاف": "linear-gradient(135deg, #cbd5e1 45%, #475569 55%)",
+            "orange": "#f97316",
+            "برتقالي": "#f97316"
+        };
+
         let products = [];
         let cart = [];
         let checkoutItems = [];
         let activeCategory = "all";
         let activeSubcategory = "all";
         let currentProductId = null;
+        let selectedProductColorName = "";
         let searchQuery = "";
         let sortOrder = "newest";
 
@@ -1878,13 +1947,93 @@
             return String(prod.subcategory || prod.subCategory || prod.SubCategory || "").trim();
         }
 
+        function parseProductColorVariants(prod) {
+            const basePrice = getProdPrice(prod);
+            const baseImg = getProdImg(prod);
+            const baseStock = Number(prod.stock ?? 0);
+
+            if (Array.isArray(prod.colorVariants) && prod.colorVariants.length > 0) {
+                return prod.colorVariants.map(v => ({
+                    name: String(v.name || "").trim(),
+                    img: (v.img && String(v.img).trim()) || baseImg,
+                    price: (v.price !== undefined && v.price !== null && v.price !== "" && !Number.isNaN(Number(v.price)))
+                        ? Number(v.price)
+                        : basePrice,
+                    stock: (v.stock !== undefined && v.stock !== null && v.stock !== "" && !Number.isNaN(Number(v.stock)))
+                        ? Number(v.stock)
+                        : baseStock
+                })).filter(v => v.name);
+            }
+
+            const rawColors = prod.colors ?? prod.color ?? prod.Color ?? "";
+            if (!rawColors || !String(rawColors).trim()) return [];
+
+            return String(rawColors)
+                .split(/[,،]/)
+                .map(chunk => chunk.trim())
+                .filter(Boolean)
+                .map(chunk => {
+                    const parts = chunk.split("|").map(s => s.trim());
+                    const name = parts[0] || "";
+                    const img = parts[1] || baseImg;
+                    const price = (parts[2] !== undefined && parts[2] !== "" && !Number.isNaN(Number(parts[2])))
+                        ? Number(parts[2])
+                        : basePrice;
+                    const stock = (parts[3] !== undefined && parts[3] !== "" && !Number.isNaN(Number(parts[3])))
+                        ? Number(parts[3])
+                        : baseStock;
+                    return { name, img, price, stock };
+                })
+                .filter(v => v.name);
+        }
+
+        function getActiveVariantForProduct(prod, preferredColorName = "") {
+            const variants = parseProductColorVariants(prod);
+            if (!variants.length) {
+                return {
+                    hasColors: false,
+                    colorName: "",
+                    img: getProdImg(prod),
+                    price: getProdPrice(prod),
+                    stock: Number(prod.stock ?? 0)
+                };
+            }
+
+            const target = normalizeKey(preferredColorName);
+            const matched = target
+                ? variants.find(v => normalizeKey(v.name) === target)
+                : variants[0];
+            const chosen = matched || variants[0];
+
+            return {
+                hasColors: true,
+                colorName: chosen.name,
+                img: chosen.img || getProdImg(prod),
+                price: chosen.price,
+                stock: chosen.stock
+            };
+        }
+
+        function getColorSwatchStyle(colorName) {
+            const k = normalizeKey(colorName);
+            if (COLOR_SWATCH_MAP[k]) {
+                return `background: ${COLOR_SWATCH_MAP[k]};`;
+            }
+            for (const key of Object.keys(COLOR_SWATCH_MAP)) {
+                if (k.includes(key)) return `background: ${COLOR_SWATCH_MAP[key]};`;
+            }
+            return "background: var(--primary);";
+        }
+
         function getProdSearchableBlob(prod) {
+            const variants = parseProductColorVariants(prod).map(v => v.name).join(" ");
             return normalizeKey([
                 getProdTitle(prod),
                 getProdCategory(prod),
                 getProdSubcategory(prod),
                 prod.desc || prod.description || "",
                 prod.specs || "",
+                variants,
                 prod.color || prod.Color || "",
                 prod.manufacturer || prod.Manufacturer || "",
                 prod.model || prod.Model || "",
@@ -2136,8 +2285,11 @@
                 fieldNames.forEach(fn => {
                     const raw = String(p[fn] || "").trim();
                     if (raw) {
-                        const k = normalizeKey(raw);
-                        if (!seen.has(k)) seen.set(k, raw);
+                        raw.split(/[,،]/).forEach(part => {
+                            const cleanPart = part.split("|")[0].trim();
+                            const k = normalizeKey(cleanPart);
+                            if (k && !seen.has(k)) seen.set(k, cleanPart);
+                        });
                     }
                 });
             });
@@ -2184,7 +2336,6 @@
         function renderFilterDrawerContent() {
             const scopedPool = getScopedBaseProducts();
 
-            // 1. Categories box
             const catBox = document.getElementById("filterCatBox");
             if (catBox) {
                 const mainCats = ["all", ...Object.keys(SUBCATEGORIES_BY_CATEGORY)];
@@ -2212,42 +2363,36 @@
                 catBox.innerHTML = `<div class="filter-option-list">${mainCatHTML}</div>${subCheckHTML}`;
             }
 
-            // 2. Color
             const colorBox = document.getElementById("filterColorBox");
             if (colorBox) {
-                const opts = collectOptionsWithDefaults(["color", "Color"], DEFAULT_FILTER_PRESETS.colors, scopedPool);
+                const opts = collectOptionsWithDefaults(["colors", "color", "Color"], DEFAULT_FILTER_PRESETS.colors, scopedPool);
                 colorBox.innerHTML = `<div class="filter-option-list">${buildCheckboxListHTML(opts, filtersState.colors, "colors")}</div>`;
             }
 
-            // 3. Manufacturer
             const manBox = document.getElementById("filterManufacturerBox");
             if (manBox) {
                 const opts = collectOptionsWithDefaults(["manufacturer", "Manufacturer", "brand"], DEFAULT_FILTER_PRESETS.manufacturers, scopedPool);
                 manBox.innerHTML = `<div class="filter-option-list">${buildCheckboxListHTML(opts, filtersState.manufacturers, "manufacturers")}</div>`;
             }
 
-            // 4. IR Model
             const irBox = document.getElementById("filterIrModelBox");
             if (irBox) {
                 const opts = collectOptionsWithDefaults(["irModel", "ir_model"], DEFAULT_FILTER_PRESETS.irModels, scopedPool);
                 irBox.innerHTML = `<div class="filter-option-list">${buildCheckboxListHTML(opts, filtersState.irModels, "irModels")}</div>`;
             }
 
-            // 5. Model
             const modelBox = document.getElementById("filterModelBox");
             if (modelBox) {
                 const opts = collectOptionsWithDefaults(["model", "Model"], DEFAULT_FILTER_PRESETS.models, scopedPool);
                 modelBox.innerHTML = `<div class="filter-option-list">${buildCheckboxListHTML(opts, filtersState.models, "models")}</div>`;
             }
 
-            // 6. Light Color
             const lightBox = document.getElementById("filterLightColorBox");
             if (lightBox) {
                 const opts = collectOptionsWithDefaults(["lightColor", "light_color"], DEFAULT_FILTER_PRESETS.lightColors, scopedPool);
                 lightBox.innerHTML = `<div class="filter-option-list">${buildCheckboxListHTML(opts, filtersState.lightColors, "lightColors")}</div>`;
             }
 
-            // 7. Price Range
             const prices = scopedPool.map(p => getProdPrice(p)).filter(n => !Number.isNaN(n) && n >= 0);
             const maxAvailable = prices.length ? Math.max(...prices) : 10000;
             const sliderMax = Math.max(1000, Math.ceil(maxAvailable / 100) * 100);
@@ -2363,7 +2508,7 @@
                 const matchSub = filtersState.subcategories.some(s => normalizeKey(s) === sub);
                 if (!matchSub) return false;
             }
-            if (!productMatchesAttribute(prod, ["color", "Color"], filtersState.colors)) return false;
+            if (!productMatchesAttribute(prod, ["colors", "color", "Color"], filtersState.colors)) return false;
             if (!productMatchesAttribute(prod, ["manufacturer", "Manufacturer", "brand"], filtersState.manufacturers)) return false;
             if (!productMatchesAttribute(prod, ["irModel", "ir_model"], filtersState.irModels)) return false;
             if (!productMatchesAttribute(prod, ["model", "Model"], filtersState.models)) return false;
@@ -2507,18 +2652,24 @@
             if (badge) badge.textContent = totalQty;
         }
 
-        function addToCart(prodId, openCartAfter = false, qtyToAdd = 1) {
+        function buildCartEntryKey(prodId, colorName = "") {
+            return `${String(prodId)}__${normalizeKey(colorName || "default")}`;
+        }
+
+        function addToCart(prodId, openCartAfter = false, qtyToAdd = 1, chosenColorName = "") {
             const prod = products.find(p => String(p.id) === String(prodId));
             if (!prod) return;
 
-            const stock = Number(prod.stock ?? 999);
+            const activeVar = getActiveVariantForProduct(prod, chosenColorName || selectedProductColorName);
+            const stock = Number(activeVar.stock ?? 999);
             if (stock <= 0) {
-                showToast("هذا المنتج غير متوفر حالياً في المخزون");
+                showToast("هذا اللون أو المنتج غير متوفر حالياً في المخزون");
                 return;
             }
 
+            const entryKey = buildCartEntryKey(prod.id, activeVar.colorName);
             const reqQty = Math.max(1, Number(qtyToAdd) || 1);
-            const existing = cart.find(item => String(item.product.id) === String(prodId));
+            const existing = cart.find(item => item.entryKey === entryKey);
             const currentQty = existing ? Number(existing.qty || 0) : 0;
 
             if (currentQty + reqQty > stock) {
@@ -2530,21 +2681,30 @@
             if (existing) {
                 existing.qty += reqQty;
             } else {
-                cart.push({ product: prod, qty: reqQty });
+                cart.push({
+                    entryKey,
+                    product: prod,
+                    selectedColor: activeVar.colorName,
+                    unitPrice: activeVar.price,
+                    img: activeVar.img,
+                    qty: reqQty
+                });
             }
 
             updateCartBadge();
             renderCartModal();
-            showToast(`تمت إضافة (${reqQty}) من "${getProdTitle(prod)}" إلى السلة`);
+            const colorSuffix = activeVar.colorName ? ` (${activeVar.colorName})` : "";
+            showToast(`تمت إضافة (${reqQty}) من "${getProdTitle(prod)}${colorSuffix}" إلى السلة`);
             if (openCartAfter) openCartModal();
         }
 
-        function changeCartQty(prodId, delta) {
-            const idx = cart.findIndex(item => String(item.product.id) === String(prodId));
+        function changeCartQty(entryKey, delta) {
+            const idx = cart.findIndex(item => item.entryKey === entryKey);
             if (idx === -1) return;
 
             const item = cart[idx];
-            const stock = Number(item.product.stock ?? 999);
+            const activeVar = getActiveVariantForProduct(item.product, item.selectedColor || "");
+            const stock = Number(activeVar.stock ?? 999);
             const nextQty = item.qty + delta;
 
             if (nextQty <= 0) {
@@ -2560,10 +2720,21 @@
             renderCartModal();
         }
 
-        function removeFromCart(prodId) {
-            cart = cart.filter(item => String(item.product.id) !== String(prodId));
+        function removeFromCart(entryKey) {
+            cart = cart.filter(item => item.entryKey !== entryKey);
             updateCartBadge();
             renderCartModal();
+        }
+
+        function getCartItemUnitPrice(item) {
+            if (typeof item.unitPrice === "number" && !Number.isNaN(item.unitPrice)) {
+                return item.unitPrice;
+            }
+            return getActiveVariantForProduct(item.product, item.selectedColor || "").price;
+        }
+
+        function getCartItemImg(item) {
+            return item.img || getActiveVariantForProduct(item.product, item.selectedColor || "").img;
         }
 
         function renderCartModal() {
@@ -2589,10 +2760,11 @@
 
             let subtotal = 0;
             container.innerHTML = cart.map(item => {
-                const unitPrice = getProdPrice(item.product);
+                const unitPrice = getCartItemUnitPrice(item);
                 const lineTotal = unitPrice * Number(item.qty || 1);
                 const title = getProdTitle(item.product);
-                const imgSrc = getProdImg(item.product);
+                const colorLabel = item.selectedColor ? ` — اللون: <b style="color:var(--primary);">${item.selectedColor}</b>` : "";
+                const imgSrc = getCartItemImg(item);
                 subtotal += lineTotal;
 
                 return `
@@ -2600,15 +2772,15 @@
                         <div class="cart-item-info">
                             ${imgSrc ? `<img src="${imgSrc}" alt="${title}" onerror="this.style.display='none'">` : ""}
                             <div>
-                                <div class="cart-item-title">${title}</div>
+                                <div class="cart-item-title">${title}${colorLabel}</div>
                                 <div class="cart-item-sub">${unitPrice.toLocaleString()} دج × ${item.qty} = <b>${lineTotal.toLocaleString()} دج</b></div>
                             </div>
                         </div>
                         <div class="qty-controls">
-                            <button type="button" class="qty-btn" onclick="changeCartQty('${item.product.id}', -1)">-</button>
+                            <button type="button" class="qty-btn" onclick="changeCartQty('${item.entryKey}', -1)">-</button>
                             <span class="qty-val">${item.qty}</span>
-                            <button type="button" class="qty-btn" onclick="changeCartQty('${item.product.id}', 1)">+</button>
-                            <button type="button" class="remove-btn" onclick="removeFromCart('${item.product.id}')" title="حذف">×</button>
+                            <button type="button" class="qty-btn" onclick="changeCartQty('${item.entryKey}', 1)">+</button>
+                            <button type="button" class="remove-btn" onclick="removeFromCart('${item.entryKey}')" title="حذف">×</button>
                         </div>
                     </div>
                 `;
@@ -2629,7 +2801,11 @@
                 showToast("السلة فارغة");
                 return;
             }
-            checkoutItems = cart.map(item => ({ ...item }));
+            checkoutItems = cart.map(item => ({
+                ...item,
+                unitPrice: getCartItemUnitPrice(item),
+                selectedColor: item.selectedColor || ""
+            }));
             closeCartModal();
             resetOrderModalState();
             renderCheckoutItems();
@@ -2638,10 +2814,17 @@
             if (modal) modal.style.display = "flex";
         }
 
-        function openOrderModalForProduct(prodId, qty = 1) {
-            const prod = products.find(p => Number(p.id) === Number(prodId));
+        function openOrderModalForProduct(prodId, qty = 1, chosenColorName = "") {
+            const prod = products.find(p => Number(p.id) === Number(prodId) || String(p.id) === String(prodId));
             if (!prod) return;
-            checkoutItems = [{ product: prod, qty: Math.max(1, Number(qty) || 1) }];
+            const activeVar = getActiveVariantForProduct(prod, chosenColorName || selectedProductColorName);
+            checkoutItems = [{
+                product: prod,
+                qty: Math.max(1, Number(qty) || 1),
+                selectedColor: activeVar.colorName,
+                unitPrice: activeVar.price,
+                img: activeVar.img
+            }];
             resetOrderModalState();
             renderCheckoutItems();
             const modal = document.getElementById("orderModal");
@@ -2678,7 +2861,10 @@
             }
 
             items.forEach(prod => {
-                const stock = Number(prod.stock ?? 0);
+                const variants = parseProductColorVariants(prod);
+                const stock = variants.length > 0
+                    ? variants.reduce((sum, v) => sum + Number(v.stock || 0), 0)
+                    : Number(prod.stock ?? 0);
                 const subcat = getProdSubcategory(prod);
                 const safeId = encodeURIComponent(String(prod.id ?? ""));
                 const card = document.createElement("div");
@@ -2690,6 +2876,7 @@
                         <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
                         <div style="font-size:12px; opacity:0.8; margin:4px 0; color:${stock > 0 ? "#4ade80" : "#f87171"};">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
+                            ${variants.length > 1 ? `<span style="color:var(--primary); margin-right:6px;">• ${variants.length} ألوان</span>` : ""}
                         </div>
                         <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
@@ -2912,6 +3099,7 @@
 
         function closeProductPage(updateUrl = true) {
             currentProductId = null;
+            selectedProductColorName = "";
             const pageEl = document.getElementById("productPageView");
             if (pageEl) pageEl.style.display = "none";
             syncNavigationVisibility();
@@ -2921,16 +3109,92 @@
             }
         }
 
+        function selectProductColor(prodId, colorName) {
+            const prod = (window.products || []).find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+            selectedProductColorName = colorName;
+            const activeVar = getActiveVariantForProduct(prod, colorName);
+
+            const imgEl = document.getElementById("detailProductImg");
+            const priceEl = document.getElementById("detailProductPrice");
+            const stockEl = document.getElementById("detailProductStock");
+            const colorLabelEl = document.getElementById("selectedColorNameLabel");
+            const qtyEl = document.getElementById("detailQty");
+            const addBtn = document.getElementById("detailAddCartBtn");
+            const buyBtn = document.getElementById("detailBuyNowBtn");
+
+            if (imgEl && activeVar.img) imgEl.src = activeVar.img;
+            if (priceEl) priceEl.textContent = `${Number(activeVar.price || 0).toLocaleString()} دج`;
+            if (colorLabelEl) colorLabelEl.textContent = activeVar.colorName;
+
+            if (stockEl) {
+                stockEl.textContent = activeVar.stock > 0 ? `متوفر (${activeVar.stock})` : "غير متوفر";
+                stockEl.style.color = activeVar.stock > 0 ? "#4ade80" : "#f87171";
+            }
+
+            if (qtyEl) {
+                const curQty = Number(qtyEl.textContent) || 1;
+                const maxAllowed = activeVar.stock > 0 ? activeVar.stock : 1;
+                qtyEl.textContent = String(Math.min(curQty, maxAllowed));
+            }
+
+            const disabled = activeVar.stock <= 0;
+            if (addBtn) {
+                addBtn.disabled = disabled;
+                addBtn.style.opacity = disabled ? "0.5" : "1";
+                addBtn.style.cursor = disabled ? "not-allowed" : "pointer";
+            }
+            if (buyBtn) {
+                buyBtn.disabled = disabled;
+                buyBtn.style.opacity = disabled ? "0.5" : "1";
+                buyBtn.style.cursor = disabled ? "not-allowed" : "pointer";
+            }
+
+            document.querySelectorAll(".color-choice-btn").forEach(btn => {
+                const btnColor = btn.dataset.colorName || "";
+                btn.classList.toggle("active", normalizeKey(btnColor) === normalizeKey(activeVar.colorName));
+            });
+        }
+
         function openProductPage(prodId, updateUrl = true) {
             const prod = (window.products || []).find(p => String(p.id) === String(prodId));
             if (!prod) return;
 
             currentProductId = prod.id;
-            const stock = Number(prod.stock ?? 0);
+            const variants = parseProductColorVariants(prod);
+            const filterPreferredColor = filtersState.colors.length > 0
+                ? (variants.find(v => filtersState.colors.some(fc => normalizeKey(fc) === normalizeKey(v.name)))?.name || "")
+                : "";
+            const initialColor = filterPreferredColor || (variants[0]?.name || "");
+            selectedProductColorName = initialColor;
+
+            const activeVar = getActiveVariantForProduct(prod, initialColor);
+            const stock = Number(activeVar.stock ?? 0);
             const subcat = getProdSubcategory(prod);
             const pageEl = ensureProductPageContainer();
 
             syncNavigationVisibility();
+
+            const colorsHTML = variants.length > 0 ? `
+                <div class="variant-colors-wrap">
+                    <div class="variant-colors-header">اللون المختار: <span id="selectedColorNameLabel">${activeVar.colorName}</span></div>
+                    <div class="variant-colors-list">
+                        ${variants.map(v => {
+                            const isAct = normalizeKey(v.name) === normalizeKey(activeVar.colorName);
+                            const escapedColor = encodeURIComponent(v.name);
+                            return `
+                                <button type="button"
+                                        class="color-choice-btn ${isAct ? "active" : ""}"
+                                        data-color-name="${v.name}"
+                                        onclick="selectProductColor('${prod.id}', decodeURIComponent('${escapedColor}'))">
+                                    <span class="color-swatch-dot" style="${getColorSwatchStyle(v.name)}"></span>
+                                    <span>${v.name}</span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            ` : "";
 
             pageEl.innerHTML = `
                 <div style="margin-bottom:16px;">
@@ -2938,26 +3202,28 @@
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:start;">
                     <div>
-                        <img src="${prod.img || ""}" alt="${prod.name}" style="width:100%; max-height:380px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,0.03); padding:12px;">
+                        <img id="detailProductImg" src="${activeVar.img || ""}" alt="${prod.name}" style="width:100%; max-height:380px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,0.03); padding:12px;">
                     </div>
                     <div>
                         ${subcat ? `<div style="margin-bottom:8px;"><span class="product-subcat-tag">${subcat}</span></div>` : ""}
                         <h2 style="margin:0 0 8px 0;">${prod.name}</h2>
-                        <div style="font-size:20px; font-weight:bold; margin-bottom:8px;">${Number(prod.price || 0).toLocaleString()} دج</div>
-                        <div style="font-size:13px; margin-bottom:14px; color:${stock > 0 ? "#4ade80" : "#f87171"};">
+                        <div id="detailProductPrice" style="font-size:20px; font-weight:bold; margin-bottom:8px; color:var(--accent);">${Number(activeVar.price || 0).toLocaleString()} دج</div>
+                        <div id="detailProductStock" style="font-size:13px; margin-bottom:14px; color:${stock > 0 ? "#4ade80" : "#f87171"};">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
                         </div>
-                        <p style="line-height:1.6; opacity:0.9; margin-bottom:16px;">${prod.desc || prod.description || ""}</p>
+                        <p style="line-height:1.6; opacity:0.9; margin-bottom:12px;">${prod.desc || prod.description || ""}</p>
+
+                        ${colorsHTML}
 
                         <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;" dir="ltr">
-                            <button type="button" onclick="changeDetailQty(-1, ${stock})" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">-</button>
+                            <button type="button" onclick="changeDetailQty(-1)" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">-</button>
                             <span id="detailQty" style="min-width:28px; text-align:center; font-size:15px; font-weight:bold;">1</span>
-                            <button type="button" onclick="changeDetailQty(1, ${stock})" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">+</button>
+                            <button type="button" onclick="changeDetailQty(1)" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">+</button>
                         </div>
 
                         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-                            <button type="button" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
-                            <button type="button" class="btn-add-cart" style="background:#16a34a; color:#fff; border-color:#16a34a;" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
+                            <button type="button" id="detailAddCartBtn" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
+                            <button type="button" id="detailBuyNowBtn" class="btn-add-cart" style="background:#16a34a; color:#fff; border-color:#16a34a;" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
                         </div>
 
                         <div>
@@ -3033,10 +3299,12 @@
             applyStateFromUrl();
         });
 
-        function changeDetailQty(delta, stock) {
+        function changeDetailQty(delta) {
             const el = document.getElementById("detailQty");
             if (!el) return;
-            const maxStock = Number(stock) > 0 ? Number(stock) : 99;
+            const prod = (window.products || []).find(p => String(p.id) === String(currentProductId));
+            const activeVar = prod ? getActiveVariantForProduct(prod, selectedProductColorName) : { stock: 99 };
+            const maxStock = Number(activeVar.stock) > 0 ? Number(activeVar.stock) : 99;
             const current = Number(el.textContent) || 1;
             const next = Math.min(Math.max(1, current + delta), maxStock);
             el.textContent = String(next);
@@ -3046,7 +3314,7 @@
             const el = document.getElementById("detailQty");
             const qty = el ? (Number(el.textContent) || 1) : 1;
             if (typeof addToCart === "function") {
-                addToCart(prodId, openCartAfter, qty);
+                addToCart(prodId, openCartAfter, qty, selectedProductColorName);
             }
         }
 
@@ -3056,7 +3324,7 @@
             const prod = (window.products || []).find(p => String(p.id) === String(prodId));
             if (!prod) return;
 
-            openOrderModalForProduct(prod.id, qty);
+            openOrderModalForProduct(prod.id, qty, selectedProductColorName);
         }
 
         function populateWilayas() {
@@ -3353,8 +3621,15 @@
             }
         }
 
+        function getCheckoutItemUnitPrice(item) {
+            if (typeof item.unitPrice === "number" && !Number.isNaN(item.unitPrice)) {
+                return item.unitPrice;
+            }
+            return getActiveVariantForProduct(item.product, item.selectedColor || "").price;
+        }
+
         function getItemsSubtotal() {
-            return checkoutItems.reduce((sum, item) => sum + (Number(item.product.price) * item.qty), 0);
+            return checkoutItems.reduce((sum, item) => sum + (getCheckoutItemUnitPrice(item) * item.qty), 0);
         }
 
         function calculateTotal() {
@@ -3375,12 +3650,16 @@
         function renderCheckoutItems() {
             const box = document.getElementById("checkoutItemsSummary");
             if (!box) return;
-            box.innerHTML = checkoutItems.map(item => `
-                <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:14px;">
-                    <span>${item.product.name} × ${item.qty}</span>
-                    <b>${(Number(item.product.price) * item.qty).toLocaleString()} دج</b>
-                </div>
-            `).join("");
+            box.innerHTML = checkoutItems.map(item => {
+                const unitPrice = getCheckoutItemUnitPrice(item);
+                const colorText = item.selectedColor ? ` (${item.selectedColor})` : "";
+                return `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:14px;">
+                        <span>${item.product.name}${colorText} × ${item.qty}</span>
+                        <b>${(unitPrice * item.qty).toLocaleString()} دج</b>
+                    </div>
+                `;
+            }).join("");
             calculateTotal();
         }
 
@@ -3420,7 +3699,10 @@
 
             const subtotal = getItemsSubtotal();
             const grandTotal = subtotal + shipping.price;
-            const productsText = checkoutItems.map(i => `${i.product.name} (${i.qty})`).join(" | ");
+            const productsText = checkoutItems.map(i => {
+                const colorPart = i.selectedColor ? ` - اللون: ${i.selectedColor}` : "";
+                return `${i.product.name}${colorPart} (${i.qty})`;
+            }).join(" | ");
 
             const payload = {
                 customerName,
@@ -3437,8 +3719,9 @@
                 items: checkoutItems.map(i => ({
                     id: i.product.id,
                     name: i.product.name,
+                    color: i.selectedColor || "",
                     qty: i.qty,
-                    price: i.product.price
+                    price: getCheckoutItemUnitPrice(i)
                 }))
             };
 
@@ -3466,7 +3749,7 @@
                 }
 
                 checkoutItems.forEach(sold => {
-                    const p = products.find(item => Number(item.id) === Number(sold.product.id));
+                    const p = products.find(item => Number(item.id) === Number(sold.product.id) || String(item.id) === String(sold.product.id));
                     if (p && typeof p.stock === "number") {
                         p.stock = Math.max(0, p.stock - sold.qty);
                     }
