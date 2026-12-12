@@ -848,7 +848,7 @@
             cursor: pointer;
         }
 
-        /* خيارات الألوان والأحجام داخل صفحة المنتج */
+        /* خيارات المنتجات داخل صفحة المنتج */
         .variant-colors-wrap {
             margin: 14px 0 18px;
             padding: 12px;
@@ -1449,7 +1449,7 @@
 
                 <div class="filter-section">
                     <button type="button" class="filter-section-btn" onclick="toggleFilterSection(this)">
-                        <span>Color / Options (الألوان والخيارات والأحجام)</span>
+                        <span>Options (الألوان والأحجام والأوزان والخيارات)</span>
                         <span>▾</span>
                     </button>
                     <div class="filter-section-content" id="filterColorBox"></div>
@@ -1997,10 +1997,10 @@
                 })).filter(v => v.name);
             }
 
-            const rawColors = prod.colors ?? prod.color ?? prod.Color ?? "";
-            if (!rawColors || !String(rawColors).trim()) return [];
+            const rawOptions = prod.options ?? prod.Options ?? prod.colors ?? prod.color ?? prod.Color ?? "";
+            if (!rawOptions || !String(rawOptions).trim()) return [];
 
-            return String(rawColors)
+            return String(rawOptions)
                 .split(/[,،]/)
                 .map(chunk => chunk.trim())
                 .filter(Boolean)
@@ -2066,6 +2066,7 @@
                 prod.desc || prod.description || "",
                 prod.specs || "",
                 variants,
+                prod.options || prod.Options || "",
                 prod.color || prod.Color || "",
                 prod.manufacturer || prod.Manufacturer || "",
                 prod.model || prod.Model || "",
@@ -2397,7 +2398,7 @@
 
             const colorBox = document.getElementById("filterColorBox");
             if (colorBox) {
-                const opts = collectOptionsWithDefaults(["colors", "color", "Color"], DEFAULT_FILTER_PRESETS.colors, scopedPool);
+                const opts = collectOptionsWithDefaults(["options", "Options", "colors", "color", "Color"], DEFAULT_FILTER_PRESETS.colors, scopedPool);
                 colorBox.innerHTML = `<div class="filter-option-list">${buildCheckboxListHTML(opts, filtersState.colors, "colors")}</div>`;
             }
 
@@ -2540,7 +2541,7 @@
                 const matchSub = filtersState.subcategories.some(s => normalizeKey(s) === sub);
                 if (!matchSub) return false;
             }
-            if (!productMatchesAttribute(prod, ["colors", "color", "Color"], filtersState.colors)) return false;
+            if (!productMatchesAttribute(prod, ["options", "Options", "colors", "color", "Color"], filtersState.colors)) return false;
             if (!productMatchesAttribute(prod, ["manufacturer", "Manufacturer", "brand"], filtersState.manufacturers)) return false;
             if (!productMatchesAttribute(prod, ["irModel", "ir_model"], filtersState.irModels)) return false;
             if (!productMatchesAttribute(prod, ["model", "Model"], filtersState.models)) return false;
@@ -3217,7 +3218,7 @@
 
             const colorsHTML = variants.length > 0 ? `
                 <div class="variant-colors-wrap">
-                    <div class="variant-colors-header">الخيار / اللون المختار: <span id="selectedColorNameLabel">${activeVar.colorName}</span></div>
+                    <div class="variant-colors-header">الخيار المحدد: <span id="selectedColorNameLabel">${activeVar.colorName}</span></div>
                     <div class="variant-colors-list">
                         ${variants.map(v => {
                             const isAct = normalizeKey(v.name) === normalizeKey(activeVar.colorName);
