@@ -246,6 +246,25 @@
             color: var(--primary);
         }
 
+        .btn-back-products-plain {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            box-shadow: none;
+            padding: 2px 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .btn-back-products-plain:hover {
+            color: var(--primary);
+        }
+
         .subcategories-track {
             display: flex;
             gap: 12px;
@@ -1886,7 +1905,20 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toastEl.style.display = "none";
-            }, 2400);
+            }, 2800);
+        }
+
+        function notifyOutOfStock(colorName = "") {
+            const label = colorName ? `اللون "${colorName}"` : "هذا المنتج";
+            showToast(`⚠️ عذراً، ${label} غير متوفر حالياً في المخزون`);
+            const stockEl = document.getElementById("detailProductStock");
+            if (stockEl) {
+                stockEl.textContent = colorName
+                    ? `غير متوفر حالياً — اختر لوناً آخر (اللون ${colorName} نفد)`
+                    : "غير متوفر حالياً في المخزون";
+                stockEl.style.color = "#f87171";
+                stockEl.style.fontWeight = "900";
+            }
         }
 
         function normalizeKey(str) {
@@ -2663,7 +2695,7 @@
             const activeVar = getActiveVariantForProduct(prod, chosenColorName || selectedProductColorName);
             const stock = Number(activeVar.stock ?? 999);
             if (stock <= 0) {
-                showToast("هذا اللون أو المنتج غير متوفر حالياً في المخزون");
+                notifyOutOfStock(activeVar.colorName);
                 return;
             }
 
@@ -2818,6 +2850,12 @@
             const prod = products.find(p => Number(p.id) === Number(prodId) || String(p.id) === String(prodId));
             if (!prod) return;
             const activeVar = getActiveVariantForProduct(prod, chosenColorName || selectedProductColorName);
+            const stock = Number(activeVar.stock ?? 999);
+            if (stock <= 0) {
+                notifyOutOfStock(activeVar.colorName);
+                return;
+            }
+
             checkoutItems = [{
                 product: prod,
                 qty: Math.max(1, Number(qty) || 1),
@@ -3130,6 +3168,7 @@
             if (stockEl) {
                 stockEl.textContent = activeVar.stock > 0 ? `متوفر (${activeVar.stock})` : "غير متوفر";
                 stockEl.style.color = activeVar.stock > 0 ? "#4ade80" : "#f87171";
+                stockEl.style.fontWeight = activeVar.stock > 0 ? "normal" : "900";
             }
 
             if (qtyEl) {
@@ -3138,16 +3177,16 @@
                 qtyEl.textContent = String(Math.min(curQty, maxAllowed));
             }
 
-            const disabled = activeVar.stock <= 0;
+            const outOfStock = activeVar.stock <= 0;
             if (addBtn) {
-                addBtn.disabled = disabled;
-                addBtn.style.opacity = disabled ? "0.5" : "1";
-                addBtn.style.cursor = disabled ? "not-allowed" : "pointer";
+                addBtn.disabled = false;
+                addBtn.style.opacity = outOfStock ? "0.65" : "1";
+                addBtn.style.cursor = "pointer";
             }
             if (buyBtn) {
-                buyBtn.disabled = disabled;
-                buyBtn.style.opacity = disabled ? "0.5" : "1";
-                buyBtn.style.cursor = disabled ? "not-allowed" : "pointer";
+                buyBtn.disabled = false;
+                buyBtn.style.opacity = outOfStock ? "0.65" : "1";
+                buyBtn.style.cursor = "pointer";
             }
 
             document.querySelectorAll(".color-choice-btn").forEach(btn => {
@@ -3170,6 +3209,7 @@
 
             const activeVar = getActiveVariantForProduct(prod, initialColor);
             const stock = Number(activeVar.stock ?? 0);
+            const outOfStock = stock <= 0;
             const subcat = getProdSubcategory(prod);
             const pageEl = ensureProductPageContainer();
 
@@ -3198,7 +3238,7 @@
 
             pageEl.innerHTML = `
                 <div style="margin-bottom:16px;">
-                    <button type="button" onclick="closeProductPage(true)" style="padding:8px 14px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; cursor:pointer;">← رجوع إلى المنتجات</button>
+                    <button type="button" class="btn-back-products-plain" onclick="closeProductPage(true)">← رجوع إلى المنتجات</button>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:start;">
                     <div>
@@ -3208,7 +3248,7 @@
                         ${subcat ? `<div style="margin-bottom:8px;"><span class="product-subcat-tag">${subcat}</span></div>` : ""}
                         <h2 style="margin:0 0 8px 0;">${prod.name}</h2>
                         <div id="detailProductPrice" style="font-size:20px; font-weight:bold; margin-bottom:8px; color:var(--accent);">${Number(activeVar.price || 0).toLocaleString()} دج</div>
-                        <div id="detailProductStock" style="font-size:13px; margin-bottom:14px; color:${stock > 0 ? "#4ade80" : "#f87171"};">
+                        <div id="detailProductStock" style="font-size:13px; margin-bottom:14px; color:${stock > 0 ? "#4ade80" : "#f87171"}; font-weight:${stock > 0 ? "normal" : "900"};">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
                         </div>
                         <p style="line-height:1.6; opacity:0.9; margin-bottom:12px;">${prod.desc || prod.description || ""}</p>
@@ -3222,8 +3262,8 @@
                         </div>
 
                         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-                            <button type="button" id="detailAddCartBtn" class="btn-add-cart" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
-                            <button type="button" id="detailBuyNowBtn" class="btn-add-cart" style="background:#16a34a; color:#fff; border-color:#16a34a;" ${stock <= 0 ? "disabled style='opacity:0.5; cursor:not-allowed;'" : ""} onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
+                            <button type="button" id="detailAddCartBtn" class="btn-add-cart" style="opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
+                            <button type="button" id="detailBuyNowBtn" class="btn-add-cart" style="background:#16a34a; color:#fff; border-color:#16a34a; opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
                         </div>
 
                         <div>
@@ -3750,8 +3790,16 @@
 
                 checkoutItems.forEach(sold => {
                     const p = products.find(item => Number(item.id) === Number(sold.product.id) || String(item.id) === String(sold.product.id));
-                    if (p && typeof p.stock === "number") {
-                        p.stock = Math.max(0, p.stock - sold.qty);
+                    if (p) {
+                        if (Array.isArray(p.colorVariants) && p.colorVariants.length > 0 && sold.selectedColor) {
+                            const matchedVar = p.colorVariants.find(v => normalizeKey(v.name) === normalizeKey(sold.selectedColor));
+                            if (matchedVar && typeof matchedVar.stock === "number") {
+                                matchedVar.stock = Math.max(0, matchedVar.stock - sold.qty);
+                            }
+                            p.stock = p.colorVariants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
+                        } else if (typeof p.stock === "number") {
+                            p.stock = Math.max(0, p.stock - sold.qty);
+                        }
                     }
                 });
                 applyFilters();
