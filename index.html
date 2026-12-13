@@ -31,7 +31,6 @@
             line-height: 1.6;
         }
 
-        /* الشريط العلوي الداكن المتناسق مع الخلفية البيضاء */
         header {
             background: #111827;
             color: #ffffff;
@@ -152,7 +151,6 @@
             border-radius: 999px;
         }
 
-        /* زر القائمة الجانبية للموبايل (ثلاثة خطوط) */
         .mobile-menu-btn {
             display: none;
             background: #1f2937;
@@ -173,7 +171,6 @@
             color: #38bdf8;
         }
 
-        /* القائمة الجانبية في الموبايل */
         .mobile-drawer-overlay {
             position: fixed;
             inset: 0;
@@ -305,7 +302,6 @@
             font-size: 0.98rem;
         }
 
-        /* القائمة الرئيسية: سحب أفقي من اليمين إلى اليسار */
         .categories-section {
             max-width: 1200px;
             margin: 0 auto 1.5rem;
@@ -362,7 +358,6 @@
             border-color: var(--primary);
         }
 
-        /* صفحة/قسم القائمة الثانوية المستقل */
         .subcategories-page {
             display: none;
             max-width: 1200px;
@@ -517,7 +512,6 @@
             padding: 6px 0;
         }
 
-        /* شريط البحث + الفرز + الفيلتر */
         .main-search-wrap {
             max-width: 1200px;
             margin: 0 auto 1.2rem;
@@ -826,7 +820,6 @@
             cursor: pointer;
         }
 
-        /* درج الفلتر الجانبي */
         .filter-drawer-overlay {
             position: fixed;
             inset: 0;
@@ -1022,7 +1015,6 @@
             cursor: pointer;
         }
 
-        /* خيارات المنتجات داخل صفحة المنتج */
         .variant-colors-wrap {
             margin: 14px 0 18px;
             padding: 12px;
@@ -1082,7 +1074,6 @@
             flex-shrink: 0;
         }
 
-        /* خطوط فاصلة رقيقة في صفحة تفاصيل المنتج */
         .detail-image-divider {
             border: none;
             border-top: 1px solid var(--border);
@@ -1212,36 +1203,6 @@
 
         .btn-order:hover {
             background: var(--primary-hover);
-        }
-
-        /* قسم نبذة عن المتجر وتواصل معنا عبر فيسبوك */
-        .info-sections-wrap {
-            max-width: 1200px;
-            margin: 1rem auto 3rem;
-            padding: 0 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .info-box-card {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.4rem;
-        }
-
-        .info-box-card h3 {
-            font-size: 1.1rem;
-            font-weight: 900;
-            color: var(--text-main);
-            margin-bottom: 0.55rem;
-        }
-
-        .info-box-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            margin-bottom: 1rem;
         }
 
         .modal-overlay {
@@ -1528,12 +1489,138 @@
         }
 
         footer {
-            text-align: center;
-            padding: 1.6rem 5%;
             background: #111827;
             color: #d1d5db;
-            border-top: 1px solid #1f2937;
+            border-top: 2px solid #1f2937;
+            padding: 2.4rem 5% 1.4rem;
             font-size: 0.9rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-col h3 {
+            color: #38bdf8;
+            font-size: 1rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .footer-col p {
+            color: #9ca3af;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .footer-links button,
+        .footer-links a {
+            background: transparent;
+            border: none;
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-align: right;
+            cursor: pointer;
+            padding: 2px 0;
+            transition: color 0.2s;
+            display: inline-block;
+        }
+
+        .footer-links button:hover,
+        .footer-links a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-contact-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-bottom-bar {
+            border-top: 1px solid #1f2937;
+            padding-top: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .footer-social-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .footer-social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #1f2937;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 1px solid #374151;
+            transition: 0.2s;
+        }
+
+        .footer-social-btn:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .footer-top-btn {
+            background: #1f2937;
+            color: #ffffff;
+            border: 1px solid #38bdf8;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .footer-top-btn:hover {
+            background: #38bdf8;
+            color: #111827;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.86rem;
         }
 
         footer strong {
@@ -1586,7 +1673,6 @@
         </div>
     </header>
 
-    <!-- القائمة الجانبية للموبايل -->
     <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="handleMobileDrawerClick(event)">
         <aside class="mobile-drawer" aria-label="قائمة الجوال">
             <div class="mobile-drawer-top">
@@ -1652,7 +1738,6 @@
         </div>
     </div>
 
-    <!-- قسم القائمة الثانوية المستقل -->
     <section class="subcategories-page" id="subcategoriesPage" aria-label="صفحة القائمة الثانوية">
         <div class="subcat-page-header">
             <div class="active-category-indicator" id="activeCategoryBadge"></div>
@@ -1690,7 +1775,6 @@
         <div class="subcat-empty-note" id="subcatEmptyNote" style="display:none;">لا توجد قوائم ثانوية مسجلة لهذه الفئة حالياً.</div>
     </section>
 
-    <!-- شريط البحث + الفرز + الفيلتر في الصفحة الرئيسية -->
     <div class="main-search-wrap" id="mainSearchWrap">
         <div class="toolbar-row">
             <div class="search-box-inner">
@@ -1720,10 +1804,8 @@
         </div>
     </div>
 
-    <!-- شريط الفلاتر النشطة -->
     <div class="active-filters-bar" id="activeFiltersBar"></div>
 
-    <!-- درج الفلتر الجانبي -->
     <div class="filter-drawer-overlay" id="filterDrawerOverlay" onclick="handleFilterOverlayClick(event)">
         <aside class="filter-drawer" aria-label="قائمة الفيلتر">
             <div class="filter-drawer-header">
@@ -1820,33 +1902,6 @@
         <div class="products-grid" id="productsGrid"></div>
     </main>
 
-    <!-- بطاقات تعريف المتجر والتواصل عبر فيسبوك -->
-    <section class="info-sections-wrap" id="aboutSection">
-        <div class="info-box-card">
-            <h3>عن متجر Electro Maroza</h3>
-            <p>متجر متخصص في توفير القطع الإلكترونية، وحدات الطاقة، الحساسات، أدوات القياس ومستلزمات المشاريع التقنية مع خدمة الدفع عند الاستلام.</p>
-        </div>
-        <div class="info-box-card" id="contactSection">
-            <h3>التواصل والاستفسار</h3>
-            <p>للاستفسار عن القطع أو مناقشة تفاصيل المشاريع والطلبات، يمكنك مراسلتنا والتواصل معنا مباشرة عبر المنصات التالية:</p>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-                <a class="fb-contact-link" id="pageFbLink" href="https://www.facebook.com/share/1ACJS7DqtQ/" target="_blank" rel="noopener noreferrer">
-                    <span>💬</span>
-                    <span>فتح صفحة فيسبوك للتواصل</span>
-                </a>
-                <a class="fb-contact-link" id="pageWhatsappLink" href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener noreferrer" style="background:#16a34a; display:none;">
-                    <span>📱</span>
-                    <span>تواصل عبر واتساب</span>
-                </a>
-                <a class="fb-contact-link" id="pageInstagramLink" href="https://www.instagram.com/YOUR_ACCOUNT" target="_blank" rel="noopener noreferrer" style="background:#e11d48; display:none;">
-                    <span>📷</span>
-                    <span>حساب إنستغرام</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- نافذة السلة -->
     <div class="modal-overlay" id="cartModal">
         <div class="modal-box">
             <button type="button" class="close-btn" onclick="closeCartModal()">✕</button>
@@ -1862,7 +1917,6 @@
         </div>
     </div>
 
-    <!-- نافذة إتمام الطلب -->
     <div class="modal-overlay" id="orderModal">
         <div class="modal-box">
             <button type="button" class="close-btn" onclick="closeOrderModal()">✕</button>
@@ -1953,10 +2007,74 @@
 
     <div class="toast" id="toastMsg"></div>
 
-    <footer>
-        جميع الحقوق محفوظة © 2026 - متجر <strong>Electro Maroza</strong> للتجارة الإلكترونية
-    </footer>
+    <footer id="siteFooter">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col" id="footerAboutSection">
+                    <h3>عن متجر Electro Maroza</h3>
+                    <p>متجر متخصص في توفير القطع الإلكترونية، وحدات الطاقة، الحساسات، أدوات القياس ومستلزمات المشاريع التقنية مع خدمة الدفع عند الاستلام.</p>
+                    <ul class="footer-links">
+                        <li><button type="button" onclick="navigateToSection('home')">الرئيسية</button></li>
+                        <li><button type="button" onclick="navigateToSection('shop')">المتجر</button></li>
+                        <li><button type="button" onclick="openCartModal()">سلة المشتريات</button></li>
+                    </ul>
+                </div>
 
+                <div class="footer-col">
+                    <h3>المنتجات</h3>
+                    <ul class="footer-links">
+                        <li><button type="button" onclick="openSubcategoryPage('Semiconductor'); navigateToSection('shop');">Semiconductor</button></li>
+                        <li><button type="button" onclick="openSubcategoryPage('Passive Component'); navigateToSection('shop');">Passive Component</button></li>
+                        <li><button type="button" onclick="openSubcategoryPage('Development Boards'); navigateToSection('shop');">Development Boards</button></li>
+                        <li><button type="button" onclick="openSubcategoryPage('Power'); navigateToSection('shop');">Power</button></li>
+                        <li><button type="button" onclick="openSubcategoryPage('Sensor'); navigateToSection('shop');">Sensor</button></li>
+                        <li><button type="button" onclick="openSubcategoryPage('Tools & Supplies'); navigateToSection('shop');">Tools & Supplies</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>خدمة العملاء</h3>
+                    <ul class="footer-links">
+                        <li><a href="#contactSection">التواصل والاستفسار</a></li>
+                        <li><button type="button" onclick="openCartModal()">متابعة السلة والطلب</button></li>
+                        <li><button type="button" onclick="showToast('الدفع عند الاستلام متاح مع التوصيل للمكتب أو المنزل عبر الولايات')">التوصيل والدفع عند الاستلام</button></li>
+                        <li><button type="button" onclick="showToast('يرجى التحقق من القطعة والمواصفات عند الاستلام والتواصل معنا لأي استفسار')">الشروط والخدمة</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col" id="contactSection">
+                    <h3>التواصل والاستفسار</h3>
+                    <p>للاستفسار عن القطع أو مناقشة تفاصيل المشاريع والطلبات، يمكنك مراسلتنا والتواصل معنا مباشرة عبر المنصات التالية:</p>
+                    <div class="footer-contact-btns">
+                        <a class="fb-contact-link" id="pageFbLink" href="https://www.facebook.com/share/1ACJS7DqtQ/" target="_blank" rel="noopener noreferrer">
+                            <span>💬</span>
+                            <span>فتح صفحة فيسبوك للتواصل</span>
+                        </a>
+                        <a class="fb-contact-link" id="pageWhatsappLink" href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener noreferrer" style="background:#16a34a; display:none;">
+                            <span>📱</span>
+                            <span>تواصل عبر واتساب</span>
+                        </a>
+                        <a class="fb-contact-link" id="pageInstagramLink" href="https://www.instagram.com/YOUR_ACCOUNT" target="_blank" rel="noopener noreferrer" style="background:#e11d48; display:none;">
+                            <span>📷</span>
+                            <span>حساب إنستغرام</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="footer-social-row">
+                    <a class="footer-social-btn" id="footerSocialFb" href="https://www.facebook.com/share/1ACJS7DqtQ/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">f</a>
+                    <a class="footer-social-btn" id="footerSocialIg" href="https://www.instagram.com/YOUR_ACCOUNT" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" style="display:none;">IG</a>
+                    <a class="footer-social-btn" id="footerSocialWa" href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="واتساب" style="display:none;">WA</a>
+                </div>
+                <button type="button" class="footer-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="العودة للأعلى">↑</button>
+                <div class="footer-copyright">
+                    جميع الحقوق محفوظة © 2026 - متجر <strong>Electro Maroza</strong> للتجارة الإلكترونية
+                </div>
+            </div>
+        </div>
+    </footer>
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfrMgqtxkggok4lWvFBLVa4uZ1rfYQewNz9PmG3cvgb9_aomTTJ6LzmBLtl8EGmRXj/exec";
         const FORMSPREE_URL = "";
@@ -2288,7 +2406,7 @@
                 const target = document.getElementById("shopCatalogSection") || document.getElementById("categoriesSection");
                 if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
             } else if (sectionKey === "about") {
-                const aboutEl = document.getElementById("aboutSection");
+                const aboutEl = document.getElementById("footerAboutSection") || document.getElementById("siteFooter");
                 if (aboutEl) aboutEl.scrollIntoView({ behavior: "smooth", block: "start" });
             }
         }
@@ -3806,7 +3924,6 @@
             opts.sort((a, b) => a.price - b.price);
             return opts[0];
         }
-
         const wilayaOffices = {
   "01": [{ place: "أدرار (Adrar)", dhdPrice: 600, zrPrice: 980 }],
   "02": [
