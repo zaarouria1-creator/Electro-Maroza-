@@ -3441,7 +3441,7 @@
                 card.innerHTML = `
                     <img src="${prod.img || ""}" alt="${prod.name || ""}" class="product-img" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;" onerror="this.style.display='none'">
                     <div class="product-body">
-                        ${subcat ? `<span class="product-subcat-tag">${subcat}</span>` : ""}
+                       
                         <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
                         <div style="font-size:12px; opacity:0.9; margin:4px 0; color:${stock > 0 ? "#059669" : "#dc2626"}; font-weight:700;">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
