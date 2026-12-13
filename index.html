@@ -31,34 +31,78 @@
             line-height: 1.6;
         }
 
+        /* الشريط العلوي الداكن المتناسق مع الخلفية البيضاء */
         header {
-            background: rgba(17, 24, 39, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
+            background: #111827;
+            color: #ffffff;
+            border-bottom: 1px solid #1f2937;
             position: sticky;
             top: 0;
             z-index: 100;
-            padding: 1rem 5%;
+            padding: 0.85rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 4px 16px rgba(17, 24, 39, 0.14);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 22px;
         }
 
         .logo {
-            font-size: 1.6rem;
+            font-size: 1.45rem;
             font-weight: 900;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
+            color: #ffffff;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .logo span {
-            color: var(--primary);
+            color: #38bdf8;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-link {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px 4px;
+            position: relative;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #38bdf8;
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #38bdf8;
+            border-radius: 2px;
         }
 
         .header-actions {
@@ -68,48 +112,178 @@
         }
 
         .badge-cod {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent);
-            border: 1px solid var(--accent);
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.45);
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
+            white-space: nowrap;
         }
 
-        .btn-cart {
-            background: var(--bg-input);
-            color: var(--text-main);
-            border: 1px solid var(--primary);
+        header .btn-cart {
+            background: #1f2937;
+            color: #ffffff;
+            border: 1px solid #38bdf8;
             padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 6px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
-        .btn-cart:hover {
-            background: var(--primary);
-            color: #000;
+        header .btn-cart:hover {
+            background: #38bdf8;
+            color: #0f172a;
         }
 
-        .cart-count {
-            background: var(--accent);
-            color: #000;
-            font-size: 0.78rem;
+        header .cart-count {
+            background: #10b981;
+            color: #052e16;
+            font-size: 0.76rem;
             font-weight: 900;
             padding: 1px 7px;
             border-radius: 999px;
         }
 
+        /* زر القائمة الجانبية للموبايل (ثلاثة خطوط) */
+        .mobile-menu-btn {
+            display: none;
+            background: #1f2937;
+            color: #ffffff;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .mobile-menu-btn:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        /* القائمة الجانبية في الموبايل */
+        .mobile-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
+            display: none;
+            justify-content: flex-end;
+            z-index: 1500;
+        }
+
+        .mobile-drawer-overlay.open {
+            display: flex;
+        }
+
+        .mobile-drawer {
+            width: 82%;
+            max-width: 320px;
+            height: 100%;
+            background: #111827;
+            color: #ffffff;
+            border-left: 1px solid #1f2937;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .mobile-drawer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .mobile-close-btn {
+            background: #1f2937;
+            color: #ffffff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mobile-nav-item {
+            width: 100%;
+            text-align: right;
+            background: #1f2937;
+            color: #f3f4f6;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .mobile-nav-item:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        .mobile-drawer-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #1f2937;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fb-contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #1877f2;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: filter 0.2s;
+        }
+
+        .fb-contact-link:hover {
+            filter: brightness(1.08);
+        }
+
         .hero {
             text-align: center;
-            padding: 2.5rem 5% 1.8rem;
-            background: radial-gradient(circle at top, rgba(6, 182, 212, 0.15), transparent 70%);
+            padding: 2.2rem 5% 1.6rem;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.2rem;
         }
 
         body.in-category-view .hero,
@@ -118,16 +292,17 @@
         }
 
         .hero h1 {
-            font-size: 2rem;
+            font-size: 1.95rem;
             font-weight: 900;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
         }
 
         .hero p {
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         /* القائمة الرئيسية: سحب أفقي من اليمين إلى اليسار */
@@ -149,7 +324,7 @@
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
-            scrollbar-color: var(--primary) var(--bg-card);
+            scrollbar-color: var(--primary) var(--bg-input);
             padding: 6px 2px 10px;
         }
 
@@ -183,7 +358,7 @@
         }
         .cat-btn.active, .cat-btn:hover {
             background: var(--primary);
-            color: #000;
+            color: #ffffff;
             border-color: var(--primary);
         }
 
@@ -193,9 +368,9 @@
             max-width: 1200px;
             margin: 0 auto 2rem;
             padding: 0.9rem 5% 1.1rem;
-            background: rgba(17, 24, 39, 0.55);
-            border-top: 1px solid rgba(55, 65, 81, 0.6);
-            border-bottom: 1px solid rgba(55, 65, 81, 0.6);
+            background: #f9fafb;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .subcategories-page.visible {
@@ -222,7 +397,7 @@
             padding: 0 2px;
             font-size: 0.9rem;
             font-weight: 700;
-            opacity: 0.92;
+            opacity: 0.95;
         }
 
         .btn-back-cats {
@@ -271,7 +446,7 @@
             -webkit-overflow-scrolling: touch;
             padding: 4px 2px 10px;
             scrollbar-width: thin;
-            scrollbar-color: var(--primary) var(--bg-card);
+            scrollbar-color: var(--primary) var(--bg-input);
         }
 
         .subcat-card {
@@ -299,9 +474,9 @@
 
         .subcat-card.active {
             border-color: var(--primary);
-            background: rgba(6, 182, 212, 0.14);
+            background: #e0f2fe;
             color: var(--primary);
-            box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.35);
+            box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.35);
         }
 
         .subcat-thumb-box {
@@ -381,13 +556,13 @@
         .scoped-search-wrap .search-box-inner {
             border-radius: 9px;
             padding: 2px 10px;
-            background: rgba(15, 23, 42, 0.85);
+            background: #ffffff;
             flex: 1 1 200px;
         }
 
         .search-box-inner:focus-within {
             border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.18);
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16);
         }
 
         .search-input-field {
@@ -434,7 +609,7 @@
             border-radius: 9px;
             height: 36px;
             padding: 2px 8px;
-            background: rgba(15, 23, 42, 0.85);
+            background: #ffffff;
         }
 
         .sort-icon-btn {
@@ -486,19 +661,19 @@
             height: 36px;
             padding: 0 11px;
             font-size: 0.84rem;
-            background: rgba(15, 23, 42, 0.85);
+            background: #ffffff;
         }
 
         .btn-filter-trigger:hover,
         .btn-filter-trigger.has-filters {
             border-color: var(--primary);
             color: var(--primary);
-            background: rgba(6, 182, 212, 0.1);
+            background: #f0f9ff;
         }
 
         .filter-badge-count {
             background: var(--primary);
-            color: #000;
+            color: #ffffff;
             font-size: 0.72rem;
             font-weight: 900;
             padding: 1px 6px;
@@ -518,7 +693,7 @@
             background: var(--bg-card);
             border: 1px solid var(--primary);
             border-radius: 12px;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
             z-index: 500;
             max-height: 360px;
             overflow-y: auto;
@@ -536,12 +711,12 @@
             padding: 8px 12px;
             font-size: 0.78rem;
             color: var(--text-muted);
-            background: rgba(15, 23, 42, 0.9);
+            background: #f8fafc;
             border-bottom: 1px solid var(--border);
         }
 
         .search-result-count {
-            background: rgba(6, 182, 212, 0.16);
+            background: #e0f2fe;
             color: var(--primary);
             padding: 1px 8px;
             border-radius: 999px;
@@ -553,7 +728,7 @@
             align-items: center;
             gap: 10px;
             padding: 9px 12px;
-            border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+            border-bottom: 1px solid var(--border);
             cursor: pointer;
             transition: background 0.15s;
         }
@@ -563,7 +738,7 @@
         }
 
         .search-dropdown-item:hover {
-            background: rgba(6, 182, 212, 0.12);
+            background: #f0f9ff;
         }
 
         .search-dd-img {
@@ -622,9 +797,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(6, 182, 212, 0.14);
+            background: #e0f2fe;
             color: var(--primary);
-            border: 1px solid rgba(6, 182, 212, 0.4);
+            border: 1px solid #bae6fd;
             padding: 3px 10px;
             border-radius: 999px;
             font-size: 0.78rem;
@@ -641,9 +816,9 @@
         }
 
         .btn-clear-all-chips {
-            background: rgba(239, 68, 68, 0.14);
+            background: #fef2f2;
             color: var(--danger);
-            border: 1px solid var(--danger);
+            border: 1px solid #fecaca;
             padding: 3px 10px;
             border-radius: 999px;
             font-size: 0.78rem;
@@ -655,8 +830,8 @@
         .filter-drawer-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
             display: none;
             justify-content: flex-start;
             z-index: 1200;
@@ -675,7 +850,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 12px 0 35px rgba(0, 0, 0, 0.65);
+            box-shadow: 12px 0 35px rgba(15, 23, 42, 0.2);
         }
 
         .filter-drawer-header {
@@ -684,7 +859,7 @@
             align-items: center;
             padding: 1rem 1.2rem;
             border-bottom: 1px solid var(--border);
-            background: rgba(15, 23, 42, 0.8);
+            background: #f8fafc;
         }
 
         .filter-drawer-header h3 {
@@ -719,18 +894,18 @@
         }
 
         .filter-section-btn:hover {
-            background: rgba(255, 255, 255, 0.03);
+            background: #f8fafc;
         }
 
         .filter-section-btn.open {
             background: #f59e0b;
-            color: #000;
+            color: #111827;
         }
 
         .filter-section-content {
             display: none;
             padding: 0.7rem 1.2rem 1rem;
-            background: rgba(15, 23, 42, 0.45);
+            background: #f9fafb;
         }
 
         .filter-section-content.open {
@@ -779,7 +954,7 @@
 
         .filter-cat-choice:hover,
         .filter-cat-choice.selected {
-            background: rgba(6, 182, 212, 0.15);
+            background: #e0f2fe;
             color: var(--primary);
             font-weight: 700;
         }
@@ -818,7 +993,7 @@
         .filter-drawer-footer {
             padding: 0.9rem 1.2rem;
             border-top: 1px solid var(--border);
-            background: rgba(15, 23, 42, 0.9);
+            background: #f8fafc;
             display: flex;
             gap: 8px;
         }
@@ -826,7 +1001,7 @@
         .btn-clear-filters {
             flex: 1;
             background: #f59e0b;
-            color: #000;
+            color: #111827;
             border: none;
             padding: 10px;
             border-radius: 8px;
@@ -838,7 +1013,7 @@
         .btn-apply-filters {
             flex: 1;
             background: var(--accent);
-            color: #000;
+            color: #ffffff;
             border: none;
             padding: 10px;
             border-radius: 8px;
@@ -851,7 +1026,7 @@
         .variant-colors-wrap {
             margin: 14px 0 18px;
             padding: 12px;
-            background: rgba(17, 24, 39, 0.75);
+            background: #f8fafc;
             border: 1px solid var(--border);
             border-radius: 10px;
         }
@@ -877,7 +1052,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: var(--bg-input);
+            background: #ffffff;
             color: var(--text-main);
             border: 1px solid var(--border);
             padding: 6px 12px;
@@ -894,17 +1069,36 @@
 
         .color-choice-btn.active {
             border-color: var(--primary);
-            background: rgba(6, 182, 212, 0.16);
+            background: #e0f2fe;
             color: var(--primary);
-            box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.4);
+            box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.35);
         }
 
         .color-swatch-dot {
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(17, 24, 39, 0.25);
             flex-shrink: 0;
+        }
+
+        /* خطوط فاصلة رقيقة في صفحة تفاصيل المنتج */
+        .detail-image-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 14px 0 4px;
+        }
+
+        .detail-price-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 10px 0;
+        }
+
+        .detail-stock-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 10px 0 12px;
         }
 
         .container {
@@ -924,21 +1118,22 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             overflow: hidden;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
             display: flex;
             flex-direction: column;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--primary);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
         }
 
         .product-img {
             width: 100%;
             height: 200px;
             object-fit: cover;
-            background: #1e293b;
+            background: #f8fafc;
         }
 
         .product-body {
@@ -950,21 +1145,23 @@
         }
 
         .product-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             margin-bottom: 0.4rem;
+            color: var(--text-main);
         }
 
         .product-subcat-tag {
             display: inline-block;
             font-size: 0.76rem;
             color: var(--primary);
-            background: rgba(6, 182, 212, 0.12);
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
             padding: 1px 8px;
             border-radius: 999px;
             margin-bottom: 6px;
             width: fit-content;
+            font-weight: 700;
         }
 
         .product-footer {
@@ -979,16 +1176,16 @@
         }
 
         .product-price {
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 900;
             color: var(--accent);
         }
 
         .btn-add-cart {
-            background: var(--bg-input);
+            background: #f0f9ff;
             color: var(--primary);
             border: 1px solid var(--primary);
-            padding: 7px 11px;
+            padding: 7px 12px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 0.85rem;
@@ -997,12 +1194,13 @@
         }
 
         .btn-add-cart:hover {
-            background: rgba(6, 182, 212, 0.15);
+            background: var(--primary);
+            color: #ffffff;
         }
 
         .btn-order {
             background: var(--primary);
-            color: #000;
+            color: #ffffff;
             border: none;
             padding: 8px 14px;
             border-radius: 8px;
@@ -1014,14 +1212,43 @@
 
         .btn-order:hover {
             background: var(--primary-hover);
-            color: #fff;
+        }
+
+        /* قسم نبذة عن المتجر وتواصل معنا عبر فيسبوك */
+        .info-sections-wrap {
+            max-width: 1200px;
+            margin: 1rem auto 3rem;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .info-box-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem;
+        }
+
+        .info-box-card h3 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 0.55rem;
+        }
+
+        .info-box-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1rem;
         }
 
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
             display: none;
             justify-content: center;
             align-items: center;
@@ -1032,6 +1259,7 @@
 
         .modal-box {
             background: var(--bg-card);
+            color: var(--text-main);
             border: 1px solid var(--border);
             border-radius: 16px;
             width: 100%;
@@ -1040,7 +1268,7 @@
             position: relative;
             max-height: 92vh;
             overflow-y: auto;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
         }
 
         .close-btn {
@@ -1049,11 +1277,11 @@
             left: 15px;
             background: var(--bg-input);
             color: var(--text-main);
-            border: none;
+            border: 1px solid var(--border);
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             cursor: pointer;
         }
 
@@ -1113,7 +1341,7 @@
             height: 28px;
             border-radius: 6px;
             border: 1px solid var(--border);
-            background: var(--bg-card);
+            background: #ffffff;
             color: var(--text-main);
             font-weight: 700;
             cursor: pointer;
@@ -1126,9 +1354,9 @@
         }
 
         .remove-btn {
-            background: rgba(239, 68, 68, 0.15);
+            background: #fef2f2;
             color: var(--danger);
-            border: 1px solid var(--danger);
+            border: 1px solid #fecaca;
             border-radius: 6px;
             padding: 3px 8px;
             font-size: 0.8rem;
@@ -1175,6 +1403,7 @@
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--primary);
+            background: #ffffff;
         }
 
         .delivery-type {
@@ -1197,12 +1426,12 @@
 
         .radio-card.active {
             border-color: var(--primary);
-            background: rgba(6, 182, 212, 0.15);
+            background: #e0f2fe;
             color: var(--primary);
         }
 
         .price-box {
-            background: #0b111e;
+            background: #f8fafc;
             border: 1px dashed var(--primary);
             border-radius: 10px;
             padding: 12px;
@@ -1231,7 +1460,7 @@
         .btn-submit {
             width: 100%;
             background: var(--accent);
-            color: #000;
+            color: #ffffff;
             border: none;
             padding: 13px;
             border-radius: 10px;
@@ -1242,7 +1471,7 @@
         }
 
         .btn-submit:hover {
-            filter: brightness(1.1);
+            filter: brightness(1.06);
         }
 
         .success-screen {
@@ -1253,7 +1482,7 @@
         .check-icon {
             width: 70px;
             height: 70px;
-            background: rgba(16, 185, 129, 0.2);
+            background: #ecfdf5;
             color: var(--accent);
             border-radius: 50%;
             display: flex;
@@ -1286,8 +1515,8 @@
             bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--bg-card);
-            color: var(--text-main);
+            background: #111827;
+            color: #ffffff;
             border: 1px solid var(--accent);
             padding: 10px 18px;
             border-radius: 10px;
@@ -1295,20 +1524,40 @@
             font-size: 0.9rem;
             z-index: 2000;
             display: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
         }
 
         footer {
             text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
+            padding: 1.6rem 5%;
+            background: #111827;
+            color: #d1d5db;
+            border-top: 1px solid #1f2937;
             font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+
+        @media (max-width: 820px) {
+            .desktop-nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+            .badge-cod {
+                display: none;
+            }
+            .logo {
+                font-size: 1.25rem;
+            }
         }
 
         @media (max-width: 500px) {
             .form-row { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 1.65rem; }
+            .hero h1 { font-size: 1.55rem; }
             .subcat-card { flex: 0 0 98px; }
             .sort-control { flex: 1 1 auto; }
             .sort-select { width: 100% !important; }
@@ -1318,7 +1567,17 @@
 <body>
 
     <header>
-        <div class="logo" onclick="backToAllCategories()">⚡ Electro <span>Maroza</span></div>
+        <div class="header-left">
+            <button type="button" class="mobile-menu-btn" onclick="openMobileDrawer()" aria-label="فتح القائمة">☰</button>
+            <div class="logo" onclick="backToAllCategories()">⚡ Electro <span>Maroza</span></div>
+            <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+                <button type="button" class="nav-link active" id="navHomeBtn" onclick="navigateToSection('home')">الرئيسية</button>
+                <button type="button" class="nav-link" id="navShopBtn" onclick="navigateToSection('shop')">المتجر</button>
+                <button type="button" class="nav-link" id="navAboutBtn" onclick="navigateToSection('about')">من نحن</button>
+                <a class="nav-link" id="navContactLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">تواصل معنا</a>
+            </nav>
+        </div>
+
         <div class="header-actions">
             <button type="button" class="btn-cart" onclick="openCartModal()">
                 🛒 السلة <span class="cart-count" id="cartCount">0</span>
@@ -1327,7 +1586,42 @@
         </div>
     </header>
 
-    <section class="hero">
+    <!-- القائمة الجانبية للموبايل -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="handleMobileDrawerClick(event)">
+        <aside class="mobile-drawer" aria-label="قائمة الجوال">
+            <div class="mobile-drawer-top">
+                <div class="logo" style="font-size:1.25rem;" onclick="closeMobileDrawer(); backToAllCategories();">⚡ Electro <span>Maroza</span></div>
+                <button type="button" class="mobile-close-btn" onclick="closeMobileDrawer()" aria-label="إغلاق القائمة">✕</button>
+            </div>
+            <div class="mobile-nav-list">
+                <button type="button" class="mobile-nav-item" onclick="closeMobileDrawer(); navigateToSection('home');">
+                    <span>الرئيسية</span>
+                    <span>←</span>
+                </button>
+                <button type="button" class="mobile-nav-item" onclick="closeMobileDrawer(); navigateToSection('shop');">
+                    <span>المتجر</span>
+                    <span>←</span>
+                </button>
+                <button type="button" class="mobile-nav-item" onclick="closeMobileDrawer(); navigateToSection('about');">
+                    <span>من نحن</span>
+                    <span>←</span>
+                </button>
+                <button type="button" class="mobile-nav-item" onclick="closeMobileDrawer(); openCartModal();">
+                    <span>سلة المشتريات</span>
+                    <span>🛒</span>
+                </button>
+            </div>
+            <div class="mobile-drawer-footer">
+                <a class="fb-contact-link" id="drawerFbLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+                    <span>💬</span>
+                    <span>تواصل ونقاش عبر فيسبوك</span>
+                </a>
+                <div style="font-size:0.78rem; color:#9ca3af; text-align:center;">الدفع عند الاستلام • توصيل لجميع الولايات</div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="hero" id="topHero">
         <h1>عالم الإلكترونيك والمستلزمات التقنية بين يديك</h1>
         <p>نوفر لك أجود القطع الإلكترونية، وحدات الطاقة، مستلزمات المشاريع الذكية والأجهزة التقنية مع توصيل سريع لجميع الولايات.</p>
     </section>
@@ -1429,7 +1723,7 @@
     <!-- شريط الفلاتر النشطة -->
     <div class="active-filters-bar" id="activeFiltersBar"></div>
 
-    <!-- درج الفيلتر الجانبي -->
+    <!-- درج الفلتر الجانبي -->
     <div class="filter-drawer-overlay" id="filterDrawerOverlay" onclick="handleFilterOverlayClick(event)">
         <aside class="filter-drawer" aria-label="قائمة الفيلتر">
             <div class="filter-drawer-header">
@@ -1522,9 +1816,25 @@
         </aside>
     </div>
 
-    <main class="container">
+    <main class="container" id="shopCatalogSection">
         <div class="products-grid" id="productsGrid"></div>
     </main>
+
+    <!-- بطاقات تعريف المتجر والتواصل عبر فيسبوك -->
+    <section class="info-sections-wrap" id="aboutSection">
+        <div class="info-box-card">
+            <h3>عن متجر Electro Maroza</h3>
+            <p>متجر متخصص في توفير القطع الإلكترونية، وحدات الطاقة، الحساسات، أدوات القياس ومستلزمات المشاريع التقنية مع خدمة الدفع عند الاستلام.</p>
+        </div>
+        <div class="info-box-card" id="contactSection">
+            <h3>التواصل والاستفسار</h3>
+            <p>للاستفسار عن القطع أو مناقشة تفاصيل المشاريع والطلبات، يمكنك مراسلتنا والتواصل معنا مباشرة عبر صفحة المتجر الرسمية على فيسبوك.</p>
+            <a class="fb-contact-link" id="pageFbLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+                <span>💬</span>
+                <span>فتح صفحة فيسبوك للتواصل</span>
+            </a>
+        </div>
+    </section>
 
     <!-- نافذة السلة -->
     <div class="modal-overlay" id="cartModal">
@@ -1640,6 +1950,7 @@
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfrMgqtxkggok4lWvFBLVa4uZ1rfYQewNz9PmG3cvgb9_aomTTJ6LzmBLtl8EGmRXj/exec";
         const FORMSPREE_URL = "";
+        const FACEBOOK_PAGE_URL = "https://www.facebook.com";
         const CATEGORY_IMAGES = {
             "Semiconductor": "images/cats/semiconductor.jpg",
             "Passive Component": "images/cats/passive-component.jpg",
@@ -1896,6 +2207,59 @@
         const toastEl = document.getElementById("toastMsg");
         const submitBtnEl = document.getElementById("submitOrderBtn");
 
+        function applyFacebookLinks() {
+            const fbUrl = FACEBOOK_PAGE_URL || "https://www.facebook.com";
+            ["navContactLink", "drawerFbLink", "pageFbLink"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = fbUrl;
+            });
+        }
+
+        function setActiveNavLink(key) {
+            const map = {
+                home: "navHomeBtn",
+                shop: "navShopBtn",
+                about: "navAboutBtn"
+            };
+            Object.values(map).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove("active");
+            });
+            const activeEl = document.getElementById(map[key]);
+            if (activeEl) activeEl.classList.add("active");
+        }
+
+        function navigateToSection(sectionKey) {
+            setActiveNavLink(sectionKey);
+            if (sectionKey === "home") {
+                backToAllCategories();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (sectionKey === "shop") {
+                if (currentProductId) closeProductPage(true);
+                const target = document.getElementById("shopCatalogSection") || document.getElementById("categoriesSection");
+                if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else if (sectionKey === "about") {
+                const aboutEl = document.getElementById("aboutSection");
+                if (aboutEl) aboutEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        function openMobileDrawer() {
+            const overlay = document.getElementById("mobileDrawerOverlay");
+            if (overlay) overlay.classList.add("open");
+        }
+
+        function closeMobileDrawer() {
+            const overlay = document.getElementById("mobileDrawerOverlay");
+            if (overlay) overlay.classList.remove("open");
+        }
+
+        function handleMobileDrawerClick(e) {
+            if (e.target && e.target.id === "mobileDrawerOverlay") {
+                closeMobileDrawer();
+            }
+        }
+
         let toastTimer = null;
         function showToast(msg) {
             if (!toastEl) return;
@@ -1915,7 +2279,7 @@
                 stockEl.textContent = colorName
                     ? `غير متوفر حالياً — اختر خياراً آخر (${colorName} نفد)`
                     : "غير متوفر حالياً في المخزون";
-                stockEl.style.color = "#f87171";
+                stockEl.style.color = "#dc2626";
                 stockEl.style.fontWeight = "900";
             }
         }
@@ -2912,13 +3276,13 @@
                     <div class="product-body">
                         ${subcat ? `<span class="product-subcat-tag">${subcat}</span>` : ""}
                         <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
-                        <div style="font-size:12px; opacity:0.8; margin:4px 0; color:${stock > 0 ? "#4ade80" : "#f87171"};">
+                        <div style="font-size:12px; opacity:0.9; margin:4px 0; color:${stock > 0 ? "#059669" : "#dc2626"}; font-weight:700;">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
                             ${variants.length > 1 ? `<span style="color:var(--primary); margin-right:6px;">• ${variants.length} خيارات</span>` : ""}
                         </div>
                         <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
-                            <button type="button" class="btn-add-cart" style="background:#334155;" onclick="openProductPage(decodeURIComponent('${safeId}'))">التفاصيل</button>
+                            <button type="button" class="btn-add-cart" onclick="openProductPage(decodeURIComponent('${safeId}'))">التفاصيل</button>
                         </div>
                     </div>
                 `;
@@ -3105,20 +3469,20 @@
                     const key = line.slice(0, colonIdx).trim();
                     const val = line.slice(colonIdx + 1).trim();
                     rowsHTML += `
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
-                            <td style="padding:10px 12px; font-weight:bold; width:42%; background:rgba(255,255,255,0.03);">${key}</td>
-                            <td style="padding:10px 12px; opacity:0.95;">${val}</td>
+                        <tr style="border-bottom:1px solid var(--border);">
+                            <td style="padding:10px 12px; font-weight:bold; width:42%; background:#f8fafc;">${key}</td>
+                            <td style="padding:10px 12px; color:var(--text-main);">${val}</td>
                         </tr>`;
                 } else {
                     rowsHTML += `
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.15); background:rgba(59,130,246,0.12);">
-                            <td colspan="2" style="padding:10px 12px; font-weight:bold; color:#93c5fd;">${line}</td>
+                        <tr style="border-bottom:1px solid var(--border); background:#f0f9ff;">
+                            <td colspan="2" style="padding:10px 12px; font-weight:bold; color:var(--primary);">${line}</td>
                         </tr>`;
                 }
             }
 
             return `
-                <table style="width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; border:1px solid rgba(255,255,255,0.12); border-radius:8px; overflow:hidden;">
+                <table style="width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; border:1px solid var(--border); border-radius:8px; overflow:hidden;">
                     <tbody>${rowsHTML}</tbody>
                 </table>`;
         }
@@ -3167,8 +3531,8 @@
 
             if (stockEl) {
                 stockEl.textContent = activeVar.stock > 0 ? `متوفر (${activeVar.stock})` : "غير متوفر";
-                stockEl.style.color = activeVar.stock > 0 ? "#4ade80" : "#f87171";
-                stockEl.style.fontWeight = activeVar.stock > 0 ? "normal" : "900";
+                stockEl.style.color = activeVar.stock > 0 ? "#059669" : "#dc2626";
+                stockEl.style.fontWeight = activeVar.stock > 0 ? "700" : "900";
             }
 
             if (qtyEl) {
@@ -3246,28 +3610,31 @@
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:start;">
                     <div>
-                        <img id="detailProductImg" src="${activeVar.img || ""}" alt="${prod.name}" style="width:100%; max-height:380px; object-fit:contain; border-radius:12px; background:rgba(255,255,255,0.03); padding:12px;">
+                        <img id="detailProductImg" src="${activeVar.img || ""}" alt="${prod.name}" style="width:100%; max-height:380px; object-fit:contain; border-radius:12px; background:#f8fafc; border:1px solid var(--border); padding:12px;">
+                        <hr class="detail-image-divider">
                     </div>
                     <div>
                         ${subcat ? `<div style="margin-bottom:8px;"><span class="product-subcat-tag">${subcat}</span></div>` : ""}
                         <h2 style="margin:0 0 8px 0;">${prod.name}</h2>
-                        <div id="detailProductPrice" style="font-size:20px; font-weight:bold; margin-bottom:8px; color:var(--accent);">${Number(activeVar.price || 0).toLocaleString()} دج</div>
-                        <div id="detailProductStock" style="font-size:13px; margin-bottom:14px; color:${stock > 0 ? "#4ade80" : "#f87171"}; font-weight:${stock > 0 ? "normal" : "900"};">
+                        <div id="detailProductPrice" style="font-size:20px; font-weight:bold; margin-bottom:4px; color:var(--accent);">${Number(activeVar.price || 0).toLocaleString()} دج</div>
+                        <hr class="detail-price-divider">
+                        <div id="detailProductStock" style="font-size:13px; margin-bottom:4px; color:${stock > 0 ? "#059669" : "#dc2626"}; font-weight:${stock > 0 ? "700" : "900"};">
                             ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
                         </div>
-                        <p style="line-height:1.6; opacity:0.9; margin-bottom:12px;">${prod.desc || prod.description || ""}</p>
+                        <hr class="detail-stock-divider">
+                        <p style="line-height:1.6; color:var(--text-main); margin-bottom:12px;">${prod.desc || prod.description || ""}</p>
 
                         ${colorsHTML}
 
                         <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;" dir="ltr">
-                            <button type="button" onclick="changeDetailQty(-1)" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">-</button>
+                            <button type="button" onclick="changeDetailQty(-1)" style="width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:#f3f4f6; color:#111827; font-weight:bold; cursor:pointer;">-</button>
                             <span id="detailQty" style="min-width:28px; text-align:center; font-size:15px; font-weight:bold;">1</span>
-                            <button type="button" onclick="changeDetailQty(1)" style="width:32px; height:32px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:#1e293b; color:#fff; font-weight:bold; cursor:pointer;">+</button>
+                            <button type="button" onclick="changeDetailQty(1)" style="width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:#f3f4f6; color:#111827; font-weight:bold; cursor:pointer;">+</button>
                         </div>
 
                         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
                             <button type="button" id="detailAddCartBtn" class="btn-add-cart" style="opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
-                            <button type="button" id="detailBuyNowBtn" class="btn-add-cart" style="background:#16a34a; color:#fff; border-color:#16a34a; opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
+                            <button type="button" id="detailBuyNowBtn" class="btn-add-cart" style="background:#059669; color:#fff; border-color:#059669; opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
                         </div>
 
                         <div>
@@ -3885,6 +4252,7 @@
             });
         }
 
+        applyFacebookLinks();
         hydrateMainCategoryThumbnails();
         populateWilayas();
         updateCartBadge();
