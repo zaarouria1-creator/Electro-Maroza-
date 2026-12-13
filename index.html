@@ -1574,7 +1574,7 @@
                 <button type="button" class="nav-link active" id="navHomeBtn" onclick="navigateToSection('home')">الرئيسية</button>
                 <button type="button" class="nav-link" id="navShopBtn" onclick="navigateToSection('shop')">المتجر</button>
                 <button type="button" class="nav-link" id="navAboutBtn" onclick="navigateToSection('about')">من نحن</button>
-                <a class="nav-link" id="navContactLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">تواصل معنا</a>
+                <a class="nav-link" id="navContactLink" href="#contactSection">تواصل معنا</a>
             </nav>
         </div>
 
@@ -1612,7 +1612,7 @@
                 </button>
             </div>
             <div class="mobile-drawer-footer">
-                <a class="fb-contact-link" id="drawerFbLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
+                <a class="fb-contact-link" id="drawerFbLink" href="https://www.facebook.com/share/1ACJS7DqtQ/" target="_blank" rel="noopener noreferrer">
                     <span>💬</span>
                     <span>تواصل ونقاش عبر فيسبوك</span>
                 </a>
@@ -1828,11 +1828,21 @@
         </div>
         <div class="info-box-card" id="contactSection">
             <h3>التواصل والاستفسار</h3>
-            <p>للاستفسار عن القطع أو مناقشة تفاصيل المشاريع والطلبات، يمكنك مراسلتنا والتواصل معنا مباشرة عبر صفحة المتجر الرسمية على فيسبوك.</p>
-            <a class="fb-contact-link" id="pageFbLink" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
-                <span>💬</span>
-                <span>فتح صفحة فيسبوك للتواصل</span>
-            </a>
+            <p>للاستفسار عن القطع أو مناقشة تفاصيل المشاريع والطلبات، يمكنك مراسلتنا والتواصل معنا مباشرة عبر المنصات التالية:</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <a class="fb-contact-link" id="pageFbLink" href="https://www.facebook.com/share/1ACJS7DqtQ/" target="_blank" rel="noopener noreferrer">
+                    <span>💬</span>
+                    <span>فتح صفحة فيسبوك للتواصل</span>
+                </a>
+                <a class="fb-contact-link" id="pageWhatsappLink" href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener noreferrer" style="background:#16a34a; display:none;">
+                    <span>📱</span>
+                    <span>تواصل عبر واتساب</span>
+                </a>
+                <a class="fb-contact-link" id="pageInstagramLink" href="https://www.instagram.com/YOUR_ACCOUNT" target="_blank" rel="noopener noreferrer" style="background:#e11d48; display:none;">
+                    <span>📷</span>
+                    <span>حساب إنستغرام</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -1950,7 +1960,10 @@
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfrMgqtxkggok4lWvFBLVa4uZ1rfYQewNz9PmG3cvgb9_aomTTJ6LzmBLtl8EGmRXj/exec";
         const FORMSPREE_URL = "";
-        const FACEBOOK_PAGE_URL = "https://www.facebook.com";
+        const FACEBOOK_PAGE_URL = "https://www.facebook.com/share/1ACJS7DqtQ/";
+        const CONTACT_PHONE_NUMBER = ""; // ضع رقم الهاتف هنا لاحقاً مثل "0550000000"
+        const WHATSAPP_NUMBER = "";      // ضع رقم واتساب هنا لاحقاً مثل "213550000000"
+        const INSTAGRAM_URL = "";        // ضع رابط إنستغرام هنا لاحقاً مثل "https://www.instagram.com/your_page/"
         const CATEGORY_IMAGES = {
             "Semiconductor": "images/cats/semiconductor.jpg",
             "Passive Component": "images/cats/passive-component.jpg",
@@ -2208,11 +2221,47 @@
         const submitBtnEl = document.getElementById("submitOrderBtn");
 
         function applyFacebookLinks() {
-            const fbUrl = FACEBOOK_PAGE_URL || "https://www.facebook.com";
-            ["navContactLink", "drawerFbLink", "pageFbLink"].forEach(id => {
+            const fbUrl = FACEBOOK_PAGE_URL || "https://www.facebook.com/share/1ACJS7DqtQ/";
+            const contactLink = document.getElementById("navContactLink");
+            if (contactLink) {
+                const cleanPhone = String(CONTACT_PHONE_NUMBER || "").replace(/[^0-9+]/g, "").trim();
+                if (cleanPhone) {
+                    contactLink.href = `tel:${cleanPhone}`;
+                    contactLink.removeAttribute("target");
+                    contactLink.removeAttribute("rel");
+                } else {
+                    contactLink.href = "#contactSection";
+                    contactLink.removeAttribute("target");
+                    contactLink.removeAttribute("rel");
+                }
+            }
+
+            ["drawerFbLink", "pageFbLink"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.href = fbUrl;
             });
+
+            const waEl = document.getElementById("pageWhatsappLink");
+            if (waEl) {
+                const cleanWa = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+                if (cleanWa) {
+                    waEl.href = `https://wa.me/${cleanWa}`;
+                    waEl.style.display = "flex";
+                } else {
+                    waEl.style.display = "none";
+                }
+            }
+
+            const igEl = document.getElementById("pageInstagramLink");
+            if (igEl) {
+                const cleanIg = String(INSTAGRAM_URL || "").trim();
+                if (cleanIg) {
+                    igEl.href = cleanIg;
+                    igEl.style.display = "flex";
+                } else {
+                    igEl.style.display = "none";
+                }
+            }
         }
 
         function setActiveNavLink(key) {
