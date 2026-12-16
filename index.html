@@ -1120,11 +1120,70 @@
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
         }
 
-        .product-img {
+        .product-img-wrap {
+            position: relative;
             width: 100%;
             height: 200px;
-            object-fit: cover;
-            background: #f8fafc;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #ffffff;
+        }
+
+        .out-of-stock-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(220, 38, 38, 0.92);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .related-products-section {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .related-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .btn-wa-inquiry {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: filter 0.2s;
+        }
+
+        .btn-wa-inquiry:hover {
+            filter: brightness(1.08);
         }
 
         .product-body {
@@ -2080,8 +2139,18 @@
         const FORMSPREE_URL = "";
         const FACEBOOK_PAGE_URL = "https://www.facebook.com/share/1ACJS7DqtQ/";
         const CONTACT_PHONE_NUMBER = ""; // ضع رقم الهاتف هنا لاحقاً مثل "0550000000"
-        const WHATSAPP_NUMBER = "";      // ضع رقم واتساب هنا لاحقاً مثل "213550000000"
-        const INSTAGRAM_URL = "";        // ضع رابط إنستغرام هنا لاحقاً مثل "https://www.instagram.com/your_page/"
+        const WHATSAPP_NUMBER = "213792708485";
+        const INSTAGRAM_URL = "https://www.instagram.com/pppppiiiiiiiip?evlk=aDMzY2M0OGhrZHpn";
+        const PRODUCTS_IMAGES_FOLDER = "images/products/";
+
+        function resolveProductImagePath(rawPath) {
+            const clean = String(rawPath || "").trim();
+            if (!clean) return "";
+            if (/^(https?:\/\/|data:|\/)/i.test(clean) || clean.includes("/")) {
+                return clean;
+            }
+            return PRODUCTS_IMAGES_FOLDER + clean;
+        }
         const CATEGORY_IMAGES = {
             "Semiconductor": "images/cats/semiconductor.jpg",
             "Passive Component": "images/cats/passive-component.jpg",
@@ -2244,6 +2313,9 @@
             "برتقالي": "#f97316"
         };
 
+        const CART_STORAGE_KEY = "electro_maroza_cart_v1";
+        const CUSTOMER_STORAGE_KEY = "electro_maroza_customer_v1";
+
         let products = [];
         let cart = [];
         let checkoutItems = [];
@@ -2380,6 +2452,28 @@
                     igEl.style.display = "none";
                 }
             }
+
+            const socialWa = document.getElementById("footerSocialWa");
+            if (socialWa) {
+                const cleanWa = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+                if (cleanWa) {
+                    socialWa.href = `https://wa.me/${cleanWa}`;
+                    socialWa.style.display = "inline-flex";
+                } else {
+                    socialWa.style.display = "none";
+                }
+            }
+
+            const socialIg = document.getElementById("footerSocialIg");
+            if (socialIg) {
+                const cleanIg = String(INSTAGRAM_URL || "").trim();
+                if (cleanIg) {
+                    socialIg.href = cleanIg;
+                    socialIg.style.display = "inline-flex";
+                } else {
+                    socialIg.style.display = "none";
+                }
+            }
         }
 
         function setActiveNavLink(key) {
@@ -2498,7 +2592,7 @@
         }
 
         function getProdImg(prod) {
-            return prod.img || prod.Image || "";
+            return resolveProductImagePath(prod.img || prod.Image || "");
         }
 
         function getProdCategory(prod) {
@@ -2517,7 +2611,7 @@
             if (Array.isArray(prod.colorVariants) && prod.colorVariants.length > 0) {
                 return prod.colorVariants.map(v => ({
                     name: String(v.name || "").trim(),
-                    img: (v.img && String(v.img).trim()) || baseImg,
+                    img: resolveProductImagePath(v.img) || baseImg,
                     price: (v.price !== undefined && v.price !== null && v.price !== "" && !Number.isNaN(Number(v.price)))
                         ? Number(v.price)
                         : basePrice,
@@ -2537,7 +2631,7 @@
                 .map(chunk => {
                     const parts = chunk.split("|").map(s => s.trim());
                     const name = parts[0] || "";
-                    const img = parts[1] || baseImg;
+                    const img = resolveProductImagePath(parts[1]) || baseImg;
                     const price = (parts[2] !== undefined && parts[2] !== "" && !Number.isNaN(Number(parts[2])))
                         ? Number(parts[2])
                         : basePrice;
@@ -3209,10 +3303,75 @@
             );
         }
 
+        function saveCartToStorage() {
+            try {
+                const serializable = cart.map(item => ({
+                    entryKey: item.entryKey,
+                    productId: item.product ? item.product.id : null,
+                    productSnapshot: item.product || null,
+                    selectedColor: item.selectedColor || "",
+                    unitPrice: item.unitPrice,
+                    img: item.img || "",
+                    qty: Number(item.qty || 1)
+                }));
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(serializable));
+            } catch (e) {}
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return;
+                cart = parsed.map(saved => {
+                    const matchedProd = (window.products || products || []).find(
+                        p => String(p.id) === String(saved.productId)
+                    ) || saved.productSnapshot;
+                    if (!matchedProd) return null;
+                    return {
+                        entryKey: saved.entryKey || buildCartEntryKey(matchedProd.id, saved.selectedColor || ""),
+                        product: matchedProd,
+                        selectedColor: saved.selectedColor || "",
+                        unitPrice: Number(saved.unitPrice ?? getProdPrice(matchedProd)),
+                        img: saved.img || getProdImg(matchedProd),
+                        qty: Math.max(1, Number(saved.qty || 1))
+                    };
+                }).filter(Boolean);
+            } catch (e) {}
+        }
+
+        function saveCustomerInfoToStorage(info) {
+            try {
+                localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(info));
+            } catch (e) {}
+        }
+
+        function loadCustomerInfoFromStorage() {
+            try {
+                const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+                if (!raw) return;
+                const info = JSON.parse(raw);
+                if (!info || typeof info !== "object") return;
+                const nameEl = document.getElementById("custName");
+                const phoneEl = document.getElementById("custPhone");
+                const communeEl = document.getElementById("custCommune");
+                if (nameEl && info.customerName && !nameEl.value) nameEl.value = info.customerName;
+                if (phoneEl && info.customerPhone && !phoneEl.value) phoneEl.value = info.customerPhone;
+                if (communeEl && info.commune && !communeEl.value) communeEl.value = info.commune;
+                if (wilayaSelectEl && info.wilayaCode) {
+                    wilayaSelectEl.value = info.wilayaCode;
+                    populateOffices(info.wilayaCode);
+                    calculateTotal();
+                }
+            } catch (e) {}
+        }
+
         function updateCartBadge() {
             const badge = document.getElementById("cartCount");
             const totalQty = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
             if (badge) badge.textContent = totalQty;
+            saveCartToStorage();
         }
 
         function buildCartEntryKey(prodId, colorName = "") {
@@ -3223,7 +3382,8 @@
             const prod = products.find(p => String(p.id) === String(prodId));
             if (!prod) return;
 
-            const activeVar = getActiveVariantForProduct(prod, chosenColorName || selectedProductColorName);
+            const activeVar = getActiveVariantForProduct(prod, chosenColorName || se
+lectedProductColorName);
             const stock = Number(activeVar.stock ?? 999);
             if (stock <= 0) {
                 notifyOutOfStock(activeVar.colorName);
@@ -3375,6 +3535,7 @@
 
             const modal = document.getElementById("orderModal");
             if (modal) modal.style.display = "flex";
+            syncBodyScrollLock();
         }
 
         function openOrderModalForProduct(prodId, qty = 1, chosenColorName = "") {
@@ -3400,20 +3561,29 @@
             if (modal) modal.style.display = "flex";
         }
 
+        function syncBodyScrollLock() {
+            const cartOpen = document.getElementById("cartModal")?.style.display === "flex";
+            const orderOpen = document.getElementById("orderModal")?.style.display === "flex";
+            document.body.style.overflow = (cartOpen || orderOpen) ? "hidden" : "";
+        }
+
         function openCartModal() {
             renderCartModal();
             const modal = document.getElementById("cartModal");
             if (modal) modal.style.display = "flex";
+            syncBodyScrollLock();
         }
 
         function closeCartModal() {
             const modal = document.getElementById("cartModal");
             if (modal) modal.style.display = "none";
+            syncBodyScrollLock();
         }
 
         function closeOrderModal() {
             const modal = document.getElementById("orderModal");
             if (modal) modal.style.display = "none";
+            syncBodyScrollLock();
         }
 
         function renderProducts(list) {
@@ -3439,7 +3609,10 @@
                 const card = document.createElement("div");
                 card.className = "product-card";
                 card.innerHTML = `
-                    <img src="${prod.img || ""}" alt="${prod.name || ""}" class="product-img" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;" onerror="this.style.display='none'">
+                    <div class="product-img-wrap" onclick="openProductPage(decodeURIComponent('${safeId}'))">
+                        ${stock <= 0 ? `<span class="out-of-stock-badge">نفد المخزون</span>` : ""}
+                        <img src="${getProdImg(prod)}" alt="${prod.name || ""}" class="product-img" onerror="this.style.display='none'">
+                    </div>
                     <div class="product-body">
                        ${subcat ? `<span class="product-subcat-tag">${subcat}</span>` : ""}
                         <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
@@ -3726,6 +3899,52 @@
             });
         }
 
+        function buildRelatedProductsHTML(currentProd) {
+            const pool = (window.products || products || []).filter(p => String(p.id) !== String(currentProd.id));
+            if (!pool.length) return "";
+            const curSub = normalizeKey(getProdSubcategory(currentProd));
+            const curCat = normalizeKey(getProdCategory(currentProd));
+
+            const scored = pool.map(p => {
+                let score = 0;
+                if (curSub && normalizeKey(getProdSubcategory(p)) === curSub) score += 2;
+                if (curCat && normalizeKey(getProdCategory(p)) === curCat) score += 1;
+                return { p, score };
+            }).sort((a, b) => b.score - a.score);
+
+            const picks = scored.slice(0, 4).map(x => x.p);
+            if (!picks.length) return "";
+
+            const cardsHTML = picks.map(rel => {
+                const relVars = parseProductColorVariants(rel);
+                const relStock = relVars.length > 0
+                    ? relVars.reduce((s, v) => s + Number(v.stock || 0), 0)
+                    : Number(rel.stock ?? 0);
+                const safeRelId = encodeURIComponent(String(rel.id ?? ""));
+                return `
+                    <div class="product-card" style="cursor:pointer;" onclick="openProductPage(decodeURIComponent('${safeRelId}'))">
+                        <div class="product-img-wrap" style="height:150px;">
+                            ${relStock <= 0 ? `<span class="out-of-stock-badge">نفد المخزون</span>` : ""}
+                            <img src="${getProdImg(rel) || ""}" alt="${getProdTitle(rel)}" class="product-img" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-body" style="padding:0.85rem;">
+                            <div class="product-title" style="font-size:0.95rem;">${getProdTitle(rel)}</div>
+                            <div class="product-footer" style="padding-top:0.5rem;">
+                                <span class="product-price" style="font-size:1rem;">${getProdPrice(rel).toLocaleString()} دج</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <div class="related-products-section">
+                    <h3 style="margin:0; font-size:1.1rem; color:var(--text-main);">قد يعجبك أيضاً</h3>
+                    <div class="related-products-grid">${cardsHTML}</div>
+                </div>
+            `;
+        }
+
         function openProductPage(prodId, updateUrl = true) {
             const prod = (window.products || []).find(p => String(p.id) === String(prodId));
             if (!prod) return;
@@ -3799,9 +4018,10 @@
                             <button type="button" onclick="changeDetailQty(1)" style="width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:#f3f4f6; color:#111827; font-weight:bold; cursor:pointer;">+</button>
                         </div>
 
-                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; align-items:center;">
                             <button type="button" id="detailAddCartBtn" class="btn-add-cart" style="opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="addDetailQtyToCart('${prod.id}', false)">أضف إلى السلة</button>
                             <button type="button" id="detailBuyNowBtn" class="btn-add-cart" style="background:#059669; color:#fff; border-color:#059669; opacity:${outOfStock ? "0.65" : "1"}; cursor:pointer;" onclick="buyNowDetail('${prod.id}')">اطلب الآن</button>
+                            ${String(WHATSAPP_NUMBER || "").replace(/\D/g, "") ? `<a class="btn-wa-inquiry" href="https://wa.me/${String(WHATSAPP_NUMBER).replace(/\D/g, "")}?text=${encodeURIComponent("مرحباً Electro Maroza، أود الاستفسار عن المنتج: " + (prod.name || ""))}" target="_blank" rel="noopener noreferrer">📱 استفسر عبر واتساب</a>` : ""}
                         </div>
 
                         <div>
@@ -3810,6 +4030,7 @@
                         </div>
                     </div>
                 </div>
+                ${buildRelatedProductsHTML(prod)}
             `;
             pageEl.style.display = "block";
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4302,6 +4523,13 @@
                 }))
             };
 
+            saveCustomerInfoToStorage({
+                customerName,
+                customerPhone,
+                wilayaCode: wilayaSelectEl ? wilayaSelectEl.value : "",
+                commune: commune || ""
+            });
+
             if (submitBtnEl) {
                 submitBtnEl.disabled = true;
                 submitBtnEl.textContent = "جاري إرسال الطلب...";
@@ -4388,7 +4616,10 @@
             } catch (err) {
                 showToast("تعذر تحديث المنتجات من الجدول حالياً");
             } finally {
+                loadCartFromStorage();
+                updateCartBadge();
                 applyStateFromUrl();
+                loadCustomerInfoFromStorage();
             }
         }
 
@@ -4421,7 +4652,9 @@
         applyFacebookLinks();
         hydrateMainCategoryThumbnails();
         populateWilayas();
+        loadCartFromStorage();
         updateCartBadge();
+        loadCustomerInfoFromStorage();
         loadProductsFromSheet();
     </script>
 </body>
