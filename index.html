@@ -31,6 +31,21 @@
             line-height: 1.6;
         }
 
+        .stock-in {
+            color: #059669;
+            font-weight: 700;
+        }
+
+        .stock-low {
+            color: #ea580c;
+            font-weight: 700;
+        }
+
+        .stock-out {
+            color: #dc2626;
+            font-weight: 900;
+        }
+
         header {
             background: #111827;
             color: #ffffff;
@@ -2085,6 +2100,35 @@
             return `${PRODUCT_IMAGES_FOLDER}${cleaned}`;
         }
 
+        function getStockDisplay(stock) {
+            const qty = Number(stock ?? 0);
+            if (Number.isNaN(qty) || qty <= 0) {
+                return {
+                    text: "غير متوفر",
+                    className: "stock-out",
+                    color: "#dc2626",
+                    fontWeight: "900",
+                    available: false
+                };
+            }
+            if (qty <= 10) {
+                return {
+                    text: `تبقّت ${qty} قطعة فقط`,
+                    className: "stock-low",
+                    color: "#ea580c",
+                    fontWeight: "700",
+                    available: true
+                };
+            }
+            return {
+                text: "متوفر",
+                className: "stock-in",
+                color: "#059669",
+                fontWeight: "700",
+                available: true
+            };
+        }
+
         const CATEGORY_IMAGES = {
             "Semiconductor": "images/cats/semiconductor.jpg",
             "Passive Component": "images/cats/passive-component.jpg",
@@ -2455,15 +2499,16 @@
             const label = colorName ? `الخيار "${colorName}"` : "هذا المنتج";
             showToast(`⚠️ عذراً، ${label} غير متوفر حالياً في المخزون`);
             const stockEl = document.getElementById("detailProductStock");
+            const stockInfo = getStockDisplay(0);
             if (stockEl) {
                 stockEl.textContent = colorName
-                    ? `غير متوفر حالياً — اختر خياراً آخر (${colorName} نفد)`
-                    : "غير متوفر حالياً في المخزون";
-                stockEl.style.color = "#dc2626";
-                stockEl.style.fontWeight = "900";
+                    ? `${stockInfo.text} — اختر خياراً آخر (${colorName} نفد)`
+                    : stockInfo.text;
+                stockEl.className = stockInfo.className;
+                stockEl.style.color = stockInfo.color;
+                stockEl.style.fontWeight = stockInfo.fontWeight;
             }
         }
-
         function normalizeKey(str) {
             return String(str || "").trim().toLowerCase();
         }
@@ -3446,6 +3491,7 @@
                 const stock = variants.length > 0
                     ? variants.reduce((sum, v) => sum + Number(v.stock || 0), 0)
                     : Number(prod.stock ?? 0);
+                const stockInfo = getStockDisplay(stock);
                 const subcat = getProdSubcategory(prod);
                 const prodImg = getProdImg(prod);
                 const safeId = encodeURIComponent(String(prod.id ?? ""));
@@ -3456,9 +3502,9 @@
                     <div class="product-body">
                        ${subcat ? `<span class="product-subcat-tag">${subcat}</span>` : ""}
                         <div class="product-title" onclick="openProductPage(decodeURIComponent('${safeId}'))" style="cursor:pointer;">${prod.name || ""}</div>
-                        <div style="font-size:12px; opacity:0.9; margin:4px 0; color:${stock > 0 ? "#059669" : "#dc2626"}; font-weight:700;">
-                            ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
-                            ${variants.length > 1 ? `<span style="color:var(--primary); margin-right:6px;">• ${variants.length} خيارات</span>` : ""}
+                        <div class="${stockInfo.className}" style="font-size:12px; opacity:0.95; margin:4px 0;">
+                            ${stockInfo.text}
+                            ${variants.length > 1 ? `<span style="color:var(--primary); margin-right:6px; font-weight:700;">• ${variants.length} خيارات</span>` : ""}
                         </div>
                         <div class="product-footer" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <span class="product-price">${Number(prod.price || 0).toLocaleString()} دج</span>
@@ -3696,6 +3742,7 @@
             if (!prod) return;
             selectedProductColorName = colorName;
             const activeVar = getActiveVariantForProduct(prod, colorName);
+            const stockInfo = getStockDisplay(activeVar.stock);
 
             const imgEl = document.getElementById("detailProductImg");
             const priceEl = document.getElementById("detailProductPrice");
@@ -3710,9 +3757,10 @@
             if (colorLabelEl) colorLabelEl.textContent = activeVar.colorName;
 
             if (stockEl) {
-                stockEl.textContent = activeVar.stock > 0 ? `متوفر (${activeVar.stock})` : "غير متوفر";
-                stockEl.style.color = activeVar.stock > 0 ? "#059669" : "#dc2626";
-                stockEl.style.fontWeight = activeVar.stock > 0 ? "700" : "900";
+                stockEl.textContent = stockInfo.text;
+                stockEl.className = stockInfo.className;
+                stockEl.style.color = stockInfo.color;
+                stockEl.style.fontWeight = stockInfo.fontWeight;
             }
 
             if (qtyEl) {
@@ -3721,7 +3769,7 @@
                 qtyEl.textContent = String(Math.min(curQty, maxAllowed));
             }
 
-            const outOfStock = activeVar.stock <= 0;
+            const outOfStock = !stockInfo.available;
             if (addBtn) {
                 addBtn.disabled = false;
                 addBtn.style.opacity = outOfStock ? "0.65" : "1";
@@ -3753,7 +3801,8 @@
 
             const activeVar = getActiveVariantForProduct(prod, initialColor);
             const stock = Number(activeVar.stock ?? 0);
-            const outOfStock = stock <= 0;
+            const stockInfo = getStockDisplay(stock);
+            const outOfStock = !stockInfo.available;
             const subcat = getProdSubcategory(prod);
             const pageEl = ensureProductPageContainer();
 
@@ -3798,8 +3847,8 @@
                         <h2 style="margin:0 0 8px 0;">${prod.name}</h2>
                         <div id="detailProductPrice" style="font-size:20px; font-weight:bold; margin-bottom:4px; color:var(--accent);">${Number(activeVar.price || 0).toLocaleString()} دج</div>
                         
-                        <div id="detailProductStock" style="font-size:13px; margin-bottom:4px; color:${stock > 0 ? "#059669" : "#dc2626"}; font-weight:${stock > 0 ? "700" : "900"};">
-                            ${stock > 0 ? `متوفر (${stock})` : "غير متوفر"}
+                        <div id="detailProductStock" class="${stockInfo.className}" style="font-size:13px; margin-bottom:4px; color:${stockInfo.color}; font-weight:${stockInfo.fontWeight};">
+                            ${stockInfo.text}
                         </div>
                         <hr class="detail-stock-divider">
                         <p style="line-height:1.6; color:var(--text-main); margin-bottom:12px;">${prod.desc || prod.description || ""}</p>
