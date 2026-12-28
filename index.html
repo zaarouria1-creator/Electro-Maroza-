@@ -4459,7 +4459,9 @@
                         <p><span>الهاتف:</span> <b>${customerPhone}</b></p>
                         <p><span>المنتجات:</span> <b>${productsText}</b></p>
                         <p><span>الولاية:</span> <b>${shipping.wilayaName}</b></p>
-                                               <p><span>التوصيل:</span> <b>${deliveryType === "home" ? "إلى المنزل (" + commune + ")" : "إلى المكتب (" + (selectedOffice || shipping.carrier) + ")"}</b></p>
+                                            <p><span>التوصيل:</span> <b>${deliveryType === "home" ? "إلى المنزل - " + commune : "إلى المكتب - " + (selectedOffice || shipping.carrier)}</b></p>
+                        <p><span>شركة التوصيل:</span> <b>${shipping.carrier}</b></p>
+
 
                         <p><span>تكلفة التوصيل:</span> <b>${shipping.price.toLocaleString()} دج</b></p>
                         <p><span>المبلغ الإجمالي:</span> <b>${grandTotal.toLocaleString()} دج</b></p>
