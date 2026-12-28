@@ -4378,11 +4378,16 @@
                 return `${i.product.name}${colorPart} (${i.qty})`;
             }).join(" | ");
 
+                      const selectedOffice = officeSelectEl && officeSelectEl.selectedIndex > 0
+                ? (officeSelectEl.options[officeSelectEl.selectedIndex].dataset.place || officeSelectEl.options[officeSelectEl.selectedIndex].text.replace(/\s*\(\d+\s*دج\)\s*$/, "")).trim()
+                : "";
+
             const payload = {
                 customerName,
                 customerPhone,
                 wilaya: shipping.wilayaName,
-                commune: deliveryType === "home" ? commune : `مكتب: ${shipping.carrier}`,
+                commune: deliveryType === "home" ? commune : `مكتب: ${selectedOffice || shipping.carrier}`,
+
                 note,
                 deliveryType,
                 carrier: shipping.carrier,
