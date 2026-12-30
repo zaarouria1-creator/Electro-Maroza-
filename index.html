@@ -1079,30 +1079,6 @@
             color: var(--primary);
             box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.35);
         }
-                .color-choice-btn.out-of-stock {
-            background: #f1f5f9;
-            color: #94a3b8;
-            border: 1.5px dashed #cbd5e1;
-            opacity: 0.72;
-            box-shadow: none;
-        }
-
-        .color-choice-btn.out-of-stock:hover {
-            border-color: #94a3b8;
-        }
-
-        .color-choice-btn.out-of-stock.active {
-            background: #e2e8f0;
-            color: #64748b;
-            border: 1.5px dashed #64748b;
-            box-shadow: none;
-        }
-
-        .variant-group-missing {
-            border-color: #dc2626 !important;
-            background: #fef2f2 !important;
-        }
-
 
         .color-swatch-dot {
             width: 14px;
@@ -3796,129 +3772,9 @@
             }
         }
 
-                const OPTION_GROUP_LABELS = ["الخيار الأول", "الخيار الثاني", "الخيار الثالث", "الخيار الرابع", "الخيار الخامس"];
-        let selectedGroupChoices = [];
-
-        function splitOptionGroups(name) {
-            return String(name || "")
-                .split(">")
-                .map(s => s.trim())
-                .filter(Boolean);
-        }
-
-        function getOptionGroupLabel(idx) {
-            return OPTION_GROUP_LABELS[idx] || `الخيار ${idx + 1}`;
-        }
-
-        function getMaxOptionGroups(variants) {
-            return (variants || []).reduce((max, v) => Math.max(max, splitOptionGroups(v.name).length), 0);
-        }
-
-        function isGroupOptionOutOfStock(variants, gIdx, val) {
-            return !variants.some(v => {
-                if (Number(v.stock || 0) <= 0) return false;
-                const vp = splitOptionGroups(v.name);
-                if (normalizeKey(vp[gIdx] || "") !== normalizeKey(val)) return false;
-                return selectedGroupChoices.every((chosen, j) => {
-                    if (j === gIdx || !chosen) return true;
-                    return normalizeKey(vp[j] || "") === normalizeKey(chosen);
-                });
-            });
-        }
-
-        function refreshOptionButtonsUI(variants) {
-            document.querySelectorAll(".color-choice-btn").forEach(btn => {
-                if (btn.dataset.groupIdx !== undefined) {
-                    const gIdx = Number(btn.dataset.groupIdx);
-                    const gVal = btn.dataset.groupVal || "";
-                    const isSel = normalizeKey(gVal) === normalizeKey(selectedGroupChoices[gIdx] || "");
-                    const isOut = isGroupOptionOutOfStock(variants, gIdx, gVal);
-                    btn.classList.toggle("active", isSel);
-                    btn.classList.toggle("out-of-stock", isOut);
-                } else {
-                    const btnColor = btn.dataset.colorName || "";
-                    const matchVar = variants.find(v => normalizeKey(v.name) === normalizeKey(btnColor));
-                    btn.classList.toggle("active", normalizeKey(btnColor) === normalizeKey(selectedProductColorName));
-                    btn.classList.toggle("out-of-stock", matchVar ? Number(matchVar.stock || 0) <= 0 : false);
-                }
-            });
-        }
-
-        function ensureAllOptionsSelected(prod) {
-            const variants = parseProductColorVariants(prod);
-            if (!variants.length) return true;
-
-            const maxGroups = getMaxOptionGroups(variants);
-            const wrap = document.querySelector(".variant-colors-wrap");
-
-            if (maxGroups >= 2) {
-                for (let i = 0; i < maxGroups; i++) {
-                    if (!selectedGroupChoices[i]) {
-                        showToast(`⚠️ يرجى تحديد ${getOptionGroupLabel(i)} أولاً`);
-                        if (wrap) {
-                            wrap.classList.add("variant-group-missing");
-                            wrap.scrollIntoView({ behavior: "smooth", block: "center" });
-                            setTimeout(() => wrap.classList.remove("variant-group-missing"), 1800);
-                        }
-                        return false;
-                    }
-                }
-                if (!selectedProductColorName) {
-                    showToast("⚠️ هذه التركيبة غير متوفرة حالياً، اختر خياراً آخر");
-                    return false;
-                }
-                return true;
-            }
-
-            if (!selectedProductColorName) {
-                showToast("⚠️ يرجى تحديد الخيار أولاً");
-                if (wrap) {
-                    wrap.classList.add("variant-group-missing");
-                    wrap.scrollIntoView({ behavior: "smooth", block: "center" });
-                    setTimeout(() => wrap.classList.remove("variant-group-missing"), 1800);
-                }
-                return false;
-            }
-            return true;
-        }
-
-        function selectProductGroupOption(prodId, groupIndex, chosenVal) {
-            const prod = (window.products || []).find(p => String(p.id) === String(prodId));
-            if (!prod) return;
-            const variants = parseProductColorVariants(prod);
-            const maxGroups = getMaxOptionGroups(variants);
-            if (!variants.length) return;
-
-            selectedGroupChoices[groupIndex] = chosenVal;
-            const lbl = document.getElementById(`selectedGroupLabel_${groupIndex}`);
-            if (lbl) lbl.textContent = chosenVal;
-
-            const allChosen = Array.from({ length: maxGroups }).every((_, i) => Boolean(selectedGroupChoices[i]));
-            if (allChosen) {
-                const matched = variants.find(v => {
-                    const vp = splitOptionGroups(v.name);
-                    return selectedGroupChoices.every((d, i) => normalizeKey(vp[i] || "") === normalizeKey(d || ""));
-                });
-                if (matched) {
-                    selectProductColor(prodId, matched.name);
-                } else {
-                    selectedProductColorName = "";
-                    notifyOutOfStock(selectedGroupChoices.join(" > "));
-                    refreshOptionButtonsUI(variants);
-                }
-            } else {
-                selectedProductColorName = "";
-                if (isGroupOptionOutOfStock(variants, groupIndex, chosenVal)) {
-                    notifyOutOfStock(chosenVal);
-                }
-                refreshOptionButtonsUI(variants);
-            }
-        }
-
         function selectProductColor(prodId, colorName) {
             const prod = (window.products || []).find(p => String(p.id) === String(prodId));
             if (!prod) return;
-            const variants = parseProductColorVariants(prod);
             selectedProductColorName = colorName;
             const activeVar = getActiveVariantForProduct(prod, colorName);
             const stockInfo = getStockDisplay(activeVar.stock);
@@ -3934,12 +3790,6 @@
             if (imgEl && activeVar.img) imgEl.src = activeVar.img;
             if (priceEl) priceEl.textContent = `${Number(activeVar.price || 0).toLocaleString()} دج`;
             if (colorLabelEl) colorLabelEl.textContent = activeVar.colorName;
-
-            const parts = splitOptionGroups(activeVar.colorName);
-            parts.forEach((val, idx) => {
-                const lbl = document.getElementById(`selectedGroupLabel_${idx}`);
-                if (lbl) lbl.textContent = val;
-            });
 
             if (stockEl) {
                 stockEl.textContent = stockInfo.text;
@@ -3966,13 +3816,11 @@
                 buyBtn.style.cursor = "pointer";
             }
 
-            if (outOfStock) {
-                notifyOutOfStock(activeVar.colorName);
-            }
-
-            refreshOptionButtonsUI(variants);
+            document.querySelectorAll(".color-choice-btn").forEach(btn => {
+                const btnColor = btn.dataset.colorName || "";
+                btn.classList.toggle("active", normalizeKey(btnColor) === normalizeKey(activeVar.colorName));
+            });
         }
-
 
         function openProductPage(prodId, updateUrl = true) {
             const prod = (window.products || []).find(p => String(p.id) === String(prodId));
@@ -3983,11 +3831,8 @@
             const filterPreferredColor = filtersState.colors.length > 0
                 ? (variants.find(v => filtersState.colors.some(fc => normalizeKey(fc) === normalizeKey(v.name)))?.name || "")
                 : "";
-                       const maxGroups = getMaxOptionGroups(variants);
-            selectedGroupChoices = maxGroups >= 2 ? Array(maxGroups).fill("") : [];
-            selectedProductColorName = "";
             const initialColor = filterPreferredColor || (variants[0]?.name || "");
-
+            selectedProductColorName = initialColor;
 
             const activeVar = getActiveVariantForProduct(prod, initialColor);
             const stock = Number(activeVar.stock ?? 0);
@@ -3998,77 +3843,30 @@
 
             syncNavigationVisibility();
 
-                      let colorsHTML = "";
-
-            if (variants.length > 0 && maxGroups >= 2) {
-                let groupsMarkup = "";
-
-                for (let gIdx = 0; gIdx < maxGroups; gIdx++) {
-                    const optionsSet = [];
-                    variants.forEach(v => {
-                        const val = splitOptionGroups(v.name)[gIdx];
-                        if (val && !optionsSet.some(x => normalizeKey(x) === normalizeKey(val))) {
-                            optionsSet.push(val);
-                        }
-                    });
-                    if (!optionsSet.length) continue;
-
-                    const btnsHTML = optionsSet.map(val => {
-                        const isOut = isGroupOptionOutOfStock(variants, gIdx, val);
-                        const esc = encodeURIComponent(val);
-                        const swatchStyle = getColorSwatchStyle(val);
-                        const dotHTML = swatchStyle ? `<span class="color-swatch-dot" style="${swatchStyle}"></span>` : "";
-                        return `
-                            <button type="button"
-                                    class="color-choice-btn ${isOut ? "out-of-stock" : ""}"
-                                    data-group-idx="${gIdx}"
-                                    data-group-val="${val}"
-                                    onclick="selectProductGroupOption('${prod.id}', ${gIdx}, decodeURIComponent('${esc}'))">
-                                ${dotHTML}
-                                <span>${val}</span>
-                            </button>
-                        `;
-                    }).join("");
-
-                    const topBorder = gIdx > 0 ? "padding-top:10px; border-top:1px solid var(--border);" : "";
-                    const bottomSpace = gIdx < maxGroups - 1 ? "margin-bottom:14px;" : "";
-
-                    groupsMarkup += `
-                        <div class="variant-colors-header" style="${topBorder}">${getOptionGroupLabel(gIdx)}: <span id="selectedGroupLabel_${gIdx}">لم يُحدد</span></div>
-                        <div class="variant-colors-list" style="${bottomSpace}">
-                            ${btnsHTML}
-                        </div>
-                    `;
-                }
-
-                colorsHTML = `<div class="variant-colors-wrap">${groupsMarkup}</div>`;
-            } else if (variants.length > 0) {
-                colorsHTML = `
-                    <div class="variant-colors-wrap">
-                        <div class="variant-colors-header">الخيار المحدد: <span id="selectedColorNameLabel">لم يُحدد</span></div>
-                        <div class="variant-colors-list">
-                            ${variants.map(v => {
-                                const isOut = Number(v.stock || 0) <= 0;
-                                const escapedColor = encodeURIComponent(v.name);
-                                const swatchStyle = getColorSwatchStyle(v.name);
-                                const dotHTML = swatchStyle
-                                    ? `<span class="color-swatch-dot" style="${swatchStyle}"></span>`
-                                    : "";
-                                return `
-                                    <button type="button"
-                                            class="color-choice-btn ${isOut ? "out-of-stock" : ""}"
-                                            data-color-name="${v.name}"
-                                            onclick="selectProductColor('${prod.id}', decodeURIComponent('${escapedColor}'))">
-                                        ${dotHTML}
-                                        <span>${v.name}</span>
-                                    </button>
-                                `;
-                            }).join("")}
-                        </div>
+            const colorsHTML = variants.length > 0 ? `
+                <div class="variant-colors-wrap">
+                    <div class="variant-colors-header">الخيار المحدد: <span id="selectedColorNameLabel">${activeVar.colorName}</span></div>
+                    <div class="variant-colors-list">
+                        ${variants.map(v => {
+                            const isAct = normalizeKey(v.name) === normalizeKey(activeVar.colorName);
+                            const escapedColor = encodeURIComponent(v.name);
+                            const swatchStyle = getColorSwatchStyle(v.name);
+                            const dotHTML = swatchStyle
+                                ? `<span class="color-swatch-dot" style="${swatchStyle}"></span>`
+                                : "";
+                            return `
+                                <button type="button"
+                                        class="color-choice-btn ${isAct ? "active" : ""}"
+                                        data-color-name="${v.name}"
+                                        onclick="selectProductColor('${prod.id}', decodeURIComponent('${escapedColor}'))">
+                                    ${dotHTML}
+                                    <span>${v.name}</span>
+                                </button>
+                            `;
+                        }).join("")}
                     </div>
-                `;
-            }
-
+                </div>
+            ` : "";
 
             pageEl.innerHTML = `
                 <div style="margin-bottom:16px;">
@@ -4187,9 +3985,7 @@
             el.textContent = String(next);
         }
 
-               function addDetailQtyToCart(prodId, openCartAfter = false) {
-            const prod = (window.products || []).find(p => String(p.id) === String(prodId));
-            if (!prod || !ensureAllOptionsSelected(prod)) return;
+        function addDetailQtyToCart(prodId, openCartAfter = false) {
             const el = document.getElementById("detailQty");
             const qty = el ? (Number(el.textContent) || 1) : 1;
             if (typeof addToCart === "function") {
@@ -4198,13 +3994,13 @@
         }
 
         function buyNowDetail(prodId) {
-            const prod = (window.products || []).find(p => String(p.id) === String(prodId));
-            if (!prod || !ensureAllOptionsSelected(prod)) return;
             const el = document.getElementById("detailQty");
             const qty = el ? (Number(el.textContent) || 1) : 1;
+            const prod = (window.products || []).find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+
             openOrderModalForProduct(prod.id, qty, selectedProductColorName);
         }
-
 
         function populateWilayas() {
             if (!wilayaSelectEl) return;
